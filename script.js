@@ -189,16 +189,22 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
 
-  /* NAV BUTTON SUPPORT */
-  window.showSection = (id) => {
-    const idx = sections.findIndex(s => s.id === id);
-    if (idx === -1 || idx === currentIndex) return;
+  /* BUTTON SUPPORT */
+  const sectionButtons = document.querySelectorAll("[data-section]");
+  sectionButtons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-section");
+      const idx = sections.findIndex(s => s.id === id);
+      if (idx === -1 || idx === currentIndex) return;
 
-    const now = Date.now();
-    if (isTransitioning || now < interactionLockedUntil) return;
-    if (now - lastSwitchTime < SWITCH_COOLDOWN) return;
+      const now = Date.now();
+      if (isTransitioning || now < interactionLockedUntil) return;
+      if (now - lastSwitchTime < SWITCH_COOLDOWN) return;
 
-    goToIndex(idx);
-  };
+      goToIndex(idx);
+    });
+  });
+
+
 
 });

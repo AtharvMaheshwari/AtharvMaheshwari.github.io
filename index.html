@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Atharv Maheshwari - Homepage</title>
-  <link rel="stylesheet" href="style_29nov2025.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body data-theme="dark">
@@ -20,29 +20,29 @@
 
   <nav class="nav">
 
-    <button data-section="home" onclick="showSection('home')">
+    <button data-section="home">
     <span>Home</span>
     </button>
 
-    <button data-section="academics" onclick="showSection('academics')">
+    <button data-section="academics">
     <span>Academics</span>
     </button>
 
-    <button data-section="projects" onclick="showSection('projects')">
+    <button data-section="projects">
     <span>Projects</span>
     </button>
 
     <div class="nav-subgroup">
-      <button data-section="proj-physics" onclick="showSection('proj-physics')">• Physics Projects</button>
-      <button data-section="proj-engineering" onclick="showSection('proj-engineering')">• Engineering & Technical Project</button>
-      <button data-section="proj-misc" onclick="showSection('proj-misc')">• Miscellaneous Projects</button>
+      <button data-section="proj-physics">• Physics Projects</button>
+      <button data-section="proj-engineering">• Engineering & Technical Project</button>
+      <button data-section="proj-misc">• Miscellaneous Projects</button>
     </div>
 
-    <button data-section="life-hobbies" onclick="showSection('life-hobbies')">
+    <button data-section="life-hobbies">
     <span>Life & Hobbies</span>
     </button>
 
-    <button data-section="contact" onclick="showSection('contact')">
+    <button data-section="contact">
     <span>Contact</span>
     </button>
 
@@ -78,13 +78,12 @@
         </p>
 
         <p class="hero-description">
-          <!-- placeholder intro -->
           I have a keen interest in Condensed Matter Physics and Quantum Technology. I want to explore the phenomena that emerge from various quantum materials and their applications in modern-day technologies
         </p>
 
         <div class="hero-buttons">
-          <button class="btn-primary" onclick="showSection('projects')">View Projects</button>
-          <button class="btn-secondary" onclick="showSection('contact')">Contact Me</button>
+          <button class="btn-primary" data-section="projects">View Projects</button>
+          <button class="btn-secondary" data-section="contact">Contact Me</button>
           <a href="./Atharv_Maheshwari_CV.pdf" class="btn-cv" download>
             Download CV
           </a>
@@ -178,7 +177,6 @@
     </ul>
   </div>
 
-  <!-- <div class="course-card small-list"> -->
   <div class="course-card">
     <h3>Electronics</h3>
     <ul class="course-list">
@@ -197,7 +195,6 @@
       <li>Chemistry Lab</li>
       <li>Management</li>
       <li>Economics</li>
-      <!-- <li>Environmental Science</li> -->
     </ul>
   </div>
 
@@ -235,7 +232,7 @@
           <li>Grover’s Quantum Search Algorithm – QISKIT</li>
         </ol>
 <br>
-        <button class="proj-btn" onclick="showSection('proj-physics')">
+        <button class="proj-btn" data-section="proj-physics">
           View Physics Projects →
         </button>
       </div>
@@ -252,7 +249,7 @@
           <li>Gyroscopic Controller</li>
         </ol>
 <br>
-        <button class="proj-btn" onclick="showSection('proj-engineering')">
+        <button class="proj-btn" data-section="proj-engineering">
           View Engineering Projects →
         </button>
       </div>
@@ -264,7 +261,7 @@
           <li>Braillify: Electronic Braille Device</li>
         </ol>
 <br>
-        <button class="proj-btn" onclick="showSection('proj-course')">
+        <button class="proj-btn" data-section="proj-misc">
           View Course Projects →
         </button>
       </div>
@@ -474,9 +471,6 @@
   <div class="proj-wrapper">
 
     <h1 class="proj-title">Engineering & Technical Projects:</h1>
-    <!-- <p class="proj-subtitle">
-      Robotics, control theory, rover subsystems, nonlinear systems, electromechanical design, and embedded engineering.
-    </p> -->
 
     <div class="proj-list scrollable">
 
@@ -535,43 +529,7 @@
 </div>
 
 
-      <!-- ========== CARD 1 ========== -->
-      <!-- <div class="proj-card">
-        <h2>Mars Rover - Robotic Arm & Navigation</h2>
-        <div class="proj-meta">
-          IITB Mars Rover Team · 20XX - Present
-        </div>
 
-        <ul>
-          <li>Designed and analyzed a multi-DOF robotic arm for URC tasks.</li>
-          <li>Developed autonomy, navigation stack, and hardware integration.</li>
-          <li>Contributed to a full end-to-end rover system including mobility, science, and comms subsystems.</li>
-        </ul>
-
-        <div class="proj-links">
-          <a href="#">Docs</a>
-          <a href="#">GitHub</a>
-        </div>
-      </div> -->
-
-
-      <!-- ========== CARD 2 ========== -->
-      <!-- <div class="proj-card">
-        <h2>Morphobot - Hybrid Drone (Flying + Walking)</h2>
-        <div class="proj-meta">
-          Robotics Lab · Jan 2025 - Apr 2025
-        </div>
-
-        <ul>
-          <li>Designed a morphing drone capable of both aerial flight and ground traversal.</li>
-          <li>Reduced battery usage and mission time by nearly <strong>50%</strong> using hybrid locomotion.</li>
-          <li>Implemented autonomous navigation for uneven, obstacle-dense terrain.</li>
-        </ul>
-
-        <div class="proj-links">
-          <a href="#">Docs</a>
-        </div>
-      </div> -->
 
 
       <!-- ========== CARD 3 ========== -->
@@ -606,9 +564,6 @@
   <div class="proj-wrapper">
 
     <h1 class="proj-title">Miscellaneous Projects:</h1>
-    <!-- <p class="proj-subtitle">
-      Computational modelling, quantum information, simulations, and miscellaneous explorations across courses.
-    </p> -->
 
     <div class="proj-list scrollable">
 
@@ -647,11 +602,35 @@
         <p class="section-intro">
           Welcome to my personal space, this is where I'll write about me, my journey and stories from IITB.
         </p>
-        <p>
-<!--          You can talk about life at the institute, clubs and teams you're a part of,
-          or anything outside academics that shaped you. You can list things like sports, music, reading, travel, photography, art,
-          game dev, or anything else that feels like "you".
-    -->    </p>
+        <div class="journal-timeline">
+          <!-- Journal Entry 1 -->
+          <div class="journal-entry">
+            <div class="journal-meta">
+              <span class="journal-date">Semester 5</span>
+              <span class="journal-year">Autumn 2025</span>
+            </div>
+            <div class="journal-dot"></div>
+            <div class="journal-content">
+              <img src="images/trek.jpg" alt="Trekking" class="journal-img">
+              <h3 class="journal-title">Mountain Trekking in the Sahyadris</h3>
+              <p class="journal-desc">Taking a break from academics, I joined the hiking club and explored the beautiful peaks around Maharashtra. A much needed refresh!</p>
+            </div>
+          </div>
+
+          <!-- Journal Entry 2 -->
+          <div class="journal-entry">
+            <div class="journal-meta">
+              <span class="journal-date">Semester 4</span>
+              <span class="journal-year">Spring 2025</span>
+            </div>
+            <div class="journal-dot"></div>
+            <div class="journal-content">
+              <img src="images/guitar.jpg" alt="Playing Guitar" class="journal-img">
+              <h3 class="journal-title">Late Night Guitar Sessions</h3>
+              <p class="journal-desc">Picked up the acoustic guitar. Spent countless nights in the hostel wing jamming with friends instead of studying for minors.</p>
+            </div>
+          </div>
+        </div>
       </section>
 
       <!-- ===== CONTACT ===== -->
@@ -685,15 +664,6 @@
           <div class="contact-item">
             <span class="contact-label">GitHub</span>
             <a href="https://github.com/AtharvMaheshwari" target="_blank">github.com/AtharvMaheshwari</a>
-          </div>
-<!--
-          <div class="contact-item">
-            <span class="contact-label">Other Profiles</span>
-            <p class="contact-note">
-              You can add Google Scholar, ORCID, ResearchGate, or a link to your CV / resume here.
-            </p>
-          </div>
--->
         </div>
 <br><br>
 Contact Directly via this form:
@@ -725,6 +695,6 @@ Contact Directly via this form:
     </main>
   </div>
 
-  <script src="script_28nov2025.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
