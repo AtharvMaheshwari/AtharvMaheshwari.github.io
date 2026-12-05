@@ -162,7 +162,8 @@ The pages load JSON, so open them through a local server, not by double-clicking
 ```
 python3 -m http.server 8000      # from the repo folder, then open http://localhost:8000/
 ```
-Run `python3 tools/build.py`, then publish by pushing to `main`; GitHub Pages serves the repo root.
+Run `python3 tools/build.py`, then publish by pushing to the `Dec_2026` branch (the one GitHub Pages serves, from the repo root).
+The previous site is kept unchanged on the `Old_Nov_2026` branch.
 All links are relative, so the site works at `/homepage/`. The one exception is `404.html`, which has
 `<base href="/homepage/">`: change it to `/` if the site ever moves to the domain root.
 
