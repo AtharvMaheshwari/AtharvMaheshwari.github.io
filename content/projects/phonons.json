@@ -1,0 +1,53 @@
+{
+  "slug": "phonons",
+  "theme": "lattice",
+  "kind": "Research internship",
+  "title": "Symmetry-Resolved Phonon Properties",
+  "short": "An on-the-fly framework for the symmetry and topology of phonons, from any DFT force-constant matrix.",
+  "supervisor": "Prof. Ludger Wirtz",
+  "supervisorUrl": "https://www.uni.lu/fstm-en/people/ludger-wirtz/",
+  "group": "Department of Physics and Materials Science",
+  "groupUrl": "https://www.uni.lu/fstm-en/research-departments/department-of-physics-materials-science/",
+  "institution": "University of Luxembourg",
+  "dates": "May 2026 – Jul 2026",
+  "tags": [
+    "Phonons",
+    "Group theory",
+    "DFT",
+    "spglib",
+    "Python",
+    "Visualization"
+  ],
+  "summary": "A computational framework that takes any force-constant matrix from DFT calculations and evaluates the topological and symmetry-derived properties of its phonons on the fly. These include pseudo-angular momentum (PAM), chirality, cycloidicity and angular momentum.",
+  "role": [
+    "Formulated the on-the-fly computational framework",
+    "Improved an interactive phonon-dispersion visualization tool and engineered new features for it"
+  ],
+  "method": [
+    "The framework evaluates pseudo-angular momentum (PAM), chirality, cycloidicity and angular momentum from an arbitrary force-constant matrix obtained from DFT",
+    "Integrated the Python library spglib to systematically evaluate the space-group symmetries of novel materials and automatically extract the symmetry representations needed for PAM calculations"
+  ],
+  "results": [
+    "The visualization tool now computes and displays 3D phonon band structures",
+    "New features show every possible crystal space-group symmetry pedagogically, by moving and mapping crystals onto each other in real time"
+  ],
+  "links": [
+    {
+      "label": "Phonon website",
+      "url": "https://atharvmaheshwari.github.io/phononwebsite/phonon.html"
+    }
+  ],
+  "category": "main",
+  "images": [
+    {
+      "src": "images/projects/phonons/phonon-website.webp",
+      "caption": "Phonon website: Al₄Li₈O₈ with an animated mode and its dispersion, coloured by helicity.",
+      "alt": "Screenshot of the phonon website showing a crystal structure and phonon band structure",
+      "w": 1600,
+      "h": 901,
+      "wide": true
+    }
+  ],
+  "area": "physics",
+  "cover": "images/projects/phonons/phonon-website.webp"
+}

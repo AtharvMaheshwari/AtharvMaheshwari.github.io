@@ -1,0 +1,40 @@
+{
+  "slug": "surface-states",
+  "theme": "default",
+  "kind": "Course project",
+  "title": "Surface States in Periodic Potentials",
+  "short": "Shockley vs Tamm states in finite 1-D crystals, extended to 3-D surface bands.",
+  "supervisor": "Prof. Hridis Pal",
+  "group": "Condensed Matter Physics",
+  "institution": "IIT Bombay",
+  "dates": "Aug 2025 – Nov 2025",
+  "tags": [
+    "Condensed matter",
+    "Band inversion",
+    "Shockley states",
+    "Tamm states"
+  ],
+  "summary": "When does a finite crystal host states bound to its surface? Shockley and Tamm states in 1-D, then surface bands in 3-D.",
+  "role": [
+    "Course project in Condensed Matter Physics"
+  ],
+  "method": [
+    "Analysed the conditions for Shockley surface states in finite 1-D periodic potentials, with physically correct decaying-wavefunction boundary conditions at the crystal edges",
+    "Distinguished Shockley and Tamm states by their origins: band inversion versus a discontinuity in the surface potential"
+  ],
+  "results": [
+    "Extended the model to three dimensions, presenting theoretical surface bands and what they imply for electronic conductivity in materials such as diamond and metals"
+  ],
+  "links": [
+    {
+      "label": "Docs",
+      "url": "https://drive.google.com/drive/folders/1nk-7GmqD-V8RLlTT0aw0bUeXHAgEGVTK"
+    }
+  ],
+  "category": "side",
+  "points": [
+    "Conditions for Shockley surface states in finite 1-D periodic potentials, with decaying-wavefunction boundary conditions",
+    "Shockley vs Tamm states: band inversion vs a surface-potential discontinuity",
+    "Extended to 3-D surface bands and their effect on conductivity in diamond and metals"
+  ]
+}

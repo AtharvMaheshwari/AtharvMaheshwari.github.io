@@ -1,0 +1,13 @@
+{
+  "slug": "lock-in-amplifier",
+  "category": "engineering",
+  "area": "engineering",
+  "theme": "scope",
+  "kind": "Analog Electronics Lab",
+  "title": "Lock-in Amplifier",
+  "short": "Phase-sensitive detection: pulling a weak signal out of noise against a reference.",
+  "dates": "",
+  "points": [],
+  "draft": true,
+  "_todo": "Fill in dates, what was built and results; set draft to false once added to the CV."
+}

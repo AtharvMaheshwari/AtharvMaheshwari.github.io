@@ -1,0 +1,181 @@
+{
+  "_note": "Exploded views for the rover page. Models come from tools/cad/build.mjs. root: regex for the node to explode; mode radial (outwards from the centre) or axial (stacked along axis); depth: how many assembly levels to split; keepWhole: groups never split (bearings); isolate: hide the rest of the file; view: camera direction; spread: how far parts travel; labels: {node-name regex: label}.",
+  "files": {
+    "rover": "models/rover/rover.glb",
+    "hub": "models/rover/hub.glb",
+    "arm": "models/rover/arm.glb"
+  },
+  "chapters": [
+    {
+      "id": "rover",
+      "title": "Agni",
+      "caption": "The full rover: chassis, four-bar suspension, differential, four wheel modules and the arm.",
+      "file": "rover",
+      "root": "^ver82$",
+      "view": [
+        -1,
+        0.6,
+        0.95
+      ],
+      "spin": true
+    },
+    {
+      "id": "hub",
+      "title": "Wheel module",
+      "caption": "Wheel, aluminium rim, hub gearbox (2:1 spur) and the steering gearbox above it.",
+      "file": "hub",
+      "root": "^wheel_hub_assembly20$",
+      "mode": "hybrid",
+      "spread": 0.7,
+      "view": [
+        -0.55,
+        0.35,
+        1
+      ],
+      "labels": {
+        "^wheel_final": "Wheel",
+        "^wheel_rim": "Aluminium rim",
+        "^explicit_assem": "Steering gearbox",
+        "^5303": "Drive motor"
+      },
+      "axis": "z",
+      "radial": 0.9,
+      "tol": 0.01
+    },
+    {
+      "id": "explicit",
+      "title": "Explicit steering gearbox",
+      "caption": "30:1 worm and worm wheel turning the wheel about its steering axis.",
+      "file": "hub",
+      "root": "^explicit_assem_lim",
+      "mode": "radial",
+      "spread": 0.9,
+      "isolate": true,
+      "view": [
+        -0.7,
+        0.6,
+        1
+      ],
+      "labels": {
+        "wormgear": "Worm wheel",
+        "ig36motor": "Steering motor",
+        "^axel_lim": "Steering axle",
+        "box_top": "Gearbox cover"
+      }
+    },
+    {
+      "id": "arm",
+      "title": "Robotic arm",
+      "caption": "Linear base, shoulder and elbow gearboxes, truss links, belt drive, wrist and gripper.",
+      "file": "arm",
+      "root": "^new_arm_assem_1$",
+      "mode": "radial",
+      "spread": 0.5,
+      "view": [
+        -0.45,
+        0.35,
+        1
+      ],
+      "labels": {
+        "^Shoulder_gearbox": "Shoulder gearbox",
+        "^Cycloidal_Main_Elbow": "Elbow gearbox",
+        "^Linear_base": "Linear base",
+        "^Gripper_MAIN": "Wrist",
+        "^ASSSEMBLY_2": "Gripper",
+        "^arm_link_gearbox": "Link"
+      }
+    },
+    {
+      "id": "shoulder",
+      "title": "Shoulder gearbox",
+      "caption": "4:1 planetary stage into a 25:1 cycloidal stage: 100:1, with a brake on the input.",
+      "file": "arm",
+      "root": "^Shoulder_gearbox_v1_new$",
+      "mode": "axial",
+      "axis": "z",
+      "depth": 3,
+      "keepWhole": "bearing|61\\d\\d\\d|skf|axk|w_6",
+      "spread": 0.9,
+      "isolate": true,
+      "view": [
+        1,
+        0.45,
+        0.55
+      ],
+      "labels": {
+        "^Planetary_core": "Planetary stage",
+        "^Brake_v1": "Brake",
+        "Carrier_assem": "Output carrier"
+      }
+    },
+    {
+      "id": "elbow",
+      "title": "Elbow cycloidal gearbox",
+      "caption": "25:1 cycloidal stage: two discs 180° apart on 26 ring pins.",
+      "file": "arm",
+      "root": "^Cycloidal_Main_Elbow_v1$",
+      "mode": "axial",
+      "axis": "z",
+      "depth": 3,
+      "keepWhole": "bearing|61\\d\\d\\d|skf|axk",
+      "spread": 0.9,
+      "isolate": true,
+      "view": [
+        1,
+        0.45,
+        0.55
+      ],
+      "labels": {
+        "CycloidalDisc_v1": "Cycloidal disc",
+        "CycloidalDisc2": "Second disc",
+        "Outer_Housing_top": "Housing",
+        "Carrier_assem": "Output carrier"
+      }
+    },
+    {
+      "id": "wrist",
+      "title": "Differential wrist",
+      "caption": "Bevel differential: same-sense input pitches the wrist, opposite-sense rolls it. The gears spread sideways; the mount lifts off.",
+      "file": "arm",
+      "root": "^Gripper_MAIN_ASSEM$",
+      "mode": "axial",
+      "axis": "z",
+      "depth": 2,
+      "keepWhole": "bearing|61\\d\\d\\d|skf|axk|KFL08",
+      "spread": 0.8,
+      "isolate": true,
+      "view": [
+        -1,
+        0.5,
+        0.7
+      ],
+      "labels": {
+        "^BevelGear_Gripper": "Bevel gear",
+        "^Helical_Gripper": "Worm wheel",
+        "^BevelGear_Big": "Output bevel",
+        "^Wrist_Base": "Wrist mount"
+      },
+      "move": {
+        "^Wrist_Base": [
+          0,
+          1.1,
+          0
+        ]
+      }
+    },
+    {
+      "id": "gripper",
+      "file": "arm",
+      "title": "Gripper",
+      "root": "^ASSSEMBLY_2$",
+      "spin": true,
+      "isolate": true,
+      "caption": "Asymmetric PETG gripper with a rack-and-pinion button presser.",
+      "view": [
+        -1,
+        0.6,
+        -1
+      ]
+    }
+  ]
+}

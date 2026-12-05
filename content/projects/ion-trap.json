@@ -1,0 +1,77 @@
+{
+  "slug": "ion-trap",
+  "theme": "saddle",
+  "kind": "Research",
+  "title": "Ion Trap and its Mechanical Analog",
+  "short": "A 3D-printed rotating saddle that traps a ball the way a Paul trap traps an ion.",
+  "supervisor": "Prof. Kantimay Das Gupta",
+  "supervisorUrl": "https://www.phy.iitb.ac.in/en/employee-profile/kantimay-das-gupta",
+  "group": "Department of Physics",
+  "groupUrl": "https://www.phy.iitb.ac.in/",
+  "institution": "IIT Bombay",
+  "dates": "Jan 2025 – Jul 2025",
+  "tags": [
+    "Paul trap",
+    "Floquet theory",
+    "Numerical analysis",
+    "Fusion 360",
+    "3D printing"
+  ],
+  "summary": "Paul traps hold ions in oscillating electric fields: electrodes of specific geometries create a 3D pseudo-potential well. A ball on a rotating saddle is the mechanical analog. It falls off a still saddle, but at the right angular velocity it stays.",
+  "role": [
+    "Designed and fabricated a 3D-printed rotating-saddle mechanical analog of the ion trap, in Fusion 360",
+    "Analytically determined, and experimentally verified, the angular velocity needed for a sphere on the saddle to be stable"
+  ],
+  "method": [
+    "Studied Paul traps and applied concepts from Floquet theory and numerical analysis",
+    "Derived the effective trajectory of the centre of mass of an extended object, and refined the surface geometry so that the centre of mass moves along the desired hyperbolic-paraboloid (saddle) trajectory"
+  ],
+  "results": [
+    "A bound trajectory lasting nearly 280 seconds at the optimal angular velocity"
+  ],
+  "stat": {
+    "value": "280",
+    "unit": "s",
+    "label": "bound trajectory"
+  },
+  "links": [
+    {
+      "label": "Docs",
+      "url": "https://drive.google.com/drive/folders/1RZL29PEBHscIB5iPaX2fxlUUSOwS8Cmf?usp=drive_link"
+    }
+  ],
+  "category": "main",
+  "images": [
+    {
+      "src": "images/projects/ion-trap/potential-animation.webp",
+      "caption": "Rotating saddle potential V(x, y, t), with contour lines.",
+      "alt": "The potential V(x, y, t) over time, with fixed-value contour lines.",
+      "w": 800,
+      "h": 600,
+      "wide": true
+    },
+    {
+      "src": "images/projects/ion-trap/saddle-3d-printed.webp",
+      "caption": "Second design: 3D-printed saddle on a speed-controlled turntable.",
+      "alt": "3D-printed black saddle on a red motor housing with a speed knob and switch",
+      "w": 776,
+      "h": 1034
+    },
+    {
+      "src": "images/projects/ion-trap/potential-contour-map.webp",
+      "caption": "Potential V(x, y); saddle point at the centre.",
+      "alt": "The potential field V(x, y), with the saddle point at the centre.",
+      "w": 682,
+      "h": 590
+    },
+    {
+      "src": "images/projects/ion-trap/overlap_comparison.webp",
+      "caption": "V(x, y) contours (solid) against the ideal saddle z = x² − y² (dashed).",
+      "alt": "Contours of V(x, y) (solid) overlaid on the ideal saddle z = x² − y² (dashed).",
+      "w": 765,
+      "h": 590
+    }
+  ],
+  "area": "physics",
+  "cover": "images/projects/ion-trap/saddle-cover.webp"
+}

@@ -1,0 +1,489 @@
+{
+  "_note": "Single source of truth for site content. Taken from the CV (summer27 version). Edit text here; no code changes needed.",
+  "updated": "Dec 2026",
+  "person": {
+    "name": "Atharv Maheshwari",
+    "descriptor": "Fourth-year Engineering Physics undergraduate at IIT Bombay, working on superconductivity and the Josephson effect.",
+    "programme": "B.Tech + M.Tech, Engineering Physics (Quantum Science & Technology) · Minor in Electrical Engineering",
+    "location": "Mumbai, India",
+    "headshot": "images/web/headshot.webp",
+    "interests": "I am interested in experimental Condensed Matter Physics and Quantum Technology, with a focus on superconductivity and the Josephson effect. I am also interested in mesoscopic systems, quantum materials and the novel devices that can be built from them. I am keen on the nanofabrication and low-temperature measurement techniques needed to study them.",
+    "interestTags": [
+      "Superconductivity",
+      "Josephson effect",
+      "Mesoscopic systems",
+      "Quantum materials",
+      "Nanofabrication",
+      "Low-temperature measurement"
+    ],
+    "now": [
+      {
+        "text": "Planar Josephson junctions, B.Tech project",
+        "href": "projects/josephson/"
+      },
+      {
+        "text": "Leading the Mars Rover Team on Agni",
+        "href": "rover/"
+      }
+    ]
+  },
+  "links": {
+    "cv": "assets/cv.pdf",
+    "emailPrimary": "atharvmaheshwari@iitb.ac.in",
+    "emailPersonal": "atharvmaheshwari7@gmail.com",
+    "github": "https://github.com/AtharvMaheshwari",
+    "linkedin": "https://www.linkedin.com/in/atharv-maheshwari",
+    "instagram": "https://www.instagram.com/itsatharvmaheshwari",
+    "iitbHomepage": "https://homepages.iitb.ac.in/~atharvmaheshwari/"
+  },
+  "stats": [
+    {
+      "value": "9.61",
+      "unit": "/10",
+      "label": "GPA, with Honors"
+    },
+    {
+      "value": "2nd",
+      "unit": "",
+      "label": "European Rover Challenge 2025"
+    },
+    {
+      "value": "280",
+      "unit": "s",
+      "label": "sphere trapped on a rotating saddle"
+    },
+    {
+      "value": "₹1.7M+",
+      "unit": "",
+      "label": "raised as Mars Rover Team Lead"
+    }
+  ],
+  "featured": [
+    "josephson",
+    "phonons",
+    "ion-trap"
+  ],
+  "now": [
+    {
+      "k": "Research",
+      "v": "Planar Nb–Al–Nb Josephson junctions, QMD Lab",
+      "when": "Jan 2026 –"
+    },
+    {
+      "k": "Training",
+      "v": "E-beam lithography cohort (only undergraduate of 8)",
+      "when": "Sept 2026 –"
+    },
+    {
+      "k": "Teaching",
+      "v": "TA, PH 309 Quantum Mechanics II",
+      "when": "Aug – Nov 2026"
+    },
+    {
+      "k": "Leading",
+      "v": "Overall Team Lead, Mars Rover Team",
+      "when": "Mar 2026 –"
+    }
+  ],
+  "education": [
+    {
+      "degree": "Research internship",
+      "detail": "Symmetry-resolved phonon properties, with Prof. Ludger Wirtz",
+      "institution": "University of Luxembourg",
+      "dates": "May – Jul 2026",
+      "project": "phonons",
+      "kind": "internship"
+    },
+    {
+      "degree": "B.Tech + M.Tech, Engineering Physics",
+      "detail": "Specialisation in Quantum Science and Technology · Minor in Electrical Engineering",
+      "institution": "Indian Institute of Technology Bombay",
+      "dates": "2023 – 28",
+      "gpa": "9.61 / 10.00, with Honors"
+    },
+    {
+      "degree": "Class 11–12",
+      "institution": "Ryan International School, Indore",
+      "dates": "2021 – 23",
+      "minor": true
+    },
+    {
+      "degree": "Nursery – Class 10",
+      "institution": "Choithram School North Campus, Indore",
+      "dates": "2008 – 21",
+      "minor": true
+    }
+  ],
+  "research": [
+    {
+      "project": "josephson"
+    },
+    {
+      "title": "Nanofabrication Training",
+      "dates": "Sept 2026 – Present",
+      "where": "Quantum Materials and Devices Laboratory · IIT Bombay",
+      "bullets": [
+        "Selected as the only undergraduate in a cohort of 8 for a 4-month training on E-Beam Lithography",
+        "Trained in optical lithography, SEM and vacuum systems in a cleanroom environment",
+        "Getting trained on DC and RF magnetron sputtering systems for thin-film deposition at the Quantum Materials and Devices Laboratory"
+      ]
+    },
+    {
+      "project": "phonons"
+    },
+    {
+      "project": "ion-trap"
+    }
+  ],
+  "keyProjects": [
+    "topological-bands",
+    "star-clusters"
+  ],
+  "skills": {
+    "Instruments": [
+      "Electron Beam Lithography and SEM (Zeiss Gemini 1)",
+      "DC and RF Magnetron Sputtering System",
+      "Cryostat (Oxford Teslatron PT)",
+      "Optical Microscope",
+      "Oscilloscope",
+      "Function Generator"
+    ],
+    "Software": [
+      "CleWin",
+      "NPGS",
+      "QCAD",
+      "LTSpice",
+      "MATLAB",
+      "Scilab",
+      "ImageJ",
+      "SAOImage DS9",
+      "Origin",
+      "SolidWorks",
+      "Ansys"
+    ],
+    "Languages": [
+      "C/C++",
+      "Python (QCoDeS, NumPy, Pandas, Matplotlib, SciPy, Scikit)",
+      "HTML",
+      "LaTeX",
+      "Markdown"
+    ]
+  },
+  "courses": {
+    "Physics": [
+      "Magnetism and Superconductivity",
+      "Nanoscale Quantum Transport",
+      "Applied Solid State Physics",
+      "Introduction to Condensed Matter Physics",
+      "Semiconductors",
+      "Geometry and Topology in Quantum Matter",
+      "Quantum Mechanics I and II",
+      "Solid State and Nuclear Physics Lab",
+      "Statistical Mechanics",
+      "Computational Many Body Physics",
+      "Quantum Information Computing",
+      "Electromagnetic Theory",
+      "Classical Mechanics"
+    ],
+    "Electronics": [
+      "Analog Electronics Lab",
+      "Electronics Engineering",
+      "Digital Electronics and Microprocessors Lab"
+    ],
+    "Mathematics": [
+      "Linear Algebra",
+      "Differential Equations",
+      "Complex Analysis and Integral Transform",
+      "Numerical Analysis",
+      "Multivariable Calculus"
+    ],
+    "Others": [
+      "Computer Programming",
+      "Artificial Intelligence and Data Science",
+      "Entrepreneurship and Innovation"
+    ]
+  },
+  "coursesAlso": [
+    "Nonlinear Dynamics",
+    "Waves and Oscillations",
+    "Thermodynamics",
+    "Astrophysics",
+    "General Physics Lab",
+    "Chemistry Lab",
+    "Management",
+    "Economics"
+  ],
+  "teaching": [
+    {
+      "code": "PH 309",
+      "course": "Quantum Mechanics II",
+      "prof": "Prof. Pichai Ramadevi",
+      "dates": "Aug – Nov 2026"
+    },
+    {
+      "code": "PH 312",
+      "course": "Electromagnetism",
+      "prof": "Prof. Kantimay Das Gupta",
+      "dates": "Jan – May 2026"
+    },
+    {
+      "code": "PH 221",
+      "course": "Analog Electronics",
+      "prof": "Prof. Pradeep Sarin",
+      "dates": "Aug – Nov 2025"
+    },
+    {
+      "code": "PH 110",
+      "course": "Introduction to Classical and Quantum Mechanics",
+      "prof": "Prof. Alok Shukla",
+      "dates": "Jan – May 2025"
+    }
+  ],
+  "journalClub": {
+    "role": "Secretary of Journal Club",
+    "where": "Department of Physics · IIT Bombay",
+    "dates": "May 2025 – Present",
+    "bullets": [
+      "Organized a series of physics seminars to expand students’ engagement with diverse research domains",
+      "Organizing a conference aimed at freshmen and sophomores to introduce them to academic research through poster presentations and speaker sessions"
+    ]
+  },
+  "honors": [
+    {
+      "text": "All India Rank 585 in IIT-JEE Mains, out of over 1.5 million candidates",
+      "year": "2023"
+    },
+    {
+      "text": "All India Rank 782 in IIT-JEE Advanced, out of 0.2 million+ candidates",
+      "year": "2023"
+    },
+    {
+      "text": "NTSE Fellowship, offered to only 2000 students nationwide by the Government of India",
+      "year": "2021"
+    }
+  ],
+  "nius": {
+    "title": "National Initiative on Undergraduate Sciences (NIUS)",
+    "about": "A 14-day research camp held at the Homi Bhabha Centre for Science Education (HBCSE), organized by TIFR.",
+    "bullets": [
+      "Selected among the top 72 students nationwide for the NIUS camp",
+      "Attended advanced sessions and lab visits on quantum optics, semiconductors and condensed matter physics"
+    ]
+  },
+  "references": [
+    {
+      "name": "Prof. Avradeep Pal",
+      "position": "Assistant Professor, MEMS, IIT Bombay",
+      "url": "https://www.iitb.ac.in/mems/en/prof-avradeep-pal.html"
+    },
+    {
+      "name": "Prof. Ludger Wirtz",
+      "position": "Professor, Physics, University of Luxembourg",
+      "url": "https://www.uni.lu/fstm-en/people/ludger-wirtz/"
+    },
+    {
+      "name": "Prof. Kantimay Das Gupta",
+      "position": "Professor, Physics, IIT Bombay",
+      "url": "https://www.phy.iitb.ac.in/en/employee-profile/kantimay-das-gupta"
+    },
+    {
+      "name": "Prof. Pichai Ramadevi",
+      "position": "Professor, Physics, IIT Bombay"
+    }
+  ],
+  "rover": {
+    "team": "Mars Rover Team, IIT Bombay",
+    "guide": "Prof. P. J. Guruprasad",
+    "dates": "Oct 2023 – Present",
+    "summary": "A 40-member team developing a semi-autonomous rover for traversing difficult terrains.",
+    "paper": {
+      "title": "Design and Fabrication of Mars Rover Prototype",
+      "venue": "5th SSEA, TU Munich",
+      "year": "2026",
+      "note": "Co-author",
+      "url": "https://mediatum.ub.tum.de/1857591"
+    },
+    "missions": [
+      {
+        "code": "URC-23",
+        "year": "2023",
+        "event": "University Rover Challenge",
+        "where": "USA",
+        "result": "1st among Indian teams",
+        "detail": "Against 100+ international teams."
+      },
+      {
+        "code": "IRC-23",
+        "year": "2023",
+        "event": "International Rover Challenge: Astrobiology Expedition Mission",
+        "where": "BITS Pilani, Goa",
+        "result": "1st",
+        "detail": "Conducted by the Space Robotics Society."
+      },
+      {
+        "code": "ERC-25",
+        "year": "2025",
+        "event": "European Rover Challenge",
+        "result": "2nd",
+        "detail": "Contested by over 24 teams from around the world."
+      },
+      {
+        "code": "SSEA-26",
+        "year": "2026",
+        "event": "5th SSEA, TU Munich",
+        "where": "Munich, Germany",
+        "result": "Paper",
+        "detail": "Co-authored “Design and Fabrication of Mars Rover Prototype”."
+      },
+      {
+        "code": "LEAD-26",
+        "year": "2026",
+        "event": "Overall Team Lead",
+        "where": "IIT Bombay",
+        "result": "Lead",
+        "detail": "Leading the 40-member team: budget, sponsors and 4 subsystems."
+      }
+    ],
+    "roles": [
+      {
+        "title": "Senior Design Engineer",
+        "unit": "Robotic Arm Subsystem",
+        "dates": "Oct 2023 – Apr 2025",
+        "bullets": [
+          "Designed a 5-DOF, highly maneuverable robotic arm around a custom zero-backlash cycloidal gearbox, replacing the redundant 6-DOF arm",
+          "Optimized the end effector to prevent back-drive and reach millimetre-level precision using encoder feedback, inverse kinematics and PID control, for tasks like autonomous keyboard typing",
+          "Designed and implemented a differential gearbox and a 4-bar linkage differential for rover stability",
+          "Moved the suspension from Rocker-Bogie to ORFL, and designed a split-wheel system that reduces camber, cutting bending loads and extending chassis life"
+        ]
+      },
+      {
+        "title": "Mechanical & R&D Lead",
+        "unit": "Arm · Life Detection · Mobility",
+        "dates": "May 2025 – Mar 2026",
+        "bullets": [
+          "Mentored a team of 12 working on the Robotic Arm, Life-Detection and Mobility subsystems",
+          "Engineered a high-precision, zero-backlash strain-wave gearbox to replace the bulkier cycloidal gearbox",
+          "Implemented explicit steering control for the four-wheel drive to improve yaw motion and chassis stability",
+          "Worked on a multilayered gearbox (smaller size, higher reduction ratio) and a BLDC-driven belt-drive system to stabilize the robotic arm"
+        ]
+      },
+      {
+        "title": "Overall Team Lead",
+        "unit": "Mars Rover Team",
+        "dates": "Mar 2026 – Present",
+        "bullets": [
+          "Raised a budget of 1.7M+ INR from the institute and industry sponsors, managed across 4 subsystems",
+          "Acquired sponsorships from PCB Power India, OnlyScrews, Protospace Mfg USA and Intel (AI PC)"
+        ]
+      }
+    ],
+    "sponsors": [
+      "PCB Power India",
+      "OnlyScrews",
+      "Protospace Mfg USA",
+      "Intel (AI PC)"
+    ],
+    "telemetry": [
+      {
+        "k": "URC 2023",
+        "v": "1st",
+        "note": "among Indian teams"
+      },
+      {
+        "k": "ERC 2025",
+        "v": "2nd",
+        "note": "of 24+ teams"
+      },
+      {
+        "k": "Team",
+        "v": "40",
+        "note": "members, 4 subsystems"
+      },
+      {
+        "k": "Budget",
+        "v": "₹1.7M+",
+        "note": "raised as Team Lead"
+      }
+    ]
+  },
+  "braille": {
+    "title": "Braillify: a low-cost 8-dot Braille reader",
+    "dates": "Dec 2024 – Present",
+    "bullets": [
+      "Developing an affordable 8-dot handheld Braille reader using electromagnetic actuation, focused on reducing manufacturing complexity so the technology is more accessible to visually impaired people",
+      "Each Braille pin is driven by its own electromagnetic actuator, so text can be displayed dynamically, in real time",
+      "Integrated Bluetooth and Wi-Fi for wireless connectivity, and a built-in multipurpose Braille keyboard",
+      "Refined components and minimized material use to keep manufacturing simple and the device affordable"
+    ]
+  },
+  "life": {
+    "intro": "Outside the lab and the rover workshop.",
+    "entries": [
+      {
+        "when": "Autumn 2025",
+        "title": "Trekking in the Sahyadris",
+        "text": "Taking a break from academics, I joined the hiking club and explored the peaks around Maharashtra. A much-needed refresh.",
+        "image": "images/web/trek.webp",
+        "alt": "A hiker sitting on a rocky summit above a green valley"
+      },
+      {
+        "when": "Spring 2025",
+        "title": "Late-night guitar sessions",
+        "text": "Picked up the acoustic guitar. Spent countless nights in the hostel wing jamming with friends instead of studying for minors.",
+        "image": "images/web/guitar.webp",
+        "alt": "An acoustic guitar leaning against a bed in a lamp-lit room"
+      },
+      {
+        "when": "2023",
+        "title": "Volleyball",
+        "text": "Our team finished 2nd in the Institute Volleyball League of IIT Bombay, among 8 competing teams."
+      }
+    ],
+    "extras": [
+      {
+        "text": "Ranked 3rd in Physics Bazinga, a physics quiz organized by the Maths and Physics Club of IIT Bombay",
+        "year": "2025"
+      },
+      {
+        "text": "Ranked 2nd in Astrophysics GC, an astronomy competition organized by IIT Bombay for its students",
+        "year": "2025"
+      },
+      {
+        "text": "Vice-Chaired the United Nations Human Rights Council (UNHRC) at CNMUN (Model United Nations)",
+        "year": "2020"
+      }
+    ]
+  },
+  "mainProjects": [
+    "josephson",
+    "phonons",
+    "ion-trap",
+    "topological-bands",
+    "star-clusters",
+    "gyro-controller",
+    "braillify"
+  ],
+  "sideProjects": [
+    "surface-states",
+    "impact-circuit",
+    "grover"
+  ],
+  "academicProjects": [
+    "josephson",
+    "phonons",
+    "ion-trap",
+    "topological-bands",
+    "star-clusters"
+  ],
+  "academicStudies": [
+    "surface-states",
+    "grover",
+    "impact-circuit"
+  ],
+  "technicalProjects": [
+    "rover",
+    "gyro-controller",
+    "braillify",
+    "lock-in-amplifier"
+  ]
+}

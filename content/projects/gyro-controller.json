@@ -1,0 +1,32 @@
+{
+  "slug": "gyro-controller",
+  "theme": "blueprint",
+  "kind": "Lab project",
+  "title": "Gyroscopic Motion Controller",
+  "short": "A Kalman-filtered IMU controller driving a custom 3+1 DOF arm.",
+  "group": "Digital Electronics and Microprocessors Lab",
+  "institution": "IIT Bombay",
+  "dates": "Jan 2025 – Apr 2025",
+  "tags": [
+    "MPU6050",
+    "Kalman filter",
+    "Embedded",
+    "Robotics"
+  ],
+  "summary": "A hand-held motion controller: tilt it, and a small robotic arm follows.",
+  "role": [
+    "Built the controller and the arm"
+  ],
+  "method": [
+    "Motion sensing with an MPU6050 (gyroscope + accelerometer)",
+    "A Kalman filter for noise reduction and stable estimation"
+  ],
+  "results": [
+    "Designed and controlled a custom 3+1 DOF actuated arm with the self-built controller"
+  ],
+  "links": [],
+  "category": "main",
+  "images": [],
+  "figure": "imu",
+  "area": "engineering"
+}

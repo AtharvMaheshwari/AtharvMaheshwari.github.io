@@ -1,0 +1,32 @@
+{
+  "slug": "braillify",
+  "category": "main",
+  "theme": "braille",
+  "kind": "Entrepreneurship project",
+  "title": "Braillify: 8-dot Braille Reader",
+  "short": "A low-cost handheld 8-dot Braille reader with electromagnetic pin actuation.",
+  "group": "Entrepreneurship project",
+  "dates": "Dec 2024 – Present",
+  "tags": [
+    "Product design",
+    "Electromagnetics",
+    "Bluetooth / Wi-Fi",
+    "Accessibility"
+  ],
+  "summary": "Refreshable Braille displays are expensive. Braillify is an affordable 8-dot handheld reader that uses electromagnetic actuation and keeps manufacturing simple, so the technology reaches more visually impaired people.",
+  "role": [
+    "Developing the device: actuation, electronics and design for low-cost manufacture"
+  ],
+  "method": [
+    "8-dot Braille for an expanded character set",
+    "An electromagnetic actuation system that drives each Braille pin individually, for real-time text display",
+    "Bluetooth and Wi-Fi connectivity, and a built-in multipurpose Braille keyboard"
+  ],
+  "results": [
+    "A design refined for cost-effective manufacturing: fewer, simpler components and less material"
+  ],
+  "links": [],
+  "images": [],
+  "viz": "braille",
+  "area": "engineering"
+}

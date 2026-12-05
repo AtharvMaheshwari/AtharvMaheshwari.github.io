@@ -1,0 +1,69 @@
+{
+  "intro": "Notes, reports and other material from my courses and projects, free to read and reuse. If something helps you or you spot a mistake, write to me.",
+  "categories": [
+    {
+      "id": "notes",
+      "title": "Course notes",
+      "blurb": "Handwritten and typed notes from courses at IIT Bombay.",
+      "items": []
+    },
+    {
+      "id": "docs",
+      "title": "Project documents",
+      "blurb": "Reports, slides and code for projects. Most open a Google Drive folder.",
+      "items": [
+        {
+          "title": "Unconventional Josephson Effect",
+          "kind": "Project docs",
+          "meta": "Research, Jan 2026 – Present",
+          "url": "https://drive.google.com/drive/folders/1QOK7ZXGhrFMtlfSZbipqsnILoN4IOxiT",
+          "desc": "Planar Nb–Al–Nb Josephson junctions made with e-beam lithography, and an experimental review of the Josephson effect.",
+          "project": "josephson"
+        },
+        {
+          "title": "Ion Trap and its Mechanical Analog",
+          "kind": "Project docs",
+          "meta": "Research, Jan 2025 – Jul 2025",
+          "url": "https://drive.google.com/drive/folders/1RZL29PEBHscIB5iPaX2fxlUUSOwS8Cmf?usp=drive_link",
+          "desc": "A 3D-printed rotating saddle that traps a ball the way a Paul trap traps an ion.",
+          "project": "ion-trap"
+        },
+        {
+          "title": "Mass Function and Distance of Star Clusters",
+          "kind": "Project docs",
+          "meta": "Course project, Aug 2025 – Nov 2025",
+          "url": "https://drive.google.com/drive/folders/1A_FQBPFfBGAy_gLLGw70J83VYa1khj9m",
+          "desc": "Photometry of two open clusters with the GROWTH-India Telescope: distance, mass function and age.",
+          "project": "star-clusters"
+        },
+        {
+          "title": "Surface States in Periodic Potentials",
+          "kind": "Project docs",
+          "meta": "Course project, Aug 2025 – Nov 2025",
+          "url": "https://drive.google.com/drive/folders/1nk-7GmqD-V8RLlTT0aw0bUeXHAgEGVTK",
+          "desc": "Shockley vs Tamm states in finite 1-D crystals, extended to 3-D surface bands."
+        },
+        {
+          "title": "Electronic Circuit Equivalent of a Mechanical Impacting System",
+          "kind": "Project docs",
+          "meta": "Course project, Aug 2024 – Nov 2024",
+          "url": "https://drive.google.com/drive/folders/1lfOzaXCqHNLfUTIKyEZ1M0EY2NAypU2-",
+          "desc": "Chaos between period-1 and period-2 in soft and hard impacting oscillators, built as circuits."
+        },
+        {
+          "title": "Grover’s Quantum Search Algorithm in Qiskit",
+          "kind": "Project docs",
+          "meta": "Course project, Aug 2025 – Nov 2025",
+          "url": "https://drive.google.com/drive/folders/1IpcOO9ZUJ7aat4ft4y0939lnbu3oFc8u",
+          "desc": "n-qubit Grover search with custom oracles and diffusion operators."
+        }
+      ]
+    },
+    {
+      "id": "other",
+      "title": "Other material",
+      "blurb": "Problem sets, reading lists, talks and anything else worth sharing.",
+      "items": []
+    }
+  ]
+}

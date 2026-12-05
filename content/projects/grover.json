@@ -1,0 +1,39 @@
+{
+  "slug": "grover",
+  "theme": "default",
+  "kind": "Course project",
+  "title": "Grover’s Quantum Search Algorithm in Qiskit",
+  "short": "n-qubit Grover search with custom oracles and diffusion operators.",
+  "supervisor": "Prof. Siddhartha Santra",
+  "group": "Quantum Information & Computing",
+  "institution": "IIT Bombay",
+  "dates": "Aug 2025 – Nov 2025",
+  "tags": [
+    "Qiskit",
+    "Python",
+    "Quantum algorithms"
+  ],
+  "summary": "Grover’s algorithm, implemented for n qubits, with a look at what changes on real quantum hardware.",
+  "role": [
+    "Implemented the algorithm in Python with Qiskit"
+  ],
+  "method": [
+    "Implemented Grover’s quantum search for n-qubit systems (a search space of size 2ⁿ)",
+    "Designed custom oracles and diffusion operators to find one or more marked states in an unsorted quantum database"
+  ],
+  "results": [
+    "Explored the practical challenges of running Grover’s algorithm on existing quantum hardware, and compared its performance with classical search"
+  ],
+  "links": [
+    {
+      "label": "Docs",
+      "url": "https://drive.google.com/drive/folders/1IpcOO9ZUJ7aat4ft4y0939lnbu3oFc8u"
+    }
+  ],
+  "category": "side",
+  "points": [
+    "Grover’s search for n qubits (a 2ⁿ search space) in Qiskit",
+    "Custom oracles and diffusion operators for one or more marked states",
+    "Compared with classical search and looked at limits on current hardware"
+  ]
+}

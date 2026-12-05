@@ -1,0 +1,93 @@
+{
+  "slug": "josephson",
+  "theme": "chip",
+  "kind": "Research",
+  "title": "Unconventional Josephson Effect",
+  "short": "Planar Nb–Al–Nb Josephson junctions made with e-beam lithography, and an experimental review of the Josephson effect.",
+  "supervisor": "Prof. Avradeep Pal",
+  "supervisorUrl": "https://www.iitb.ac.in/mems/en/prof-avradeep-pal.html",
+  "group": "Quantum Materials and Devices Laboratory",
+  "groupUrl": "https://sites.google.com/view/qmdlab/home",
+  "institution": "IIT Bombay",
+  "dates": "Jan 2026 – Present",
+  "tags": [
+    "Superconductivity",
+    "Josephson junctions",
+    "E-beam lithography",
+    "Photolithography",
+    "Sputtering",
+    "Fractional Josephson effect"
+  ],
+  "summary": "Planar superconductor–normal metal–superconductor (S-N-S) junctions, Nb–Al–Nb, made with one photolithography step and one electron-beam lithography step instead of the four stages a tri-layer junction needs. Alongside, I'm writing an experimental review of the Josephson effect, starting with the fractional (4π-periodic) Josephson effect.",
+  "role": [
+    "B.Tech Project (BTP I and II) in the Quantum Materials and Devices Lab, supervised by Prof. Avradeep Pal; department supervisor Prof. Hridis Pal",
+    "Trained in DC and RF magnetron sputtering, Ar-ion milling and electron-beam lithography (the only undergraduate in a cohort of 8)",
+    "Designed the junction patterns and took the planar Nb–Al–Nb junction through fabrication",
+    "Writing an experimental review of the Josephson effect"
+  ],
+  "method": [
+    "Why planar: a tri-layer junction needs three materials deposited with clean interfaces, a 4-stage lithography process, and can't go below about 3 µm × 3 µm. A planar junction needs one film and two lithography stages, and one dimension can shrink to tens of nanometres, which lowers the critical current",
+    "Stage 1, photolithography: the Al central track and contact pads, patterned in AZ-5214E resist and Ar-ion milled",
+    "Stage 2, e-beam lithography: the pattern drawn in CleWin, alignment windows and markers in QCAD, the writing sequence in NPGS. Five junctions with barrier widths of 1 µm, 500, 300, 200 and 150 nm; the Nb track narrowed from 2 µm to 1 µm for the smallest barriers to limit proximity exposure",
+    "Focusing on Au nanoparticles and then on scratches at the sample edge, then aligning the stage to the photolithography markers under the SEM before writing",
+    "Nb sputtered and lifted off, leaving Nb tracks on the Al track: a lateral Nb–Al–Nb junction that behaves as S-N-S between the two critical temperatures"
+  ],
+  "results": [
+    "The first planar Nb–Al–Nb pattern written and developed. A patchy first PMMA coat (carbon left by a mock SEM alignment) was fixed with O₂ plasma ashing",
+    "Review so far: the theory of the fractional Josephson effect (Andreev bound states, a 4π-periodic current-phase relation, missing odd Shapiro steps, emission at half the Josephson frequency) and experiments on InSb and InAs nanowires, HgTe and a Bi₁₋ₓSbₓ Dirac semimetal, with caveats such as quasiparticle poisoning and Landau–Zener transitions",
+    "Next: electrical measurements of the junctions, better reproducibility, and exotic barriers, starting with the non-collinear antiferromagnet Mn₃Sn"
+  ],
+  "links": [
+    {
+      "label": "Docs",
+      "url": "https://drive.google.com/drive/folders/1QOK7ZXGhrFMtlfSZbipqsnILoN4IOxiT"
+    },
+    {
+      "label": "QMD Lab",
+      "url": "https://sites.google.com/view/qmdlab/home"
+    }
+  ],
+  "category": "main",
+  "images": [
+    {
+      "src": "images/projects/josephson/planar_jj_parameters.webp",
+      "caption": "Planar junction geometry: barrier width L, track width W, thickness t; area A = W × t.",
+      "alt": "The planar junction: barrier width L, track width W and film thickness t set the junction area A = W × t.",
+      "w": 1600,
+      "h": 750,
+      "wide": true
+    },
+    {
+      "src": "images/projects/josephson/planar_jj_probes.webp",
+      "caption": "Four-probe layout: current through the outer pads, voltage across the junction.",
+      "alt": "Four-probe layout: current through the outer pads, voltage measured across the junction.",
+      "w": 1600,
+      "h": 1410
+    },
+    {
+      "src": "images/projects/josephson/trilayer_final.webp",
+      "caption": "Tri-layer (vertical) junction, for comparison.",
+      "alt": "For comparison: a vertically stacked tri-layer junction, with an insulator coating and superconducting contacts on top.",
+      "w": 1600,
+      "h": 667
+    },
+    {
+      "src": "images/projects/josephson/setup.webp",
+      "caption": "SEM and e-beam lithography setup.",
+      "alt": "The SEM and e-beam lithography setup used to write the junctions.",
+      "w": 1600,
+      "h": 720,
+      "wide": true
+    },
+    {
+      "src": "images/projects/josephson/atharv_abijith_with_ebl_setup.webp",
+      "caption": "At the e-beam lithography setup, in the cleanroom.",
+      "alt": "Atharv and a labmate in cleanroom suits in front of the e-beam lithography setup",
+      "w": 1280,
+      "h": 964
+    }
+  ],
+  "area": "physics",
+  "cover": "images/projects/josephson/planar_jj_probes.webp",
+  "coverStyle": "object-fit:contain;padding:0.75rem"
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "gearboxes",
+  "category": "main",
+  "theme": "blueprint",
+  "kind": "Mars Rover Team",
+  "title": "Gearboxes & Drive Mechanisms",
+  "short": "Cycloidal, strain-wave and multilayered gearboxes, a belt drive, and differentials for rover stability.",
+  "supervisor": "Prof. P. J. Guruprasad",
+  "institution": "IIT Bombay",
+  "dates": "Oct 2023 – Mar 2026",
+  "tags": [
+    "Cycloidal drive",
+    "Strain-wave gearing",
+    "Differential",
+    "4-bar linkage",
+    "BLDC belt drive"
+  ],
+  "summary": "The drives behind the rover: zero-backlash reducers for the arm, and differential mechanisms that keep the chassis stable over rough terrain.",
+  "role": [
+    "Designed the zero-backlash cycloidal gearbox (as Senior Design Engineer)",
+    "Led the strain-wave and multilayered gearbox work (as Mechanical & R&D Lead)",
+    "Designed and implemented the differential gearbox and 4-bar linkage differential"
+  ],
+  "method": [
+    "Zero-backlash cycloidal gearbox for the 5-DOF arm",
+    "High-precision, zero-backlash strain-wave gearbox to replace the bulkier cycloidal gearbox",
+    "Multilayered gearbox to cut size while raising the reduction ratio",
+    "Belt-drive system driven by BLDC motors to stabilize the robotic arm",
+    "Differential gearbox and 4-bar linkage differential for rover stability"
+  ],
+  "results": [
+    "Arm precision at the millimetre level",
+    "A more compact reducer path from cycloidal to strain-wave gearing"
+  ],
+  "links": [],
+  "images": [],
+  "viz": "cycloid",
+  "area": "engineering",
+  "section": "rover"
+}

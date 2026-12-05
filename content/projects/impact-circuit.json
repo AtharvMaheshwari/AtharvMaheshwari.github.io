@@ -1,0 +1,39 @@
+{
+  "slug": "impact-circuit",
+  "theme": "default",
+  "kind": "Course project",
+  "title": "Electronic Circuit Equivalent of a Mechanical Impacting System",
+  "short": "Chaos between period-1 and period-2 in soft and hard impacting oscillators, built as circuits.",
+  "supervisor": "Prof. Punit Parmananda",
+  "group": "Non-Linear Dynamics",
+  "institution": "IIT Bombay",
+  "dates": "Aug 2024 – Nov 2024",
+  "tags": [
+    "Chaos",
+    "Bifurcations",
+    "Analog circuits"
+  ],
+  "summary": "Mechanical oscillators that hit a wall, softly or hard, and the electrical circuits that behave the same way.",
+  "role": [
+    "One of a three-member team"
+  ],
+  "method": [
+    "Stability analysis of mechanical soft- and hard-impact systems, and design of their electrical circuit analogs"
+  ],
+  "results": [
+    "Observed a narrow band of chaos between the period-1 and period-2 regimes of displacement amplitude, with bifurcations arising from changes in the soft-impact distance or the system energy",
+    "Presented the work to a class of 65 students, showing how chaotic behaviour appears in nonlinear systems"
+  ],
+  "links": [
+    {
+      "label": "Docs",
+      "url": "https://drive.google.com/drive/folders/1lfOzaXCqHNLfUTIKyEZ1M0EY2NAypU2-"
+    }
+  ],
+  "category": "side",
+  "points": [
+    "Stability analysis of soft- and hard-impact mechanical oscillators, and their electrical circuit analogs",
+    "Observed a narrow band of chaos between the period-1 and period-2 regimes",
+    "Presented to a class of 65 as a three-member team"
+  ]
+}

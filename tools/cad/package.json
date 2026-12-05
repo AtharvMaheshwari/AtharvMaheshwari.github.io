@@ -1,0 +1,1 @@
+{"name":"rover-cad-tools","private":true,"type":"module","description":"Build-only: turns the SolidWorks GLB export into small web models. Not shipped with the site.","dependencies":{"@gltf-transform/core":"^4.5.1","@gltf-transform/extensions":"^4.5.1","@gltf-transform/functions":"^4.5.1","meshoptimizer":"^1.3.0"}}

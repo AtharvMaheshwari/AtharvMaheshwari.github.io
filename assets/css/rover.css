@@ -1,0 +1,186 @@
+/* Rover: dark, cinematic HUD. Scoped to main.mc so the shared
+   header & footer keep the site-wide look. */
+
+.mc {
+  --bg: #05070a; --panel: #0b0f14; --line: #1c252e; --line-2: #2a3642;
+  --tx: #e8edf2; --dim: #8c99a6; --hot: #ff8a4c; --cool: #6fd3ff;
+  --hud: "Barlow Condensed", "Arial Narrow", var(--sans);
+  background: var(--bg); color: var(--tx);
+  color-scheme: dark;
+}
+.mc a { color: var(--cool); }
+.mc :focus-visible { outline-color: var(--hot); }
+.hud-label { font: 500 0.75rem/1.4 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--hot); margin: 0 0 0.75rem; }
+.hud-dim { color: var(--dim); }
+.mc h2 { font: 600 clamp(2rem, 5vw, 3.4rem)/0.95 var(--hud); text-transform: uppercase; letter-spacing: 0.01em; margin: 0; }
+.mc h3 { font-family: var(--hud); font-weight: 600; text-transform: uppercase; letter-spacing: 0.02em; }
+.mc-sec { padding-block: clamp(3.5rem, 9vw, 7rem); }
+.mc-sec + .mc-sec, .cad + .mc-sec { border-top: 1px solid var(--line); }
+.mc-head { margin-bottom: clamp(2rem, 5vw, 3rem); }
+
+/* hero */
+.mc-hero { position: relative; overflow: hidden; padding-block: clamp(4rem, 12vw, 9rem) clamp(3rem, 8vw, 5rem); border-bottom: 1px solid var(--line); isolation: isolate; }
+.mc-hero::before { content: ""; position: absolute; inset: 0; z-index: -2; background-image: linear-gradient(rgb(111 211 255 / 0.06) 1px, transparent 1px), linear-gradient(90deg, rgb(111 211 255 / 0.06) 1px, transparent 1px); background-size: 40px 40px; mask-image: radial-gradient(ellipse at 70% 30%, #000 10%, transparent 70%); -webkit-mask-image: radial-gradient(ellipse at 70% 30%, #000 10%, transparent 70%); }
+.mc-hero::after { content: ""; position: absolute; z-index: -1; right: -15%; top: -30%; width: 70vw; max-width: 900px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 40% 60%, rgb(255 110 50 / 0.28), rgb(160 50 20 / 0.08) 45%, transparent 68%); }
+.mc-scan { position: absolute; inset: 0; z-index: -1; background: repeating-linear-gradient(0deg, rgb(255 255 255 / 0.018) 0 1px, transparent 1px 3px); pointer-events: none; }
+.mc-hero h1 { font: 700 clamp(4rem, 15vw, 11rem)/0.82 var(--hud); text-transform: uppercase; letter-spacing: -0.01em; margin: 0 0 1.5rem; color: #fff; }
+.mc-sub { max-width: 52ch; color: var(--dim); font-size: 1.0625rem; margin-bottom: clamp(2.5rem, 6vw, 4rem); }
+.mc-sub .mono { color: var(--tx); font-size: 0.875rem; white-space: nowrap; display: block; margin-top: 0.35rem; }
+.mc-guide { display: block; margin-top: 0.6rem; color: var(--tx); }
+.telemetry { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border-top: 1px solid var(--line-2); }
+.telemetry > div { padding: 1rem 1rem 0 0; display: grid; gap: 0.15rem; }
+.telemetry > div + div { padding-left: 1rem; border-left: 1px solid var(--line); }
+.telemetry dt { font: 500 0.6875rem/1.3 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--dim); }
+.telemetry dd { margin: 0; font: 600 clamp(2rem, 4.5vw, 3.2rem)/1 var(--hud); color: #fff; }
+.telemetry span { font-size: 0.8125rem; color: var(--dim); }
+@media (max-width: 700px) {
+  .telemetry { grid-template-columns: 1fr 1fr; }
+  .telemetry > div:nth-child(3) { padding-left: 0; border-left: 0; }
+  .telemetry > div:nth-child(n + 3) { border-top: 1px solid var(--line); margin-top: 1rem; }
+}
+
+/* mission log */
+.log { list-style: none; padding: 0; margin: 0; position: relative; }
+.log::before { content: ""; position: absolute; left: 47px; top: 20px; bottom: 20px; width: 1px; background: linear-gradient(var(--hot), var(--cool)); opacity: 0.5; }
+.log-item { position: relative; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: center; margin: 0; padding-block: 1.1rem; }
+.patch { width: 96px; height: 96px; filter: drop-shadow(0 6px 18px rgb(0 0 0 / 0.6)); transition: transform .4s ease; }
+.log-item:hover .patch { transform: rotate(-8deg) scale(1.04); }
+.log-body { padding: 1.1rem 1.25rem; border: 1px solid var(--line); border-radius: 4px; background: linear-gradient(90deg, var(--panel), transparent); }
+.log-meta { display: flex; gap: 1rem; font-size: 0.75rem; letter-spacing: 0.1em; color: var(--dim); margin: 0 0 0.35rem; }
+.log-meta span:first-child { color: var(--cool); }
+.log-body h3 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); margin: 0 0 0.2rem; line-height: 1.05; }
+.log-result { font: 600 1rem/1.3 var(--mono); color: var(--hot); margin: 0 0 0.25rem; }
+.log-detail { color: var(--dim); margin: 0; font-size: 0.9375rem; }
+@media (max-width: 560px) {
+  .log::before { left: 31px; }
+  .log-item { grid-template-columns: 64px minmax(0, 1fr); gap: 0.9rem; }
+  .patch { width: 64px; height: 64px; }
+}
+
+/* roles */
+.roles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.role { background: var(--bg); padding: clamp(1.25rem, 3vw, 1.75rem); }
+.role-n { font-size: 0.75rem; color: var(--hot); letter-spacing: 0.14em; margin: 0 0 0.75rem; }
+.role h3 { font-size: 1.7rem; margin: 0 0 0.25rem; line-height: 1; }
+.role-meta { font-size: 0.75rem; color: var(--cool); margin: 0; letter-spacing: 0.04em; }
+.role ul { padding-left: 1rem; color: #c3ccd5; font-size: 0.9375rem; }
+.role li::marker { color: var(--hot); content: "▸  "; }
+@media (max-width: 960px) { .roles { grid-template-columns: 1fr; } }
+.sponsors { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+.sponsors .hud-label { margin: 0; color: var(--dim); }
+.sponsors ul { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; padding: 0; margin: 0; }
+.sponsors li { margin: 0; font: 600 1.15rem/1 var(--hud); text-transform: uppercase; letter-spacing: 0.04em; padding: 0.55rem 0.9rem; border: 1px solid var(--line-2); border-radius: 2px; }
+
+/* CAD bay: tall track, sticky stage */
+.cad { border-top: 1px solid var(--line); padding-top: clamp(3.5rem, 9vw, 7rem); }
+.cad-intro { color: var(--dim); margin: 0.75rem 0 0; }
+.cad-track { height: calc(var(--steps) * 85vh + 100vh); position: relative; }
+.cad-sticky { position: sticky; top: 3.75rem; height: calc(100vh - 3.75rem); height: calc(100svh - 3.75rem); display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(16rem, 1fr); gap: 1.5rem; padding: 1rem var(--gutter) 1.5rem; max-width: calc(var(--maxw) + 2 * var(--gutter)); margin-inline: auto; }
+.cad-stage { position: relative; border: 1px solid var(--line); border-radius: 4px; background: radial-gradient(ellipse at 50% 45%, #0f1720, var(--bg) 75%); overflow: hidden; min-height: 0; }
+.cad-canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; }
+.cad-poster { position: absolute; inset: 0; display: grid; place-items: center; align-content: center; gap: 1rem; padding: 1.5rem; text-align: center; transition: opacity .4s; }
+.cad-poster img { width: min(60%, 320px); height: auto; border-radius: 4px; opacity: 0.9; }
+.cad-poster.hidden { opacity: 0; pointer-events: none; }
+.cad-msg { font-size: 0.8125rem; color: var(--dim); min-height: 1.2em; margin: 0; max-width: 36ch; }
+.hud-btn { font: 500 0.8125rem/1 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; padding: 0.85rem 1.2rem; background: transparent; color: var(--hot); border: 1px solid var(--hot); border-radius: 2px; cursor: pointer; }
+.hud-btn:hover:not(:disabled) { background: var(--hot); color: var(--bg); }
+.hud-btn:disabled { opacity: 0.5; cursor: progress; }
+.hud-corner { position: absolute; width: 18px; height: 18px; border: 1.5px solid var(--cool); opacity: 0.7; pointer-events: none; }
+.hud-corner.tl { left: 10px; top: 10px; border-right: 0; border-bottom: 0; }
+.hud-corner.tr { right: 10px; top: 10px; border-left: 0; border-bottom: 0; }
+.hud-corner.bl { left: 10px; bottom: 10px; border-right: 0; border-top: 0; }
+.hud-corner.br { right: 10px; bottom: 10px; border-left: 0; border-top: 0; }
+.cad-readout { position: absolute; left: 36px; top: 14px; margin: 0; font-size: 0.75rem; letter-spacing: 0.16em; color: var(--cool); pointer-events: none; }
+.cad-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.cad-steps { list-style: none; padding: 0; margin: 0; align-self: center; display: grid; gap: 0.25rem; }
+.cad-steps li { margin: 0; }
+.cad-steps button { display: grid; grid-template-columns: 2rem minmax(0, 1fr); gap: 0 0.5rem; width: 100%; text-align: left; padding: 0.6rem 0.75rem; background: transparent; border: 0; border-left: 2px solid var(--line-2); color: var(--dim); cursor: pointer; transition: color .3s, border-color .3s, background .3s; }
+.cad-steps .mono { font-size: 0.75rem; padding-top: 0.2rem; }
+.cs-t { font: 600 1.15rem/1.15 var(--hud); text-transform: uppercase; letter-spacing: 0.03em; }
+.cs-c { grid-column: 2; font-size: 0.8438rem; line-height: 1.45; max-height: 0; overflow: hidden; opacity: 0; transition: max-height .4s, opacity .4s, margin .4s; }
+.cad-steps button.on { color: var(--tx); border-left-color: var(--hot); background: linear-gradient(90deg, rgb(255 138 76 / 0.08), transparent); }
+.cad-steps button.on .mono { color: var(--hot); }
+.cad-steps button.on .cs-c { max-height: 8rem; opacity: 1; margin-top: 0.35rem; color: #c3ccd5; }
+.cad-note { font-size: 0.75rem; color: var(--dim); padding-bottom: 2rem; margin: 0 auto; }
+@media (max-width: 860px) {
+  .cad-track { height: calc(var(--steps) * 60vh + 100vh); }
+  .cad-sticky { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; gap: 0.75rem; padding-bottom: 1rem; }
+  .cad-steps { align-self: end; }
+  .cad-steps li { display: none; }
+  .cad-steps li:has(button.on) { display: block; }
+  .cad-steps button { border-left-color: var(--hot); background: var(--panel); }
+}
+
+/* drive library */
+.lib { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.lib-card { border: 1px solid var(--line); border-radius: 4px; padding: 1rem 1rem 1.25rem; background: var(--panel); display: flex; flex-direction: column; gap: 0.5rem; }
+.lib-art { aspect-ratio: 10 / 7; border-bottom: 1px solid var(--line); margin: -0.25rem -0.25rem 0.5rem; display: grid; place-items: center; }
+.lib-art svg { width: 100%; height: 100%; }
+.lib-card h3 { font-size: 1.35rem; margin: 0; line-height: 1.05; }
+.lib-card p { margin: 0; color: #b5c0cb; font-size: 0.9063rem; }
+.lib-card .lib-status { margin-top: auto; padding-top: 0.5rem; font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cool); }
+@media (max-width: 1000px) { .lib { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .lib { grid-template-columns: 1fr; } }
+
+
+/* publication */
+.pub { border-left: 2px solid var(--hot); padding: 0.5rem 0 0.5rem 1.5rem; max-width: 46rem; }
+.pub h3 { font-size: clamp(1.6rem, 3.5vw, 2.4rem); line-height: 1.05; margin: 0.5rem 0; }
+.pub p { margin: 0; }
+
+/* hero photo + logo */
+.mrt-logo { width: 84px; height: auto; filter: invert(1); opacity: 0.9; margin-bottom: 1.25rem; display: block; }
+.hero-photo-r { margin: 0 0 clamp(2rem, 5vw, 3rem); }
+.hero-photo-r img { width: 100%; height: auto; max-height: 70vh; object-fit: cover; border: 1px solid var(--line-2); border-radius: 4px; display: block; }
+.hero-photo-r figcaption { margin-top: 0.5rem; font-size: 0.75rem; color: var(--dim); }
+
+/* overview */
+@media (max-width: 860px) { .ov-grid { grid-template-columns: 1fr; } }
+.ov-lede { font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.55; color: var(--tx); max-width: 60ch; }
+.spec { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }
+.spec caption { text-align: left; }
+.spec th, .spec td { text-align: left; padding: 0.6rem 0.75rem 0.6rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.spec th { font: 500 0.75rem/1.5 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--dim); white-space: nowrap; width: 9.5rem; }
+
+/* subsystem sections */
+.sub-points { columns: 2 22rem; column-gap: clamp(1.5rem, 4vw, 3rem); padding-left: 1rem; color: #c3ccd5; margin: 0 0 clamp(2rem, 5vw, 3rem); }
+.sub-points li { break-inside: avoid; margin-bottom: 0.75rem; }
+.sub-points li::marker { color: var(--hot); }
+/* season strip (spec table removed) */
+@media (min-width: 760px) {
+      }
+
+/* free orbit controls, shown once the scroll sequence ends */
+.cad-free { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding: 0.75rem 1rem; background: linear-gradient(transparent, rgb(5 7 10 / 0.85)); }
+.cad-free[hidden] { display: none; }
+.cad-hint { margin: 0; font-size: 0.75rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cool); }
+.cad-slider { display: flex; align-items: center; gap: 0.6rem; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+.cad-slider input:disabled { opacity: .35; }
+.cad-slider input { accent-color: var(--hot); width: min(12rem, 40vw); }
+.cad-zoom { display: flex; gap: 0.4rem; }
+.cad-zoom .hud-btn { width: 2.25rem; height: 2.25rem; padding: 0; display: grid; place-items: center; font-size: 1.1rem; }
+.cad-stage.is-free .cad-canvas { cursor: grab; }
+.cad-stage.is-free .cad-canvas:active { cursor: grabbing; }
+
+/* CAD labels: dot on the part, leader line, tag beside it */
+.cad-label { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.cad-label.on { opacity: 1; }
+.cad-label .cl-dot { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: #ff8a4c; box-shadow: 0 0 0 2px rgb(5 7 10 / 0.7); }
+.cad-label .cl-line { position: absolute; left: 0; top: 0; height: 1px; background: #ff8a4c; transform-origin: 0 0; }
+.cad-label .cl-tag { position: absolute; left: 0; top: 0; font: 500 0.75rem/1 var(--mono); color: #e8edf2; background: rgb(5 7 10 / 0.82); border: 1px solid #ff8a4c; padding: 0.3rem 0.45rem; white-space: nowrap; }
+
+/* ---------- subsystem sections: heading + points side by side, figures in justified rows ---------- */
+.sub-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1rem clamp(2rem, 5vw, 4rem); align-items: end; margin-bottom: clamp(1.5rem, 3vw, 2.25rem); }
+.sub-top .mc-head { margin: 0; }
+.sub-top .sub-points { columns: 1; margin: 0; }
+@media (max-width: 860px) { .sub-top { grid-template-columns: 1fr; } }
+.rows { display: grid; gap: 1rem; }
+.row { display: flex; gap: 1rem; width: 100%; }
+.rfig { margin: 0; min-width: 0; }
+.rfig-img { background: #fff; border-radius: 2px; overflow: hidden; }
+.rfig-img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.rfig figcaption { margin-top: 0.5rem; font-size: 0.8125rem; line-height: 1.4; color: var(--dim); }
+@media (max-width: 640px) { .row { flex-wrap: wrap; } .rfig { flex-basis: 100% !important; } }
+.cad-how { margin: 0.75rem 0 0; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--cool); }
+.role-dates { margin: 0.2rem 0 0.9rem; font-size: 0.75rem; color: var(--dim); }
+.pub .hud-btn { display: inline-flex; margin-top: 0.75rem; text-decoration: none; }

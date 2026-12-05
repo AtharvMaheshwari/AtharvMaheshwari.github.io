@@ -1,0 +1,168 @@
+{
+  "name": "Agni",
+  "season": "International Rover Challenge 2026–27",
+  "credit": "Figures and specifications are from the team's System Design and Development Review for IRC 2027, Mars Rover Team, IIT Bombay.",
+  "heroPhoto": {
+    "src": "images/rover/last-iteration.webp",
+    "caption": "Previous iteration, on the field at IIT Bombay.",
+    "w": 1600,
+    "h": 900
+  },
+  "logo": "images/rover/mrt-logo.webp",
+  "overview": {
+    "lede": "Agni is the team's rover for IRC 2027: four wheels with explicit steering on a four-bar suspension, and a robotic arm on a linear base, built in-house. My work was mostly mechanical, with some electronics and controls.",
+    "figure": {
+      "src": "images/rover/agni-cad.webp",
+      "caption": "Agni (CAD).",
+      "w": 593,
+      "h": 591
+    }
+  },
+  "sections": [
+    {
+      "id": "mobility",
+      "label": "Mobility",
+      "title": "Chassis, suspension, wheels and steering",
+      "points": [
+        "Welded 19 mm aluminium chassis on a four-bar passive suspension; link lengths optimised with NSGA-II",
+        "30 cm wheels: laser-cut aluminium rim, TPU-95A grousers, three-quarter floating axle",
+        "Explicit steering through a 30:1 worm set, over 150 kg·cm at each wheel"
+      ],
+      "figures": [
+        {
+          "src": "images/rover/chassis.webp",
+          "caption": "Single-layer welded aluminium chassis.",
+          "w": 846,
+          "h": 735
+        },
+        {
+          "src": "images/rover/suspension.webp",
+          "caption": "Four-bar suspension.",
+          "w": 1176,
+          "h": 700
+        },
+        {
+          "src": "images/rover/steering.webp",
+          "caption": "Explicit steering gearbox, exploded.",
+          "w": 677,
+          "h": 692
+        },
+        {
+          "src": "images/rover/rocker-fea.webp",
+          "caption": "Differential rocker link, static analysis (Ansys).",
+          "w": 1200,
+          "h": 486,
+          "wide": true
+        },
+        {
+          "src": "images/rover/rim-fea.webp",
+          "caption": "Aluminium rim, static analysis (Ansys).",
+          "w": 1097,
+          "h": 730
+        },
+        {
+          "src": "images/rover/grousers.webp",
+          "caption": "TPU-95A grousers.",
+          "w": 457,
+          "h": 432
+        }
+      ],
+      "rows": [
+        [
+          "chassis",
+          "suspension",
+          "steering"
+        ],
+        [
+          "rocker-fea",
+          "rim-fea",
+          "grousers"
+        ]
+      ]
+    },
+    {
+      "id": "arm",
+      "label": "Robotic arm",
+      "title": "A 5 kg arm that holds its pose on power loss",
+      "points": [
+        "Zero-backlash cycloidal gearbox: 25:1, two out-of-phase discs on brass ring pins",
+        "Cascaded, multilayered shoulder gearbox: 4:1 planetary into the cycloidal, 100:1 in a compact package",
+        "Differential wrist: a two-axis bevel differential with a slip ring for continuous roll"
+      ],
+      "figures": [
+        {
+          "src": "images/rover/linear-base.webp",
+          "caption": "Linear base: MGN9H rails, lead-screw carriage.",
+          "w": 1002,
+          "h": 288,
+          "wide": true
+        },
+        {
+          "src": "images/rover/planetary.webp",
+          "caption": "4:1 planetary first stage.",
+          "w": 859,
+          "h": 853
+        },
+        {
+          "src": "images/rover/cycloidal.webp",
+          "caption": "Cycloidal second stage, sectioned.",
+          "w": 1105,
+          "h": 736
+        },
+        {
+          "src": "images/rover/cycloidal-disc.webp",
+          "caption": "Cycloidal disc.",
+          "w": 872,
+          "h": 796
+        },
+        {
+          "src": "images/rover/wrist.webp",
+          "caption": "Differential wrist.",
+          "w": 684,
+          "h": 561
+        },
+        {
+          "src": "images/rover/gripper.webp",
+          "caption": "Asymmetric gripper.",
+          "w": 610,
+          "h": 530
+        }
+      ],
+      "rows": [
+        [
+          "linear-base",
+          "planetary"
+        ],
+        [
+          "cycloidal",
+          "cycloidal-disc",
+          "wrist",
+          "gripper"
+        ]
+      ]
+    },
+    {
+      "id": "controls",
+      "label": "Electronics hardware & controls",
+      "title": "Nodes, drives and control loops",
+      "points": [
+        "Each wheel is a CAN node: an STM32 and a dual motor driver that stop if commands are lost",
+        "Steering angle from a magnetic encoder, a quadrature encoder and a gyro, fused by a Kalman filter at 100 Hz",
+        "BLDC shoulder and elbow on ODrive with field-oriented control and electromagnetic brakes"
+      ],
+      "figures": [
+        {
+          "src": "images/rover/power-housing.webp",
+          "caption": "Power housing.",
+          "w": 900,
+          "h": 637
+        }
+      ],
+      "rows": [
+        [
+          "power-housing"
+        ]
+      ]
+    }
+  ]
+}

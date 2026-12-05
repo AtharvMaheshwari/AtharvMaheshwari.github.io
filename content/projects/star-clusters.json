@@ -1,0 +1,40 @@
+{
+  "slug": "star-clusters",
+  "theme": "nightsky",
+  "kind": "Course project",
+  "title": "Mass Function and Distance of Star Clusters",
+  "short": "Photometry of two open clusters with the GROWTH-India Telescope: distance, mass function and age.",
+  "supervisor": "Prof. Varun Bhalerao",
+  "supervisorUrl": "https://www.phy.iitb.ac.in/en/content/prof-varun-bhalerao",
+  "group": "Astrophysics · GROWTH-India Telescope (GIT)",
+  "institution": "IIT Bombay",
+  "dates": "Aug 2025 – Nov 2025",
+  "tags": [
+    "Photometry",
+    "H-R diagram",
+    "Isochrones",
+    "Astrophysics"
+  ],
+  "summary": "Live observations of two open clusters from the GROWTH-India Telescope, turned into stellar temperatures, distances, masses and an age.",
+  "role": [
+    "Procured live GIT observations of two open clusters and carried the analysis through to a mass function and age"
+  ],
+  "method": [
+    "Photometric reduction in the u, g, r, i bands to extract apparent magnitudes, and stellar temperatures from the colour indices (g−r, g−i, u−g)",
+    "Estimated cluster distances and absolute magnitudes by aligning the observed sequence with the standard Hertzsprung–Russell diagram, and plotted absolute magnitude against temperature",
+    "Determined the spectral type and luminosity class of each star to estimate its mass"
+  ],
+  "results": [
+    "Constructed the cluster mass function",
+    "Fitted theoretical isochrones to estimate the age of the cluster"
+  ],
+  "links": [
+    {
+      "label": "Docs",
+      "url": "https://drive.google.com/drive/folders/1A_FQBPFfBGAy_gLLGw70J83VYa1khj9m"
+    }
+  ],
+  "category": "main",
+  "images": [],
+  "area": "physics"
+}
