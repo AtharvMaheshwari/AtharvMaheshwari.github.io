@@ -3,7 +3,7 @@
    - works out the site root (so the site runs at / or /homepage/)
    - renders the identical header + footer
    - theme toggle (light / dark), reveal-on-scroll
-   - content loading helpers (content/cv.json, content/projects/*.json)
+   - content loading helpers (content/*.json, content/projects/*.json)
    - the "cooling down" readout (pages with <body data-cooling>)
    ===================================================================== */
 (function () {
@@ -16,6 +16,9 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const $ = (sel, el = document) => el.querySelector(sel);
   const $$ = (sel, el = document) => [...el.querySelectorAll(sel)];
+  /* text from content/: fill("Hi {name}", {name}) → "Hi Atharv"; md() also escapes it, turns [text](link) into a link and \n into a line break */
+  const fill = (s, v = {}) => String(s ?? "").replace(/\{(\w+)\}/g, (m, k) => (k in v ? v[k] : m));
+  const md = (s, v) => esc(fill(s, v)).replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, (m, t, h) => `<a href="${url(h.replace(/&amp;/g, "&"))}">${t}</a>`).replace(/`([^`]+)`/g, "<code>$1</code>").replace(/\n/g, "<br>");
 
   const ICON = {
     sun: '<svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
@@ -30,8 +33,12 @@
 
   /* ---------- content loading ---------- */
   const cache = {};
-  const getJSON = (p) => (cache[p] ||= fetch(url(p)).then((r) => { if (!r.ok) throw new Error(p + " " + r.status); return r.json(); }));
-  const cv = () => getJSON("content/cv.json");
+  const getJSON = (p) => (cache[p] ||= fetch(url(p), { cache: "no-cache" }).then((r) => { if (!r.ok) throw new Error(p + " " + r.status); return r.json(); }));
+  /* all page data merged into one object; each part lives in its own file under content/ */
+  /* every file's "text" block (the fixed wording of that page) is kept apart under text.<file> */
+  const cv = () => (cache.__cv ||= Promise.all(["site", "home", "academics", "projects", "life", "rover/team"].map((f) => getJSON(`content/${f}.json`)))
+    .then(([site, home, academics, projects, life, rover]) => ({ ...site, ...home, ...academics, ...projects, ...life, rover,
+      text: { site: site.text, home: home.text, academics: academics.text, projects: projects.text, life: life.text } })));
   const project = (slug) => getJSON(`content/projects/${slug}.json`);
   const projects = (slugs) => Promise.all(slugs.map(project));
   const projectUrl = (slug) => url(`projects/${slug}/`);
@@ -40,42 +47,35 @@
   const rootEl = document.documentElement;
   function setTheme(t) { rootEl.dataset.theme = t; try { localStorage.setItem("theme", t); } catch (e) {} document.dispatchEvent(new CustomEvent("themechange", { detail: t })); }
 
-  /* ---------- header & footer ---------- */
-  const NAV = [
-    { id: "home", label: "Home", href: "" },
-    { id: "academics", label: "Academics & Research", href: "academics/" },
-    { id: "projects", label: "Projects", href: "projects/" },
-    { id: "rover", label: "Rover", href: "rover/", cls: "nav-mc" },
-    { id: "resources", label: "Resources", href: "resources/" },
-    { id: "life", label: "Life & Contact", href: "life/" },
-  ];
-
-  function renderHeader(page) {
-    const h = document.createElement("header");
-    h.className = "site-header";
+  /* ---------- header & footer (wording in content/site.json → text) ---------- */
+  /* the header is placed at once (so nothing jumps) and filled when content/site.json arrives */
+  const header = document.createElement("header");
+  header.className = "site-header";
+  document.body.prepend(header);
+  function renderHeader(page, site) {
+    const T = site.text, h = header, name = site.person.name;
     h.innerHTML = `
-      <a class="skip" href="#main">Skip to content</a>
+      <a class="skip" href="#main">${esc(T.skip)}</a>
       <div class="wrap">
-        <a class="brand" href="${url("")}" aria-label="Atharv Maheshwari, home"><span class="brand-mark" aria-hidden="true">AM</span><span>Atharv Maheshwari</span></a>
-        <nav class="nav" aria-label="Main">
+        <a class="brand" href="${url("")}" aria-label="${esc(fill(T.brandLabel, { name }))}"><span class="brand-mark" aria-hidden="true">${esc(T.monogram)}</span><span>${esc(name)}</span></a>
+        <nav class="nav" aria-label="${esc(T.navLabel)}">
           <ul id="nav-list">
-            ${NAV.map((n) => `<li><a href="${url(n.href)}" class="${n.cls || ""}" ${n.id === page ? 'aria-current="page"' : ""}>${n.label}</a></li>`).join("")}
+            ${T.nav.map((n) => `<li><a href="${url(n.href)}" ${n.id === page ? 'aria-current="page"' : ""}>${esc(n.label)}</a></li>`).join("")}
           </ul>
-          <button class="icon-btn theme-btn" type="button" aria-label="Switch between light and dark theme">${ICON.moon}${ICON.sun}</button>
-          <button class="icon-btn menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-list">${ICON.menu}</button>
+          <button class="icon-btn theme-btn" type="button" aria-label="${esc(T.themeToggle)}">${ICON.moon}${ICON.sun}</button>
+          <button class="icon-btn menu-btn" type="button" aria-label="${esc(T.menu)}" aria-expanded="false" aria-controls="nav-list">${ICON.menu}</button>
         </nav>
       </div>`;
-    document.body.prepend(h);
     $(".theme-btn", h).addEventListener("click", () => setTheme(rootEl.dataset.theme === "dark" ? "light" : "dark"));
     const mb = $(".menu-btn", h), list = $("#nav-list", h);
     mb.addEventListener("click", () => { const o = list.classList.toggle("open"); mb.setAttribute("aria-expanded", o); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && list.classList.contains("open")) { list.classList.remove("open"); mb.setAttribute("aria-expanded", "false"); mb.focus(); } });
   }
 
-  function renderFooter(data) {
-    const f = document.createElement("footer");
+  function renderFooter(site) {
+    const f = document.createElement("footer"), v = { year: new Date().getFullYear(), name: site.person.name, date: site.updated };
     f.className = "site-footer";
-    f.innerHTML = `<div class="wrap"><span>© ${new Date().getFullYear()} Atharv Maheshwari</span><span>Last updated ${esc(data.updated)}</span></div>`;
+    f.innerHTML = `<div class="wrap"><span>${esc(fill(site.text.footerLeft, v))}</span><span>${esc(fill(site.text.footerRight, v))}</span></div>`;
     document.body.append(f);
   }
 
@@ -88,16 +88,9 @@
   }
 
   /* ---------- cooling down: 300 K → 10 mK with scroll ---------- */
-  function cooling() {
+  function cooling(C) {
     const T0 = 300, T1 = 0.01, H0 = 40, H1 = -125; // copper → crimson → violet → cryo blue (avoids olive)
-    const marks = [
-      { T: 300, label: "300 K  room" },
-      { T: 77, label: "77 K  LN₂" },
-      { T: 9.2, label: "9.2 K  Nb T꜀" },
-      { T: 4.2, label: "4.2 K  LHe" },
-      { T: 1.2, label: "1.2 K  Al T꜀" },
-      { T: 0.01, label: "10 mK  base" },
-    ];
+    const marks = C.marks;
     const lg = (T) => Math.log(T / T0) / Math.log(T1 / T0); // 0 at 300 K, 1 at 10 mK
     const el = document.createElement("div");
     el.className = "cryo";
@@ -105,8 +98,8 @@
     el.setAttribute("aria-live", "off");
     el.innerHTML = `<span class="cryo-read mono">300 K</span>
       <div class="cryo-col"><div class="cryo-track"><span class="cryo-dot"></span></div>
-      <div class="cryo-ticks" aria-hidden="true">${marks.map((m) => `<span style="top:${(lg(m.T) * 100).toFixed(2)}%">${m.label}</span>`).join("")}</div></div>`;
-    el.title = "Cooling down: temperature falls from room temperature to dilution-fridge base as you scroll";
+      <div class="cryo-ticks" aria-hidden="true">${marks.map((m) => `<span style="top:${(lg(m.T) * 100).toFixed(2)}%">${esc(m.label)}</span>`).join("")}</div></div>`;
+    el.title = C.title;
     document.body.append(el);
     const dot = $(".cryo-dot", el), read = $(".cryo-read", el), ticks = $$(".cryo-ticks span", el);
     const fmt = (T) => (T >= 10 ? T.toFixed(0) + " K" : T >= 1 ? T.toFixed(1) + " K" : (T * 1000).toFixed(T < 0.1 ? 0 : 0) + " mK");
@@ -146,18 +139,51 @@
   }
   new MutationObserver((muts) => muts.forEach((m) => m.addedNodes.forEach((n) => n.nodeType === 1 && newTab(n)))).observe(document.documentElement, { childList: true, subtree: true });
 
+  /* ---------- page transitions: content rises in when it arrives; links prefetch on hover ---------- */
+  function enterPage() {
+    const m = $("#main");
+    if (m) {
+      const go = () => { m.classList.add("page-enter"); mo.disconnect(); };
+      const mo = new MutationObserver(() => { if ([...m.children].some((c) => c.children.length)) go(); });
+      mo.observe(m, { childList: true, subtree: true });
+      if ([...m.children].some((c) => c.children.length)) go();
+    }
+    if (HTMLScriptElement.supports && HTMLScriptElement.supports("speculationrules")) {
+      const sr = document.createElement("script");
+      sr.type = "speculationrules";
+      sr.textContent = JSON.stringify({ prefetch: [{ source: "document", where: { href_matches: ROOT + "*" }, eagerness: "moderate" }] });
+      document.head.append(sr);
+    }
+  }
+
+  /* the theme is locked to the visitor's choice: it changes only through the toggle, and every page
+     (including ones restored with the back button, and other open tabs) follows the saved choice */
+  const saved = () => { try { return localStorage.getItem("theme"); } catch (e) { return null; } };
+  const sync = () => { const t = saved() || "dark"; if (rootEl.dataset.theme !== t) { rootEl.dataset.theme = t; document.dispatchEvent(new CustomEvent("themechange", { detail: t })); } };
+  addEventListener("pageshow", sync);
+  addEventListener("storage", (e) => { if (e.key === "theme") sync(); });
+
+  /* the header's grid follows the page grid as you scroll */
+  let syq = false;
+  const sy = () => { syq = false; rootEl.style.setProperty("--sy", Math.round(scrollY)); };
+  addEventListener("scroll", () => { if (!syq) { syq = true; requestAnimationFrame(sy); } }, { passive: true });
+  sy();
+
   /* ---------- boot ---------- */
   const page = document.body.dataset.page || "";
-  renderHeader(page);
-  const ready = cv().then((data) => { renderFooter(data); return data; });
-  ready.catch((e) => {
+  const siteData = getJSON("content/site.json");
+  siteData.then((site) => {
+    renderHeader(page, site);
+    if (document.body.hasAttribute("data-cooling")) cooling(site.text.cooling);
+  }).catch((e) => {
     console.error(e);
     const m = $("#main");
-    if (m && location.protocol === "file:") m.insertAdjacentHTML("afterbegin", '<p class="wrap" style="padding:2rem 0;color:#b00">Content could not load. Serve the folder over HTTP, e.g. <code>python3 -m http.server</code>, instead of opening the file directly.</p>');
+    if (m) m.insertAdjacentHTML("afterbegin", '<p class="wrap" style="padding:2rem 0;color:#b00">Content could not load. Serve the folder over HTTP (python3 -m http.server) instead of opening the file directly.</p>');
   });
+  const ready = siteData.then((site) => { renderFooter(site); return site; });
   newTab(document);
-  if (document.body.hasAttribute("data-cooling")) cooling();
+  enterPage();
   document.addEventListener("DOMContentLoaded", () => reveal());
 
-  window.Site = { ROOT, url, esc, $, $$, ICON, getJSON, cv, project, projects, projectUrl, ready, reveal };
+  window.Site = { ROOT, url, esc, fill, md, $, $$, ICON, getJSON, cv, project, projects, projectUrl, ready, reveal };
 })();

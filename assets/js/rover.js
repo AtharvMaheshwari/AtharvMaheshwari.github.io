@@ -1,11 +1,12 @@
 /* Rover: design and fabrication of the Mars rover (Mars Rover Team, IIT Bombay).
-   Content from content/cv.json (rover) + models/*.json. */
+   Content from content/rover/ (team.json, page.json, cad.json). */
 (function () {
   "use strict";
-  const { url, esc, cv, reveal, $, $$ } = window.Site;
+  const { url, esc, fill, md, cv, reveal, $, $$ } = window.Site;
+  let T = {};   // wording, from content/rover/page.json → text
 
   /* ---------- mission patch: generated SVG badge ---------- */
-  const PATCH_COL = { "URC-23": "#ff8a4c", "IRC-23": "#7ee0a1", "ERC-25": "#6fd3ff", "SSEA-26": "#e7c66b", "LEAD-26": "#ff6b8b" };
+  const PATCH_COL = { "URC-23": "#ff8a4c", "IRC-25": "#7ee0a1", "ERC-25": "#6fd3ff", "SSEA-26": "#e7c66b", "LEAD-26": "#ff6b8b" };
   function patch(m, i) {
     const c = PATCH_COL[m.code] || "#ff8a4c", id = "pp" + i;
     const big = m.result.match(/^(\d)(st|nd|rd|th)/i);
@@ -37,18 +38,18 @@
 
   cv().then(async (d) => {
     const R = d.rover;
-    const A = await fetch(url("content/rover.json")).then((r) => r.json());
-    const cadCfg = await fetch(url("models/rover/cad.json")).then((r) => r.json());
+    const A = await fetch(url("content/rover/page.json")).then((r) => r.json());
+    const cadCfg = await fetch(url("content/rover/cad.json")).then((r) => r.json());
     const CH = cadCfg.chapters;
+    T = A.text;
 
     $("#rover").innerHTML = `
     <section class="mc-hero" aria-labelledby="mc-title">
       <div class="mc-scan" aria-hidden="true"></div>
       <div class="wrap">
-        <img class="mrt-logo" src="${url(A.logo)}" alt="Mars Rover Team, IIT Bombay logo" width="120" height="87">
-        <p class="hud-label">Design &amp; fabrication // ${esc(R.team)}</p>
-        <h1 id="mc-title">Building<br>the rover</h1>
-        <p class="mc-sub">${esc(R.summary)}<span class="mc-guide">Faculty advisor: ${esc(R.guide)}</span><span class="mono">${esc(R.dates)}</span></p>
+        <img class="mrt-logo" src="${url(A.logo)}" alt="${esc(T.logoAlt)}" width="120" height="87">
+        <h1 id="mc-title">${md(T.heading)}</h1>
+        <p class="mc-sub">${esc(R.summary)}<span class="mc-guide">${esc(fill(T.advisor, { guide: R.guide }))}</span><span class="mono">${esc(R.dates)}</span>${R.website ? `<a class="mc-site" href="${esc(R.website)}" rel="noopener">${esc(T.website)}</a>` : ""}</p>
         <figure class="hero-photo-r" data-reveal><img src="${url(A.heroPhoto.src)}" alt="${esc(A.heroPhoto.caption)}" width="${A.heroPhoto.w}" height="${A.heroPhoto.h}" fetchpriority="high"><figcaption class="mono">${esc(A.heroPhoto.caption)}</figcaption></figure>
         <dl class="telemetry">
           ${R.telemetry.map((t) => `<div><dt>${esc(t.k)}</dt><dd>${esc(t.v)}</dd><span>${esc(t.note)}</span></div>`).join("")}
@@ -56,22 +57,21 @@
       </div>
     </section>
     <section class="cad" id="cad" aria-labelledby="cad-h" style="--steps:${CH.length}">
-      <div class="wrap mc-head cad-head"><p class="hud-label">01 // ${esc(A.season)}</p><h2 id="cad-h">${esc(A.name)}, part by part</h2>
-        <p class="cad-intro">${esc(A.overview.lede)}</p><p class="cad-how mono">Scroll to turn it and take it apart · drag at the end</p></div>
+      <div class="wrap mc-head cad-head"><h2 id="cad-h">${esc(fill(T.cadHeading, { name: A.name }))}</h2>
+        <p class="cad-intro">${esc(A.overview.lede)}</p><p class="cad-how mono">${esc(T.cadHow)}</p></div>
       <div class="cad-track">
         <div class="cad-sticky">
           <div class="cad-stage" id="cad-stage">
             <div class="cad-poster" id="cad-poster"><img src="${url("images/rover/agni-cad.webp")}" alt="" width="593" height="591">
-              <button class="hud-btn" type="button" id="cad-load">Load 3D model <span class="mono">· 7 MB</span></button>
+              <button class="hud-btn" type="button" id="cad-load">${esc(T.loadButton)} <span class="mono">${esc(T.loadSize)}</span></button>
               <p class="cad-msg mono" id="cad-msg" aria-live="polite"></p>
             </div>
             <div class="cad-labels" id="cad-labels" aria-hidden="true"></div>
             <span class="hud-corner tl"></span><span class="hud-corner tr"></span><span class="hud-corner bl"></span><span class="hud-corner br"></span>
-            <p class="cad-readout mono" id="cad-readout">01 / ${String(CH.length).padStart(2, "0")}</p>
             <div class="cad-free" id="cad-free" hidden>
-              <p class="mono cad-hint">Drag to rotate</p>
-              <label class="cad-slider mono">Explode <input type="range" id="cad-ex" min="0" max="1" step="0.01" value="1"></label>
-              <div class="cad-zoom"><button type="button" class="hud-btn" data-z="0.85" aria-label="Zoom in">+</button><button type="button" class="hud-btn" data-z="1.18" aria-label="Zoom out">&minus;</button></div>
+              <p class="mono cad-hint">${esc(T.dragHint)}</p>
+              <label class="cad-slider mono">${esc(T.explode)} <input type="range" id="cad-ex" min="0" max="1" step="0.01" value="1"></label>
+              <div class="cad-zoom"><button type="button" class="hud-btn" data-z="0.85" aria-label="${esc(T.zoomIn)}">+</button><button type="button" class="hud-btn" data-z="1.18" aria-label="${esc(T.zoomOut)}">&minus;</button></div>
             </div>
           </div>
           <ol class="cad-steps" id="cad-steps">
@@ -80,29 +80,27 @@
         </div>
       </div>
     </section>
-    ${A.sections.map((x, i) => `
-    <section class="mc-sec wrap sub" id="${esc(x.id)}" aria-labelledby="${esc(x.id)}-h">
-      <div class="sub-top">
-        <header class="mc-head"><p class="hud-label">${String(i + 2).padStart(2, "0")} // ${esc(x.label)}</p><h2 id="${esc(x.id)}-h">${esc(x.title)}</h2></header>
-        <ul class="sub-points">${x.points.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
-      </div>
-      ${rows(x)}
-    </section>`).join("")}
+
     <section class="mc-sec wrap" aria-labelledby="crew-h">
-      <header class="mc-head"><p class="hud-label">05 // Crew record</p><h2 id="crew-h">My roles on the team</h2></header>
-      <div class="roles">
-        ${R.roles.map((r, i) => `
-          <article class="role" data-reveal>
-            <p class="role-n mono">R-0${i + 1}</p>
-            <h3>${esc(r.title)}</h3>
-            <p class="role-meta mono">${esc(r.unit)}</p><p class="role-dates mono">${esc(r.dates)}</p>
-            <ul>${r.bullets.filter((b) => !/strain-wave/i.test(b)).map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
-          </article>`).join("")}
+      <header class="mc-head"><h2 id="crew-h">${esc(T.crewHeading)}</h2></header>
+      <div class="crew">
+        <ol class="rtl">
+          ${R.roles.map((r, i) => `
+          <li class="rtl-item${i === R.roles.length - 1 ? " now" : ""}" data-reveal>
+            <p class="rtl-when mono">${esc(r.dates)}</p>
+            <div class="rtl-what"><h3>${esc(r.title)}</h3>${r.unit ? `<p class="mono">${esc(r.unit)}</p>` : ""}</div>
+          </li>`).join("")}
+        </ol>
+        <aside class="spons" data-reveal aria-labelledby="spons-h">
+          <p class="spons-k mono">${esc(T.raised)}</p>
+          <p class="spons-v">${esc((R.telemetry.find((t) => /budget/i.test(t.k)) || {}).v || "")}</p>
+          <h3 id="spons-h">${esc(T.sponsors)}</h3>
+          <ul>${R.sponsors.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+        </aside>
       </div>
-      <div class="sponsors" data-reveal><p class="hud-label">Sponsors acquired</p><ul>${R.sponsors.map((s) => `<li>${esc(s)}</li>`).join("")}</ul></div>
     </section>
     <section class="mc-sec wrap" aria-labelledby="log-h">
-      <header class="mc-head"><p class="hud-label">06 // Field record</p><h2 id="log-h">Competitions &amp; milestones</h2></header>
+      <header class="mc-head"><h2 id="log-h">${esc(T.logHeading)}</h2></header>
       <ol class="log">
         ${R.missions.map((m, i) => `
           <li class="log-item" data-reveal>
@@ -117,14 +115,25 @@
       </ol>
     </section>
     <section class="mc-sec wrap" aria-labelledby="pub-h">
-      <header class="mc-head"><p class="hud-label">07 // Publication</p><h2 id="pub-h">Paper</h2></header>
       <article class="pub" data-reveal>
-        <p class="mono hud-dim">${esc(R.paper.venue)} · ${esc(R.paper.year)} · ${esc(R.paper.note)}</p>
-        <h3>“${esc(R.paper.title)}”</h3>
-        <p class="hud-dim">Mars Rover Team, IIT Bombay.</p>
-        ${R.paper.url ? `<p><a class="hud-btn" href="${esc(R.paper.url)}" target="_blank" rel="noopener">Read the paper on mediaTUM ↗</a></p>` : ""}
+        <div class="pub-text">
+          <header class="mc-head"><h2 id="pub-h">${esc(T.paperHeading)}</h2></header>
+          <p class="mono hud-dim">${esc(R.paper.venue)} · ${esc(R.paper.year)} · ${esc(R.paper.note)}</p>
+          <h3>“${esc(R.paper.title)}”</h3>
+          <p class="hud-dim">${esc(T.paperAuthors)}</p>
+          ${R.paper.url ? `<p><a class="hud-btn" href="${esc(R.paper.url)}" target="_blank" rel="noopener">${esc(T.paperLink)}</a></p>` : ""}
+        </div>
+        ${R.paper.image ? `<a class="pub-shot" href="${esc(R.paper.url || "#")}" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src="${url(R.paper.image)}" alt="" width="1100" height="777" loading="lazy"></a>` : ""}
       </article>
     </section>
+    ${A.sections.map((x, i) => `
+    <section class="mc-sec wrap sub" id="${esc(x.id)}" aria-labelledby="${esc(x.id)}-h">
+      <div class="sub-top">
+        <header class="mc-head"><p class="hud-label">${esc(fill(T.subsystem, { n: String(i + 1).padStart(2, "0"), label: x.label }))}</p><h2 id="${esc(x.id)}-h">${esc(x.title)}</h2></header>
+        <ul class="sub-points">${x.points.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>
+      </div>
+      ${rows(x)}
+    </section>`).join("")}
 
 
 
@@ -138,12 +147,11 @@
 
   /* ---------- CAD: scroll drives the chapters; the end of the track unlocks free orbit ---------- */
   function setupCAD(cfg) {
-    const track = $(".cad-track"), stepsEl = $$("#cad-steps button"), readout = $("#cad-readout"), N = cfg.chapters.length;
+    const track = $(".cad-track"), stepsEl = $$("#cad-steps button"), N = cfg.chapters.length;
     let x = 0, viewer = null, free = false, picked = N - 1;
     const touchFirst = matchMedia("(hover: none), (max-width: 760px)").matches;
     const mark = (i) => {
       stepsEl.forEach((b, k) => { b.classList.toggle("on", k === i); b.setAttribute("aria-current", k === i ? "step" : "false"); });
-      readout.textContent = `${String(i + 1).padStart(2, "0")} / ${String(N).padStart(2, "0")}`;
     };
     function progress() {
       const r = track.getBoundingClientRect(), total = r.height - innerHeight;
@@ -172,11 +180,11 @@
 
     const load = () => {
       if (viewer) return;
-      $("#cad-load").disabled = true; $("#cad-msg").textContent = "Loading 3D…";
-      import(url("assets/js/cad.js")).then((m) => m.createCAD($("#cad-stage"), cfg, url, (f) => ($("#cad-msg").textContent = `Loading 3D… ${Math.round(f * 100)}%`))).then((v) => {
+      $("#cad-load").disabled = true; $("#cad-msg").textContent = T.loading;
+      import(url("assets/js/cad.js")).then((m) => m.createCAD($("#cad-stage"), cfg, url, (f) => ($("#cad-msg").textContent = fill(T.loadingPct, { pct: Math.round(f * 100) })))).then((v) => {
         viewer = v; $("#cad-poster").classList.add("hidden");
         if (free) v.setFree(true, picked); else v.setProgress(x);
-      }).catch((e) => { console.error(e); $("#cad-msg").textContent = "3D view unavailable on this device. The steps still describe the sequence."; $("#cad-load").disabled = false; });
+      }).catch((e) => { console.error(e); $("#cad-msg").textContent = T.unavailable; $("#cad-load").disabled = false; });
     };
     $("#cad-load").addEventListener("click", load);
     if (!touchFirst && "IntersectionObserver" in window) {

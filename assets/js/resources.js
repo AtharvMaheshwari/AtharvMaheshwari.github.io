@@ -6,8 +6,8 @@
   const load = getJSON("content/resources.json");
 
   load.then((R) => {
-    const all = R.categories.flatMap((c) => c.items);
-    const ext = (it) => (it.file ? (it.file.split(".").pop() || "").toUpperCase() : /drive\.google/.test(it.url) ? "Drive" : "Link");
+    const all = R.categories.flatMap((c) => c.items), T = R.text;
+    const ext = (it) => (it.file ? (it.file.split(".").pop() || "").toUpperCase() : /drive\.google/.test(it.url) ? T.drive : T.link);
     const href = (it) => (it.file ? url(it.file) : it.url);
     const row = (it) => `
       <li class="res" data-text="${esc([it.title, it.meta, it.desc, it.kind, ...(it.tags || [])].join(" ").toLowerCase())}">
@@ -17,30 +17,29 @@
           ${it.meta ? `<span class="res-meta mono">${esc(it.meta)}</span>` : ""}
           ${it.desc ? `<span class="res-desc">${esc(it.desc)}</span>` : ""}
         </a>
-        ${it.project ? `<a class="res-proj mono" href="${projectUrl(it.project)}">Project page</a>` : ""}
+        ${it.project ? `<a class="res-proj mono" href="${projectUrl(it.project)}">${esc(T.projectPage)}</a>` : ""}
       </li>`;
 
     $("#res").innerHTML = `
       <div class="wrap">
         <header class="page-head">
-          <p class="eyebrow">Library</p>
-          <h1>Resources</h1>
+          <h1>${esc(T.heading)}</h1>
           <p class="lede">${esc(R.intro)}</p>
         </header>
         <div class="res-tools">
-          <div class="res-chips" role="group" aria-label="Show">
-            <button type="button" class="chip on" data-cat="">All <span class="mono">${all.length}</span></button>
+          <div class="res-chips" role="group" aria-label="${esc(T.showLabel)}">
+            <button type="button" class="chip on" data-cat="">${esc(T.all)} <span class="mono">${all.length}</span></button>
             ${R.categories.map((c) => `<button type="button" class="chip" data-cat="${esc(c.id)}">${esc(c.title)} <span class="mono">${c.items.length}</span></button>`).join("")}
           </div>
-          <label class="res-search"><span class="sr-only">Search resources</span><input type="search" id="res-q" placeholder="Search notes and documents" autocomplete="off"></label>
+          <label class="res-search"><span class="sr-only">${esc(T.searchLabel)}</span><input type="search" id="res-q" placeholder="${esc(T.searchPlaceholder)}" autocomplete="off"></label>
         </div>
         ${R.categories.map((c, i) => `
           <section class="res-sec" id="${esc(c.id)}" data-cat="${esc(c.id)}" aria-labelledby="${esc(c.id)}-h">
             <h2 id="${esc(c.id)}-h" class="pi-h"><span class="mono">${String(i + 1).padStart(2, "0")}</span> ${esc(c.title)}</h2>
             <p class="muted res-blurb">${esc(c.blurb)}</p>
-            ${c.items.length ? `<ul class="res-list">${c.items.map(row).join("")}</ul>` : `<p class="res-empty mono">Nothing posted yet.</p>`}
+            ${c.items.length ? `<ul class="res-list">${c.items.map(row).join("")}</ul>` : `<p class="res-empty mono">${esc(T.empty)}</p>`}
           </section>`).join("")}
-        <p class="res-none muted" id="res-none" hidden>No resources match that search.</p>
+        <p class="res-none muted" id="res-none" hidden>${esc(T.noMatch)}</p>
       </div>`;
 
     let cat = "", q = "";

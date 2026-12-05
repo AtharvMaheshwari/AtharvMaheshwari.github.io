@@ -1,0 +1,99 @@
+{
+  "_how": "Which projects appear where. Each name is a file in content/projects/<name>.json ('rover' means the Rover page card). 'pageOrder' sets Previous/Next on project pages.",
+  "academicProjects": [
+    "josephson",
+    "phonons",
+    "ion-trap",
+    "topological-bands",
+    "star-clusters"
+  ],
+  "academicStudies": [
+    "surface-states",
+    "grover",
+    "impact-circuit"
+  ],
+  "technicalProjects": [
+    "rover",
+    "gyro-controller",
+    "braillify",
+    "lock-in-amplifier"
+  ],
+  "pageOrder": [
+    "josephson",
+    "phonons",
+    "ion-trap",
+    "topological-bands",
+    "star-clusters",
+    "gyro-controller",
+    "braillify"
+  ],
+  "text": {
+    "_how": "Fixed wording on the Projects page and on every project page (projectPage). Each interactive figure's title and note is under figures.",
+    "title": "Projects · Atharv Maheshwari",
+    "description": "Academic research in superconductivity, phonons, topological bands and astronomy, and technical projects: the Mars Rover, a gyroscopic controller, a Braille reader and a lock-in amplifier.",
+    "noscript": "This page needs JavaScript. [Download the CV (PDF)](Atharv_Maheshwari_CV.pdf).",
+    "heading": "Projects",
+    "lede": "Academic research first, then technical projects.",
+    "switchLabel": "Project sections",
+    "academic": "Academic research",
+    "technical": "Technical projects",
+    "studies": "Shorter studies",
+    "studiesNote": "course and research projects",
+    "projectPageLink": "Project page →",
+    "writeupSoon": "Write-up coming soon",
+    "roverTitle": "Mars Rover Team",
+    "roverLine": "{summary} Building {name} for the {season}.",
+    "roverGo": "The rover page →",
+    "projectPage": {
+      "crumbsLabel": "Breadcrumb",
+      "crumbProjects": "Projects",
+      "crumbRover": "Mars Rover",
+      "detailsLabel": "Project details",
+      "supervisor": "Supervisor",
+      "group": "Group",
+      "institution": "Institution",
+      "dates": "Dates",
+      "type": "Type",
+      "fig": "Fig.",
+      "loading": "Loading interactive figure…",
+      "vizError": "The interactive figure could not load.",
+      "role": "My role",
+      "method": "Method",
+      "results": "Results",
+      "figures": "Figures",
+      "links": "Links",
+      "noLinks": "No public documents yet.",
+      "moreLabel": "More projects",
+      "previous": "← Previous",
+      "next": "Next →",
+      "notFound": "Project not found",
+      "allProjects": "All projects"
+    },
+    "figures": {
+      "braille": {
+        "title": "Type in 8-dot Braille",
+        "note": "Each raised dot is one pin on the device, lifted by its own electromagnetic actuator. Letters a–z; dot 7 marks a capital."
+      },
+      "chip": {
+        "title": "The junction as a particle in a tilted washboard",
+        "note": "Toy RCSJ model in normalised units. Raise the bias current past the critical current and the phase starts to run: a voltage appears across the junction."
+      },
+      "lattice": {
+        "title": "A phonon band in 3D",
+        "note": "Illustrative: the acoustic band ω(k) of a 2D square lattice with nearest-neighbour springs (add second-neighbour springs with the slider). Drag to rotate. The real tool computes full band structures from DFT force constants."
+      },
+      "saddle": {
+        "title": "Spin the saddle",
+        "note": "Live simulation of a ball rolling on a rotating saddle. It starts too slow, so the ball rolls off. Raise Ω above the threshold and the rotating potential averages into a trap: the same physics as a Paul trap."
+      },
+      "nightsky": {
+        "title": "Main-sequence fitting",
+        "note": "Illustrative synthetic cluster, not the GIT data. Slide the observed sequence until it sits on the standard main sequence; the shift is the distance modulus."
+      },
+      "honeycomb": {
+        "title": "Haldane model: Berry curvature",
+        "note": "Berry curvature of the lower band over the Brillouin zone, computed live. Change the mass M and flux phase φ and watch the Chern number jump at M = ±3√3 t₂ sin φ."
+      }
+    }
+  }
+}

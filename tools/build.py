@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""The one command to run after editing anything:   python3 tools/build.py
+
+It never changes what you wrote in content/. It:
+  1. checks every content/*.json file is valid JSON (and says which line is wrong if not);
+  2. warns about images, videos and files that content/ points to but that don't exist,
+     and about files in resources/files/ that aren't listed on the Resources page;
+  3. creates the page for every project in content/projects.json → pageOrder
+     (projects/<slug>/index.html), so a new project needs no HTML;
+  4. writes each page's browser-tab title, search-engine description and no-JavaScript
+     text from the "text" block of its content file;
+  5. stamps a fresh ?v= on every CSS/JS link, so browsers load the newest files.
+"""
+import glob, html, json, re, sys, time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SKIP = ("_archive", ".preview", "node_modules", "private", "new content dump", "tools")
+problems, notes = [], []
+
+
+def load(rel):
+    p = ROOT / rel
+    try:
+        return json.loads(p.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as e:
+        problems.append(f"{rel}, line {e.lineno}, column {e.colno}: {e.msg}. "
+                        "Usually a missing or extra comma, or a missing quote, on that line or the one before.")
+        return None
+
+
+# ---------- 1. every JSON file must parse ----------
+data = {}
+for f in sorted(glob.glob(str(ROOT / "content/**/*.json"), recursive=True)):
+    rel = str(Path(f).relative_to(ROOT))
+    data[rel] = load(rel)
+if problems:
+    print("\n".join("✗ " + p for p in problems))
+    sys.exit("Fix the file(s) above and run again. Nothing else was changed.")
+
+site, projects = data["content/site.json"], data["content/projects.json"]
+NAME = site["person"]["name"]
+SUFFIX = site["text"]["titleSuffix"].replace("{name}", NAME)
+
+
+# ---------- 2. referenced files must exist ----------
+def walk(x, path=""):
+    if isinstance(x, dict):
+        for k, v in x.items():
+            if not k.startswith("_"):
+                yield from walk(v, f"{path}.{k}" if path else k)
+    elif isinstance(x, list):
+        for i, v in enumerate(x):
+            yield from walk(v, f"{path}[{i}]")
+    elif isinstance(x, str):
+        yield path, x
+
+LOCAL = re.compile(r"^(images|models|resources/files)/.+\.\w+$|^[\w-]+\.pdf$")
+for rel, d in data.items():
+    if rel.endswith("_template.json"):
+        continue
+    for where, v in walk(d):
+        if LOCAL.match(v) and not (ROOT / v).exists():
+            notes.append(f"{rel} → {where}: file not found: {v}")
+for a in data["content/life.json"]["life"].get("albums", []):
+    for it in a["items"]:
+        f = ROOT / a["dir"] / it["src"]
+        if not f.exists():
+            notes.append(f"content/life.json → album “{a['title']}”: file not found: {a['dir']}{it['src']}")
+        elif not it.get("video") and not (ROOT / a["dir"] / it["src"].replace(".webp", "-thumb.webp")).exists():
+            notes.append(f"content/life.json → album “{a['title']}”: missing small copy for {it['src']} (run tools/photos.py life {Path(a['dir']).name})")
+listed = {it.get("file") for c in data["content/resources.json"]["categories"] for it in c["items"]}
+for f in (ROOT / "resources/files").rglob("*"):
+    if f.is_file() and not f.name.startswith(".") and str(f.relative_to(ROOT)) not in listed:
+        notes.append(f"resources/files: {f.relative_to(ROOT)} is not listed in content/resources.json, so it isn't shown")
+for s in sum((projects.get(k, []) for k in ("academicProjects", "academicStudies", "technicalProjects", "pageOrder")), []):
+    if s != "rover" and f"content/projects/{s}.json" not in data:
+        notes.append(f"content/projects.json lists “{s}” but content/projects/{s}.json doesn't exist")
+
+
+# ---------- 3. one page per project in pageOrder ----------
+PROJECT_PAGE = (ROOT / "tools/templates/project.html").read_text(encoding="utf-8")
+for slug in projects["pageOrder"]:
+    out = ROOT / "projects" / slug / "index.html"
+    if not out.exists():
+        out.parent.mkdir(parents=True, exist_ok=True)
+        out.write_text(PROJECT_PAGE.replace("{slug}", slug), encoding="utf-8")
+        print(f"+ created projects/{slug}/index.html")
+
+
+# ---------- 4. titles, descriptions, no-JavaScript text ----------
+def md(s, depth):  # [text](link) → <a>, relative to the page
+    s = html.escape(s, quote=False)
+    return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{"../" * depth if not re.match(r"https?:|mailto:", m[2]) else ""}{m[2]}">{m[1]}</a>', s).replace("`", "")
+
+def stamp(page, title, desc, noscript=None, heading=None):
+    p = ROOT / page
+    if not p.exists():
+        return
+    s = p.read_text(encoding="utf-8")
+    depth = page.count("/")
+    a = html.escape
+    s = re.sub(r"<title>.*?</title>", lambda m: f"<title>{a(title, quote=False)}</title>", s, count=1)
+    s = re.sub(r'<meta name="description" content="[^"]*">', lambda m: f'<meta name="description" content="{a(desc)}">', s, count=1)
+    s = re.sub(r'<meta property="og:description" content="[^"]*">', lambda m: f'<meta property="og:description" content="{a(desc)}">', s, count=1)
+    if noscript is not None:
+        s = re.sub(r"<noscript>.*?</noscript>", lambda m: f'<noscript><div class="wrap section"><h1>{a(heading, quote=False)}</h1><p>{md(noscript, depth)}</p></div></noscript>', s, count=1, flags=re.S)
+    p.write_text(s, encoding="utf-8")
+
+PAGES = {  # page file → (content file, heading shown in the no-JavaScript text)
+    "index.html": ("content/home.json", NAME),
+    "academics/index.html": ("content/academics.json", None),
+    "projects/index.html": ("content/projects.json", None),
+    "rover/index.html": ("content/rover/page.json", None),
+    "resources/index.html": ("content/resources.json", None),
+    "life/index.html": ("content/life.json", None),
+    "contact/index.html": ("content/contact.json", None),
+    "404.html": ("content/404.json", None),
+}
+for page, (src, heading) in PAGES.items():
+    t = data[src]["text"]
+    stamp(page, t["title"], t["description"], t.get("noscript"), heading or t.get("heading", "").replace("\n", " "))
+for slug in projects["pageOrder"]:
+    p = data.get(f"content/projects/{slug}.json")
+    if p:
+        stamp(f"projects/{slug}/index.html", p["title"] + SUFFIX, p.get("short") or p.get("summary", ""), p.get("short", ""), p["title"])
+
+
+# ---------- 5. fresh ?v= on CSS/JS links ----------
+V = time.strftime("%Y%m%d%H%M")
+for f in glob.glob(str(ROOT / "**/*.html"), recursive=True):
+    rel = str(Path(f).relative_to(ROOT))
+    if rel.startswith(SKIP):
+        continue
+    s = Path(f).read_text(encoding="utf-8")
+    t = re.sub(r'((?:src|href)="(?:\.\./)*assets/[^"?]+\.(?:js|css))(?:\?v=[^"]*)?"', lambda m: f'{m.group(1)}?v={V}"', s)
+    if t != s:
+        Path(f).write_text(t, encoding="utf-8")
+
+for n in notes:
+    print("! " + n)
+print(f"✓ built (version {V}){', with ' + str(len(notes)) + ' warning(s) above' if notes else ''}")

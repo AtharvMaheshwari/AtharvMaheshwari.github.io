@@ -1,6 +1,6 @@
 /* Rover CAD bay: scroll-driven exploded views of the real rover model, then free orbit.
    createCAD(stage, cfg, url) → { setProgress(chapterFloat), setFree(bool), select(i), setExplode(0..1) }
-   cfg (models/rover/cad.json): files {key: path}, chapters [{ file, root, mode, axis, depth, keepWhole,
+   cfg (content/rover/cad.json): files {key: path}, chapters [{ file, root, mode, axis, depth, keepWhole,
    isolate, spread, view, labels }]. Models are built by tools/cad/build.mjs. */
 import * as THREE from "three";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -64,6 +64,9 @@ export async function createCAD(stage, cfg, url, onProgress) {
     const whole = ch.keepWhole ? new RegExp(ch.keepWhole, "i") : null;
     let parts = ch.spin ? [] : kids(root);
     for (let d = 1; d < (ch.depth || 1); d++) parts = parts.flatMap((p) => (whole && whole.test(p.name)) || !kids(p).length || unwrap(p).isMesh ? [p] : kids(p));
+    // optional fixed rotation for this view (degrees about x, y, z), applied only while the view is shown
+    const q0 = root.quaternion.clone(), q1 = q0.clone();
+    if (ch.rotate) { q1.premultiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(...ch.rotate.map(THREE.MathUtils.degToRad)))); root.quaternion.copy(q1); }
     group.updateMatrixWorld(true);
     const rbox = new THREE.Box3().setFromObject(root), rc = rbox.getCenter(new THREE.Vector3()), rsize = rbox.getSize(new THREE.Vector3());
     const R = rsize.length() / 2;
@@ -97,7 +100,14 @@ export async function createCAD(stage, cfg, url, onProgress) {
       });
     }
     // per-part overrides: these parts move only along the given direction (in units of the assembly radius)
-    Object.entries(ch.move || {}).forEach(([re, d]) => info.filter((p) => new RegExp(re, "i").test(p.o.name)).forEach((p) => (p.w = new THREE.Vector3(...d).multiplyScalar(R))));
+    //   "^Part": [x, y, z]                       move along a fixed world direction
+    //   "^Part": { "away": "^Other", "by": 0.8 }  move straight away from another part (flat: ignore height)
+    const centre = (re) => { const q = info.find((x) => new RegExp(re, "i").test(x.o.name)); return q ? q.c : rc; };
+    Object.entries(ch.move || {}).forEach(([re, d]) => info.filter((p) => new RegExp(re, "i").test(p.o.name)).forEach((p) => {
+      if (Array.isArray(d)) { p.w = new THREE.Vector3(...d).multiplyScalar(R); return; }
+      const v = p.c.clone().sub(centre(d.away)); if (d.flat !== false) v.y = 0;
+      p.w = v.normalize().multiplyScalar(R * (d.by || 0.8));
+    }));
     // convert to each part's parent space
     info.forEach((p) => {
       const inv = new THREE.Matrix4().copy(p.o.parent.matrixWorld).invert();
@@ -126,7 +136,8 @@ export async function createCAD(stage, cfg, url, onProgress) {
       const anchor = (best || p.c.clone()).applyMatrix4(new THREE.Matrix4().copy(p.o.matrixWorld).invert());
       return { p, text, anchor };
     }).filter(Boolean);
-    return { ...ch, group, root, info, hide, ec, er, dir, labels };
+    if (ch.rotate) { root.quaternion.copy(q0); group.updateMatrixWorld(true); }
+    return { ...ch, group, root, info, hide, ec, er, dir, labels, q0, q1 };
   }).filter(Boolean);
 
   /* ---- labels overlay ---- */
@@ -156,9 +167,9 @@ export async function createCAD(stage, cfg, url, onProgress) {
   function show(i) {
     if (i === active) return;
     // reset the previous chapter's parts
-    if (active >= 0) { const a = chapters[active]; a.info.forEach((p) => p.o.position.copy(p.base)); a.hide.forEach((o) => (o.visible = true)); }
+    if (active >= 0) { const a = chapters[active]; a.info.forEach((p) => p.o.position.copy(p.base)); a.hide.forEach((o) => (o.visible = true)); a.root.quaternion.copy(a.q0); }
     for (const k in groups) groups[k].visible = false;
-    const ch = chapters[i]; ch.group.visible = true; ch.hide.forEach((o) => (o.visible = false));
+    const ch = chapters[i]; ch.group.visible = true; ch.hide.forEach((o) => (o.visible = false)); ch.root.quaternion.copy(ch.q1);
     grid.visible = ch.file === keys[0];
     active = i;
     labelPool.forEach((l) => l.classList.remove("on"));

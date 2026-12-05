@@ -1,0 +1,124 @@
+{
+  "_how": "Shown on every page and on Home: name, interests, links, the 'Now' line, stats. Change 'updated' when you edit the site (it shows in the footer).",
+  "updated": "Dec 2026",
+  "person": {
+    "name": "Atharv Maheshwari",
+    "descriptor": "Fourth-year Engineering Physics undergraduate at IIT Bombay, working on superconductivity and the Josephson effect.",
+    "programme": "B.Tech + M.Tech, Engineering Physics (Quantum Science & Technology) · Minor in Electrical Engineering",
+    "location": "Mumbai, India",
+    "headshot": "images/web/headshot.webp",
+    "interests": "I am interested in experimental Condensed Matter Physics and Quantum Technology, with a focus on superconductivity and the Josephson effect. I am also interested in mesoscopic systems, quantum materials and the novel devices that can be built from them. I am keen on the nanofabrication and low-temperature measurement techniques needed to study them.",
+    "interestTags": [
+      "Superconductivity",
+      "Josephson effect",
+      "Mesoscopic systems",
+      "Quantum materials",
+      "Nanofabrication",
+      "Low-temperature measurement"
+    ],
+    "now": [
+      {
+        "text": "Unconventional Josephson Effect and Planar Junctions",
+        "href": "projects/josephson/"
+      },
+      {
+        "text": "Leading the IIT Bombay Mars Rover Team",
+        "href": "rover/"
+      }
+    ]
+  },
+  "links": {
+    "cv": "Atharv_Maheshwari_CV.pdf",
+    "emailPrimary": "atharvmaheshwari@iitb.ac.in",
+    "emailPersonal": "atharvmaheshwari7@gmail.com",
+    "github": "https://github.com/AtharvMaheshwari",
+    "linkedin": "https://www.linkedin.com/in/atharv-maheshwari",
+    "instagram": "https://www.instagram.com/itsatharvmaheshwari",
+    "iitbHomepage": "https://homepages.iitb.ac.in/~atharvmaheshwari/"
+  },
+  "stats": [
+    {
+      "value": "9.61",
+      "unit": "/10",
+      "label": "GPA, with Honors"
+    }
+  ],
+  "text": {
+    "_how": "Wording shared by every page: menu, header, footer, the 300 K → 10 mK scale on Home. {name}, {year}, {date} are filled in automatically.",
+    "titleSuffix": " · {name}",
+    "monogram": "AM",
+    "brandLabel": "{name}, home",
+    "skip": "Skip to content",
+    "nav": [
+      {
+        "id": "home",
+        "label": "Home",
+        "href": ""
+      },
+      {
+        "id": "academics",
+        "label": "Academics & Research",
+        "href": "academics/"
+      },
+      {
+        "id": "projects",
+        "label": "Projects",
+        "href": "projects/"
+      },
+      {
+        "id": "rover",
+        "label": "Rover",
+        "href": "rover/"
+      },
+      {
+        "id": "resources",
+        "label": "Resources",
+        "href": "resources/"
+      },
+      {
+        "id": "life",
+        "label": "Beyond the Lab",
+        "href": "life/"
+      },
+      {
+        "id": "contact",
+        "label": "Contact",
+        "href": "contact/"
+      }
+    ],
+    "navLabel": "Main",
+    "themeToggle": "Switch between light and dark theme",
+    "menu": "Menu",
+    "footerLeft": "© {year} {name}",
+    "footerRight": "Last updated {date}",
+    "cooling": {
+      "title": "Cooling down: temperature falls from room temperature to dilution-fridge base as you scroll",
+      "marks": [
+        {
+          "T": 300,
+          "label": "300 K  room"
+        },
+        {
+          "T": 77,
+          "label": "77 K  LN₂"
+        },
+        {
+          "T": 9.2,
+          "label": "9.2 K  Nb T꜀"
+        },
+        {
+          "T": 4.2,
+          "label": "4.2 K  LHe"
+        },
+        {
+          "T": 1.2,
+          "label": "1.2 K  Al T꜀"
+        },
+        {
+          "T": 0.01,
+          "label": "10 mK  base"
+        }
+      ]
+    }
+  }
+}

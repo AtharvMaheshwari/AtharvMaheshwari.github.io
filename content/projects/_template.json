@@ -1,0 +1,43 @@
+{
+  "_how": "Copy this file to content/projects/<slug>.json (slug = short name, lowercase, dashes). Fields starting with _ are ignored. Delete fields you don't need. See README.md, 'Add a project'.",
+  "slug": "my-project",
+  "kind": "Course project",
+  "title": "Project title",
+  "short": "One sentence for cards and lists.",
+  "dates": "Jan 2027 – Apr 2027",
+  "supervisor": "Prof. Name",
+  "supervisorUrl": "https://…",
+  "group": "Lab name",
+  "groupUrl": "https://…",
+  "institution": "IIT Bombay",
+  "tags": [
+    "Up to four",
+    "short tags"
+  ],
+  "theme": "default",
+  "_theme": "Drawing used when there is no cover image: chip, lattice, saddle, honeycomb, nightsky, blueprint, braille, imu, default",
+  "cover": "images/projects/my-project/cover.webp",
+  "_cover": "Card image. Remove the line to use the theme drawing instead.",
+  "summary": "A paragraph at the top of the project page.",
+  "role": [
+    "What you did, one point per line"
+  ],
+  "method": [
+    "How it was done"
+  ],
+  "results": [
+    "What came out of it"
+  ],
+  "images": [
+    {
+      "src": "images/projects/my-project/figure.webp",
+      "caption": "Short, precise caption."
+    }
+  ],
+  "links": [
+    {
+      "label": "Docs",
+      "url": "https://drive.google.com/…"
+    }
+  ]
+}

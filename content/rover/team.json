@@ -1,0 +1,116 @@
+{
+  "_how": "Rover page: hero text, numbers, the role timeline (title, unit, dates; bullets are kept for reference but not shown), sponsors, competitions (team results and papers only) and the paper (image = snapshot of its first page).",
+  "team": "Mars Rover Team, IIT Bombay",
+  "guide": "Prof. P. J. Guruprasad",
+  "dates": "Oct 2023 – Present",
+  "summary": "A 40-member team developing a semi-autonomous rover for traversing difficult terrains.",
+  "paper": {
+    "title": "Design and Fabrication of Mars Rover Prototype",
+    "venue": "5th SSEA, TU Munich",
+    "year": "2026",
+    "note": "Co-author",
+    "url": "https://mediatum.ub.tum.de/1857591",
+    "image": "images/rover/ssea-paper.webp"
+  },
+  "missions": [
+    {
+      "code": "URC-23",
+      "year": "2023",
+      "event": "University Rover Challenge",
+      "where": "USA",
+      "result": "1st among Indian teams",
+      "detail": "Against 100+ international teams."
+    },
+    {
+      "code": "IRC-25",
+      "year": "2025",
+      "event": "International Rover Challenge: Astrobiology Expedition Mission",
+      "where": "BITS Pilani, Goa",
+      "result": "1st",
+      "detail": "Conducted by the Space Robotics Society."
+    },
+    {
+      "code": "ERC-25",
+      "year": "2025",
+      "event": "European Rover Challenge",
+      "result": "2nd",
+      "detail": "Contested by over 24 teams from around the world."
+    },
+    {
+      "code": "SSEA-26",
+      "year": "2026",
+      "event": "5th SSEA, TU Munich",
+      "where": "Munich, Germany",
+      "result": "Paper",
+      "detail": "Co-authored “Design and Fabrication of Mars Rover Prototype”."
+    }
+  ],
+  "roles": [
+    {
+      "title": "Mechanical Trainee",
+      "unit": "",
+      "dates": "Oct 2023 – Apr 2024",
+      "bullets": []
+    },
+    {
+      "title": "Senior Design Engineer",
+      "unit": "Robotic Arm Subsystem",
+      "dates": "May 2024 – Apr 2025",
+      "bullets": [
+        "Designed a 5-DOF, highly maneuverable robotic arm around a custom zero-backlash cycloidal gearbox, replacing the redundant 6-DOF arm",
+        "Optimized the end effector to prevent back-drive and reach millimetre-level precision using encoder feedback, inverse kinematics and PID control, for tasks like autonomous keyboard typing",
+        "Designed and implemented a differential gearbox and a 4-bar linkage differential for rover stability",
+        "Moved the suspension from Rocker-Bogie to ORFL, and designed a split-wheel system that reduces camber, cutting bending loads and extending chassis life"
+      ]
+    },
+    {
+      "title": "Mechanical & R&D Lead",
+      "unit": "Arm · Life Detection · Mobility",
+      "dates": "May 2025 – Mar 2026",
+      "bullets": [
+        "Mentored a team of 12 working on the Robotic Arm, Life-Detection and Mobility subsystems",
+        "Engineered a high-precision, zero-backlash strain-wave gearbox to replace the bulkier cycloidal gearbox",
+        "Implemented explicit steering control for the four-wheel drive to improve yaw motion and chassis stability",
+        "Worked on a multilayered gearbox (smaller size, higher reduction ratio) and a BLDC-driven belt-drive system to stabilize the robotic arm"
+      ]
+    },
+    {
+      "title": "Overall Team Lead",
+      "unit": "Mars Rover Team",
+      "dates": "Mar 2026 – Present",
+      "bullets": [
+        "Raised a budget of 1.7M+ INR from the institute and industry sponsors, managed across 4 subsystems",
+        "Acquired sponsorships from PCB Power India, OnlyScrews, Protospace Mfg USA and Intel (AI PC)"
+      ]
+    }
+  ],
+  "sponsors": [
+    "PCB Power India",
+    "OnlyScrews",
+    "Protospace Mfg USA",
+    "Intel (AI PC)"
+  ],
+  "telemetry": [
+    {
+      "k": "URC 2023",
+      "v": "1st",
+      "note": "among Indian teams"
+    },
+    {
+      "k": "ERC 2025",
+      "v": "2nd",
+      "note": "of 24+ teams"
+    },
+    {
+      "k": "Membered Team",
+      "v": "40+",
+      "note": "members, 4 subsystems"
+    },
+    {
+      "k": "Budget",
+      "v": "₹1.7M+",
+      "note": "raised as Team Lead"
+    }
+  ],
+  "website": "https://iitbmartian.github.io"
+}

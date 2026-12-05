@@ -1,66 +1,199 @@
 # atharvmaheshwari.github.io/homepage
 
-Personal site of Atharv Maheshwari. Plain HTML/CSS/JS with no build step, hosted on GitHub Pages.
+Personal site of Atharv Maheshwari: plain HTML, CSS and JavaScript, hosted on GitHub Pages.
+This file is the guide to updating it by hand.
 
-## Editing content (no code needed)
+---
 
-| What | Where |
+## 1. How the site is built
+
+There are three layers, and you only ever edit the first:
+
+```
+content/   WHAT the site says  every word, list, link and photo path, as JSON files   ← you edit these
+images/    pictures and videos (plus resources/files/ for PDFs, the CV at the top)    ← you add to these
+assets/    HOW it looks        CSS and the scripts that turn content/ into pages      ← leave alone
+```
+
+Each page (`index.html`, `academics/`, `projects/`, `rover/`, `resources/`, `life/`, `contact/`, `404.html`)
+is an almost empty HTML file. When it opens, its script reads the matching file in `content/` and builds the page.
+So **every piece of text on the site lives in `content/`**, either as data (a project, a course, a photo album)
+or in the `text` block of that page's file (headings, button labels, small notes, the browser-tab title).
+
+After any change, run one command from the repo folder:
+
+```
+python3 tools/build.py
+```
+
+It checks every JSON file (and tells you the line of a typo), warns about photos or files that are missing,
+creates the page for any new project, copies each page's title and search description into its HTML,
+and refreshes the version stamps so visitors see the new files. It never rewrites what you wrote in `content/`.
+
+---
+
+## 2. Which file holds what
+
+| Page | Its content | Its fixed wording (`text` block) |
+|---|---|---|
+| Every page (menu, footer, the 300 K → 10 mK scale on Home) | `content/site.json` (name, bio, links, the "Now" line, "updated" date) | `content/site.json` → `text` |
+| Home | `content/home.json` (Key Projects, this semester, rover card) | `content/home.json` → `text` |
+| Academics & Research | `content/academics.json` (education, research, courses, skills, teaching, journal club, honours, NIUS, referees) | `content/academics.json` → `text` (section names, table headings, notes) |
+| Projects list | `content/projects.json` (which projects go where, page order) | `content/projects.json` → `text` |
+| A project page | `content/projects/<slug>.json` | `content/projects.json` → `text.projectPage`; interactive figure titles and notes in `text.figures` |
+| Rover | `content/rover/team.json` (roles, sponsors, competitions, paper, team website), `content/rover/page.json` (photo, subsystem galleries), `content/rover/cad.json` (3D views) | `content/rover/page.json` → `text` |
+| Resources | `content/resources.json` (categories and entries) | `content/resources.json` → `text` |
+| Beyond the Lab | `content/life.json` → `life` (intro line, albums) | `content/life.json` → `text` |
+| Contact | addresses and profiles from `content/site.json` → `links`, place from `person.location` | `content/contact.json` → `text` (also the photo and time zone) |
+| Page not found + Snake | | `content/404.json` → `text` |
+
+Every `text` block also has `title` (browser tab), `description` (what search engines show) and, for most pages,
+`noscript` (shown if JavaScript is off). These three reach the HTML only when you run `tools/build.py`.
+
+### Writing text in JSON
+- Text goes in `"double quotes"`. Items in a list are separated by commas, with **no comma after the last one**.
+- `[words](projects/)` makes a link (site paths without a leading `/`, or a full `https://…` address).
+- `\n` starts a new line (used in the Rover heading).
+- `{name}`, `{year}`, `{date}`, `{cv}`, `{span}`… are filled in by the site; keep them where they are.
+- Fields starting with `_` (like `"_how"`) are notes for you; the site ignores them.
+- If a page goes blank, run `python3 tools/build.py`: it names the file and line with the mistake.
+
+---
+
+## 3. Adding new things
+
+### A project
+1. Copy `content/projects/_template.json` to `content/projects/<slug>.json` (slug: short, lowercase, dashes) and fill it in.
+2. In `content/projects.json`, add the slug to `academicProjects` (a full row with its own page),
+   `academicStudies` (a short entry, no page) or `technicalProjects` (a tile).
+   To give it its own page, also add it to `pageOrder` (that order sets Previous / Next).
+3. Photos: put the originals in `images/projects/<slug>/raw/` and run `python3 tools/photos.py project <slug>`.
+   They are resized and listed in the project's `images`; then write each `caption`.
+4. Run `python3 tools/build.py`. It creates `projects/<slug>/index.html` for you.
+5. To feature it on Home, add the slug to `featured` in `content/home.json`;
+   to list it on Academics & Research, add it to `keyProjects` (or as `"project"` in `research`) in `content/academics.json`.
+
+### Anything on Academics & Research
+All in `content/academics.json`, each list in display order:
+- **Education timeline**: `education`. Add `"project": "<slug>"` to link an entry to its project page.
+- **Research**: `research` (`{"project": "<slug>"}` for one with a page, or a plain entry with `title`, `where`, `dates`, `bullets`).
+- **Courses**: `courses` (grouped by area) and `coursesAlso`. **Skills**: `skills` (grouped by category).
+- **Teaching**: `teaching` (`code`, `course`, `prof`, `dates`). **Journal club**: `journalClub`.
+- **Honours**: `honors` (`year`, `text`); NIUS: `nius`. **Referees**: `references` (`name`, `position`, `url` of their faculty page; never an email).
+- A new section heading needs code; the existing section names are in `text.sections`.
+
+### Photos or videos in Beyond the Lab
+1. Put the originals (photos and `.mp4` videos) in `images/life/<album>/raw/`, e.g. `images/life/lux-summer-2026/raw/`.
+2. Run `python3 tools/photos.py life <album>`. Each photo becomes `NN.webp` plus a small `NN-thumb.webp`;
+   videos are copied as they are (they play muted, on a loop). A new album is added at the bottom of
+   `content/life.json`; adding to an existing album appends to it. Originals in `raw/` are never published.
+3. In `content/life.json` → `life.albums`, adjust the album. Albums show top to bottom in the order listed:
+   - `title`; `where` and `year` (both optional) show under the title and in the viewer;
+   - `mark` a big faint word by the title, or `"icon": "volleyball"` for an outline drawing;
+   - `accent` its colour; `tone` `light`, `tint` or `dark` for the band; `layout` `"right"` puts the big photo on the right;
+   - per item: `"hero": true` makes a big tile, `"wide": true` a double-width one (good for videos), `caption` replaces the default caption.
+     Tall photos get a tall tile automatically. Reorder items to reorder tiles.
+4. Run `python3 tools/build.py`.
+
+Or drop the files in `new content dump/` and ask Claude to sort them.
+
+### A resource (notes, documents)
+1. Put the file in `resources/files/notes/`, `docs/` or `other/`.
+2. Add it to that category in `content/resources.json`:
+   `{ "title": "PH 309 notes", "kind": "Notes", "meta": "Autumn 2026", "file": "resources/files/notes/ph309.pdf", "desc": "Chapters 1–6." }`
+   Use `"url"` instead of `"file"` for a Google Drive link; add `"project": "<slug>"` to link a project page.
+   A new category is a new block in `categories` (`id`, `title`, `blurb`, `items`).
+3. Run `python3 tools/build.py`; it warns about files in `resources/files/` you haven't listed.
+
+### A rover figure
+Save the `.webp` in `images/rover/`, add it to the section's `figures` in `content/rover/page.json`
+(with `w`/`h` = its pixel size and a caption), and put its name (without `.webp`) into one of the `rows`.
+Each row shares one height, so 2–4 images per row look best. A new competition goes in `missions`
+and a new role in `roles`, both in `content/rover/team.json`.
+
+### Everyday changes
+| I want to… | Edit |
 |---|---|
-| Everything from the CV: bio, stats, education, skills, courses, TAs, honours, rover, Braille, life, links | `content/cv.json` |
-| One project page | `content/projects/<slug>.json` (summary, supervisor, role, method, results, links, theme) |
-| Which projects appear where | `featured`, `keyProjects`, `earlierWork` in `content/cv.json` |
-| CV download | replace `assets/cv.pdf` |
-| Rover CAD views | `models/rover/cad.json` |
+| Change my bio, interests, email, links | `content/site.json` → `person`, `links` |
+| Change the "Now" line under my name | `content/site.json` → `person.now` |
+| Change "What I'm doing this semester" | `content/home.json` → `now` |
+| Change the footer date | `content/site.json` → `updated` |
+| Rename a menu item | `content/site.json` → `text.nav` |
+| Update the CV | replace `Atharv_Maheshwari_CV.pdf` in the top folder (keep the name) |
+| Change any heading, button or note | the page's `text` block (table in section 2) |
 
-### Add a new project
-1. Copy any file in `content/projects/` to `content/projects/<new-slug>.json` and edit it.
-   `theme` can be `chip`, `lattice`, `saddle`, `nightsky`, `honeycomb` or `default`.
-2. Add the slug to `content/projects/index.json` and to one of the lists in `content/cv.json`.
-3. Copy `projects/josephson/index.html` to `projects/<new-slug>/index.html` and change `data-slug`, `<title>` and the description.
+---
 
-### Rover CAD (exploded views on the rover page)
-1. Export the full assembly from SolidWorks as GLB into `new content dump/` (any path works).
-2. Build the web models (once: `cd tools/cad && npm install`):
-   `node --max-old-space-size=10000 tools/cad/build.mjs "<path>/ver8.2.glb"`
-   This writes `models/rover/{rover,hub,arm}.glb`: electronics removed (PCBs, IMU, limit switches,
-   slip ring), motors kept as plain grey shapes, meshes simplified, colours reduced, compressed (~7 MB).
-   Edit the `REMOVE` / `MOTOR` patterns in `build.mjs` to change what is dropped or greyed.
-3. The scroll sequence lives in `models/rover/cad.json`: one chapter per view (`root` node, `mode`
-   radial/axial/hybrid, `axis`, `spread`, camera `view`, `labels`). Node names are as three.js reads
-   them: spaces become `_`, dots are dropped (`ver8.2` → `ver82`).
-
-## Preview locally
-The pages load JSON, so open them through a local server, not by double-clicking the file:
+## 4. Where everything is
 
 ```
-python3 -m http.server 8000
-# then open http://localhost:8000/
+content/                    words and lists (section 2)
+  projects/_template.json     copy this to start a project
+images/
+  web/                        headshot and portraits
+  projects/<slug>/            project figures; originals in raw/ (not published)
+  rover/                      rover photos and report figures
+  life/<album>/               Beyond the Lab photos and videos; originals in raw/ (not published)
+models/rover/               3D models for the rover page (made by tools/cad)
+resources/files/            PDFs for the Resources page (notes/, docs/, other/)
+Atharv_Maheshwari_CV.pdf    the CV everyone downloads
+
+index.html, academics/, projects/, rover/, resources/, life/, contact/, 404.html
+                            the page shells; projects/<slug>/ pages are made by tools/build.py
+assets/css/, assets/js/     styles and scripts (site.js: header, footer, loading content; one script per page;
+                            cad.js 3D viewer; viz/ interactive figures on project pages)
+tools/build.py              run after every change (section 1)
+tools/photos.py             photos for Beyond the Lab and project pages (section 3)
+tools/templates/            the shell used for new project pages
+tools/cad/                  builds the 3D models from the CAD export
+_archive/                   old versions and the original brief; not linked
+private/                    reports, papers, slides, CAD source; git-ignored, never published
+new content dump/           inbox: drop new material here and ask Claude to sort it
 ```
 
-## Deploy
-Push to `main`; GitHub Pages serves the repo root. All links are relative, so the site works at `/homepage/` or at a user-site root.
+What is not in `content/`: the line drawings and the labels inside interactive figures (symbols like Nb, Al, ω, Ω,
+slider units and live readouts) are part of the drawings in `assets/js/figures.js` and `assets/js/viz/`.
 
-## Layout
-```
-index.html                home (cooling-down readout)
-academics/                paper-style academic record
-projects/                 index + one stub page per project
-rover/                    rover design & fabrication (content/rover.json), CAD explode view
-resources/                notes, project documents (content/resources.json; files in resources/files/)
-life/                     hobbies + contact
-assets/css/base.css       design system (shared)
-assets/js/site.js         header, footer, theme, content loading, cooling effect
-assets/js/viz/            interactive figures for project pages
-assets/js/cad.js          three.js exploded views + free orbit (loaded on demand)
-tools/cad/                build script for the rover web models
-content/                  all text content
-old-attempt/              the previous unfinished redesign, kept for reference
-```
+---
 
-## Adding photos and documents
-- **Photos:** put originals in `images/projects/<slug>/raw/` and run `python3 tools/optimize_images.py`. It writes web-sized `.webp` copies and adds them to that project's `images` list; then fill in each `caption` and `alt` in `content/projects/<slug>.json`. Mark an image `"wide": true` to span the full width.
-- **Private documents for reference:** put reports, slides and PDFs in `private/<slug>/`. This folder is git-ignored, so nothing in it is published.
-- **Public resources (Resources page):** put the file in `resources/files/notes/`, `docs/` or `other/`, then add an entry to the matching category in `content/resources.json`:
-  `{ "title": "PH 309 Quantum Mechanics II notes", "kind": "Notes", "meta": "Autumn 2026", "file": "resources/files/notes/ph309.pdf", "desc": "Lecture notes, chapters 1–6." }`
-  Use `"url"` instead of `"file"` for a Google Drive or other link. Add `"project": "<slug>"` to link a main project page.
-- **Main vs side projects:** `mainProjects` and `sideProjects` in `content/cv.json`. Side projects show only their `points` on the Projects page and have no page of their own.
+## 5. Preview and publish
+
+The pages load JSON, so open them through a local server, not by double-clicking:
+```
+python3 -m http.server 8000      # from the repo folder, then open http://localhost:8000/
+```
+Run `python3 tools/build.py`, then publish by pushing to `main`; GitHub Pages serves the repo root.
+All links are relative, so the site works at `/homepage/`. The one exception is `404.html`, which has
+`<base href="/homepage/">`: change it to `/` if the site ever moves to the domain root.
+
+---
+
+## 6. Rover CAD views (`content/rover/cad.json`)
+
+`chapters` is the list of views, in scroll order. Each view:
+
+| Field | Meaning |
+|---|---|
+| `title`, `caption` | shown in the list beside the model |
+| `file` | which model: `rover`, `hub` or `arm` |
+| `root` | the assembly to show, as a pattern of its CAD name (spaces → `_`, dots removed: `ver8.2` → `ver82`) |
+| `isolate` | `true` hides everything else in that model |
+| `spin` | `true` turns the model 360° while scrolling instead of exploding it |
+| `rotate` | `[x, y, z]` degrees to stand the model differently for this view (e.g. the gripper: `[90, 0, 0]`) |
+| `mode` | how parts fly apart: `radial` (outwards), `axial` (along `axis`), `hybrid` (both) |
+| `axis` | `x`, `y` or `z` for axial/hybrid |
+| `depth` | how many levels of sub-assemblies to split (1 = only the top level) |
+| `keepWhole` | pattern of parts never split further (bearings etc.) |
+| `spread` | how far parts move (0.5 = a little, 1 = a lot) |
+| `move` | per-part overrides: `"^Part": [x, y, z]` moves along a fixed direction; `"^Part": { "away": "^Other", "by": 1 }` moves it straight away from another part |
+| `view` | camera direction `[x, y, z]` (y is up); `zoom` scales the distance |
+| `labels` | `"pattern of part name": "Label text"`; remove the field for no labels |
+
+Rebuilding the models from a new SolidWorks export (only needed when the CAD itself changes):
+```
+cd tools/cad && npm install        # once
+node --max-old-space-size=10000 build.mjs "../../private/rover/cad/ver8.2.glb"
+```
+This writes `models/rover/{rover,hub,arm}.glb` with electronics removed (PCBs, IMU, limit switches, slip ring),
+motors as plain grey shapes, and simplified, compressed meshes (~7 MB). Edit `REMOVE` / `MOTOR` in `build.mjs`
+to change what is dropped or greyed. The raw export lives in `private/rover/cad/` (never published).

@@ -1,4 +1,5 @@
 {
+  "_how": "The scroll-through CAD views, in order. See README.md, 'Rover CAD views', for every option.",
   "_note": "Exploded views for the rover page. Models come from tools/cad/build.mjs. root: regex for the node to explode; mode radial (outwards from the centre) or axial (stacked along axis); depth: how many assembly levels to split; keepWhole: groups never split (bearings); isolate: hide the rest of the file; view: camera direction; spread: how far parts travel; labels: {node-name regex: label}.",
   "files": {
     "rover": "models/rover/rover.glb",
@@ -65,7 +66,7 @@
     },
     {
       "id": "arm",
-      "title": "Robotic arm",
+      "title": "Arm with cylindrical workspace",
       "caption": "Linear base, shoulder and elbow gearboxes, truss links, belt drive, wrist and gripper.",
       "file": "arm",
       "root": "^new_arm_assem_1$",
@@ -77,7 +78,7 @@
         1
       ],
       "labels": {
-        "^Shoulder_gearbox": "Shoulder gearbox",
+        "^Shoulder_gearbox": "Shoulder multilayered gearbox",
         "^Cycloidal_Main_Elbow": "Elbow gearbox",
         "^Linear_base": "Linear base",
         "^Gripper_MAIN": "Wrist",
@@ -87,8 +88,8 @@
     },
     {
       "id": "shoulder",
-      "title": "Shoulder gearbox",
-      "caption": "4:1 planetary stage into a 25:1 cycloidal stage: 100:1, with a brake on the input.",
+      "title": "Shoulder multilayered gearbox",
+      "caption": "Multilayered: a 4:1 planetary stage feeding a 25:1 cycloidal stage, 100:1 in one compact stack, with a brake on the input.",
       "file": "arm",
       "root": "^Shoulder_gearbox_v1_new$",
       "mode": "axial",
@@ -103,9 +104,9 @@
         0.55
       ],
       "labels": {
-        "^Planetary_core": "Planetary stage",
-        "^Brake_v1": "Brake",
-        "Carrier_assem": "Output carrier"
+        "^Ring15|^Planetary_core|^planetary_housing": "Planetary stage",
+        "^CycloidalDisc_v1|^Cycloidal_Core": "Cycloidal stage",
+        "^Brake_v1": "Brake"
       }
     },
     {
@@ -124,18 +125,12 @@
         1,
         0.45,
         0.55
-      ],
-      "labels": {
-        "CycloidalDisc_v1": "Cycloidal disc",
-        "CycloidalDisc2": "Second disc",
-        "Outer_Housing_top": "Housing",
-        "Carrier_assem": "Output carrier"
-      }
+      ]
     },
     {
       "id": "wrist",
       "title": "Differential wrist",
-      "caption": "Bevel differential: same-sense input pitches the wrist, opposite-sense rolls it. The gears spread sideways; the mount lifts off.",
+      "caption": "Bevel differential: same-sense input pitches the wrist, opposite-sense rolls it. The mount slides back, the output forward.",
       "file": "arm",
       "root": "^Gripper_MAIN_ASSEM$",
       "mode": "axial",
@@ -152,15 +147,18 @@
       "labels": {
         "^BevelGear_Gripper": "Bevel gear",
         "^Helical_Gripper": "Worm wheel",
-        "^BevelGear_Big": "Output bevel",
+        "^BevelGear_Big": "Output",
         "^Wrist_Base": "Wrist mount"
       },
       "move": {
-        "^Wrist_Base": [
-          0,
-          1.1,
-          0
-        ]
+        "^Wrist_Base": {
+          "away": "^BevelGear_Big",
+          "by": 1.0
+        },
+        "^BevelGear_Big|^Big_Bevel_constrainer": {
+          "away": "^Wrist_Base",
+          "by": 1.0
+        }
       }
     },
     {
@@ -175,6 +173,11 @@
         -1,
         0.6,
         -1
+      ],
+      "rotate": [
+        90,
+        0,
+        0
       ]
     }
   ]

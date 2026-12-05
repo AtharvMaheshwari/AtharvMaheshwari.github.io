@@ -1,0 +1,30 @@
+{
+  "_how": "Everything on the Contact page. Email addresses and profile links come from site.json → links; the place from site.json → person.location. {span} is the time difference.",
+  "text": {
+    "title": "Contact · Atharv Maheshwari",
+    "description": "How to reach Atharv Maheshwari, IIT Bombay: email, GitHub, LinkedIn and CV.",
+    "noscript": "This page needs JavaScript. [Download the CV (PDF)](Atharv_Maheshwari_CV.pdf).",
+    "heading": "Say hello!",
+    "lede": "Have a collaboration in mind, a question about my research, or curious about the rover? Write to me.",
+    "write": "Write an email",
+    "copy": "Copy address",
+    "copied": "Copied",
+    "copiedStatus": "{address} copied to the clipboard",
+    "or": "or",
+    "whereLabel": "Where I am",
+    "photo": "images/web/portrait-night.webp",
+    "photoAlt": "Atharv Maheshwari smiling by the water at night",
+    "timeZone": "Asia/Kolkata",
+    "timeZoneName": "IST",
+    "sameZone": "· your time zone",
+    "ahead": "· {span} ahead of you",
+    "behind": "· {span} behind you",
+    "hours": "h",
+    "minutes": "min",
+    "linksLabel": "Elsewhere",
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "instagram": "Instagram",
+    "cv": "CV"
+  }
+}

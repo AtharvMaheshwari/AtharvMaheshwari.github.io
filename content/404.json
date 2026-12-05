@@ -1,0 +1,45 @@
+{
+  "_how": "Everything on the page shown for a missing address, including the Snake game.",
+  "text": {
+    "title": "Page not found · Atharv Maheshwari",
+    "description": "This page doesn't exist. Head back to the site, or play a round of Snake.",
+    "code": "404",
+    "heading": "This page doesn't exist.",
+    "lede": "The link may be old, or the address mistyped. While you're here, have a round of Snake.",
+    "linksLabel": "Back to the site",
+    "links": [
+      {
+        "label": "Home",
+        "href": ""
+      },
+      {
+        "label": "Projects",
+        "href": "projects/"
+      },
+      {
+        "label": "Rover",
+        "href": "rover/"
+      },
+      {
+        "label": "Academics",
+        "href": "academics/"
+      }
+    ],
+    "snake": "Snake",
+    "score": "Score",
+    "best": "Best",
+    "board": "Snake game board",
+    "start": "Arrow keys or WASD to steer. Swipe on a phone.",
+    "play": "Play",
+    "paused": "Paused.",
+    "resume": "Resume",
+    "gameOver": "Game over. Score {score}.",
+    "playAgain": "Play again",
+    "controls": "Controls",
+    "up": "Up",
+    "left": "Left",
+    "down": "Down",
+    "right": "Right",
+    "help": "Space pauses. Eat the dots, don't hit the walls or yourself."
+  }
+}

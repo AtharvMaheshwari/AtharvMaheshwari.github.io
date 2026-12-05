@@ -2,15 +2,16 @@
    Research and projects appear only as a clickable index into their project pages. */
 (function () {
   "use strict";
-  const { url, esc, cv, project, projects, projectUrl, reveal, $, $$ } = window.Site;
+  const { url, esc, fill, md, cv, project, projects, projectUrl, reveal, $, $$ } = window.Site;
 
   cv().then(async (d) => {
     const research = await Promise.all(d.research.map((r) => (r.project ? project(r.project) : r)));
     const key = await projects(d.keyProjects);
     const work = [...research, ...key];
+    const T = d.text.academics, H = T.sections;
 
     const S = [];
-    const sec = (id, title, body) => { S.push({ id, title }); return `
+    const sec = (id, body) => { const title = esc(H[id]); S.push({ id, title }); return `
       <section class="asec" id="${id}" aria-labelledby="${id}-h">
         <h2 id="${id}-h"><span class="mono">${String(S.length).padStart(2, "0")}</span>${title}</h2>
         <div class="asec-body">${body}</div>
@@ -25,7 +26,7 @@
           <h3>${e.project ? `<a href="${projectUrl(e.project)}">${esc(e.degree)}</a>` : esc(e.degree)}</h3>
           <p class="tl-where">${esc(e.institution)}</p>
           ${e.detail ? `<p class="tl-detail">${esc(e.detail)}</p>` : ""}
-          ${e.gpa ? `<p class="tl-gpa mono">GPA ${esc(e.gpa)}</p>` : ""}
+          ${e.gpa ? `<p class="tl-gpa mono">${esc(fill(T.gpa, { gpa: e.gpa }))}</p>` : ""}
         </div>
       </li>`).join("")}</ol>`;
 
@@ -40,37 +41,36 @@
         <span class="rx-meta">${esc(p.where)}</span>
         <span class="rx-when mono">${esc(p.dates)}</span>
         <ul class="rx-points">${p.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul></li>`).join("")}</ul>
-      <p class="aside">Every project, with figures and documents, is on the <a href="${url("projects/")}">Projects page</a>.</p>`;
+      <p class="aside">${md(T.allProjectsNote)}</p>`;
 
-    const listTable = (obj, also) => table(["Area", "Courses", ""], [
+    const listTable = (obj, also) => table(T.coursesHead.map(esc), [
       ...Object.entries(obj).map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td><ul class="clist">${v.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></td><td class="num mono">${v.length}</td></tr>`),
-      ...(also ? [`<tr class="minor"><th scope="row">Also taken</th><td><ul class="clist">${also.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></td><td class="num mono">${also.length}</td></tr>`] : []),
+      ...(also ? [`<tr class="minor"><th scope="row">${esc(T.alsoTaken)}</th><td><ul class="clist">${also.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></td><td class="num mono">${also.length}</td></tr>`] : []),
     ], "atable--groups");
-    const skills = table(["Category", "Tools and languages"], Object.entries(d.skills).map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td><ul class="clist">${v.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></td></tr>`), "atable--groups");
+    const skills = table(T.skillsHead.map(esc), Object.entries(d.skills).map(([k, v]) => `<tr><th scope="row">${esc(k)}</th><td><ul class="clist">${v.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></td></tr>`), "atable--groups");
 
     const body = [
-      sec("education", "Education", timeline),
-      sec("research", "Research &amp; projects", index),
-      sec("courses", "Key courses", listTable(d.courses, d.coursesAlso)),
-      sec("skills", "Technical skills", skills),
-      sec("teaching", "Teaching", `<p class="aside aside--top">Teaching assistant, Department of Physics, IIT Bombay.</p>` +
-        table(["Course", "Instructor", "Term"], d.teaching.map((t) => `<tr><td><span class="mono">${esc(t.code)}</span> ${esc(t.course)}</td><td>${esc(t.prof)}</td><td class="mono">${esc(t.dates)}</td></tr>`))),
-      sec("journal-club", "Journal club", `<div class="blk"><h3>${esc(d.journalClub.role)}</h3><p class="blk-meta">${esc(d.journalClub.where)} <span class="mono">${esc(d.journalClub.dates)}</span></p><ul>${d.journalClub.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul></div>`),
-      sec("honors", "Honours", `<ul class="honors">${d.honors.map((h) => `<li><span class="mono">${esc(h.year)}</span><span>${esc(h.text)}</span></li>`).join("")}</ul>
+      sec("education", timeline),
+      sec("research", index),
+      sec("courses", listTable(d.courses, d.coursesAlso)),
+      sec("skills", skills),
+      sec("teaching", `<p class="aside aside--top">${esc(T.teachingNote)}</p>` +
+        table(T.teachingHead.map(esc), d.teaching.map((t) => `<tr><td><span class="mono">${esc(t.code)}</span> ${esc(t.course)}</td><td>${esc(t.prof)}</td><td class="mono">${esc(t.dates)}</td></tr>`))),
+      sec("journal-club", `<div class="blk"><h3>${esc(d.journalClub.role)}</h3><p class="blk-meta">${esc(d.journalClub.where)} <span class="mono">${esc(d.journalClub.dates)}</span></p><ul>${d.journalClub.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul></div>`),
+      sec("honors", `<ul class="honors">${d.honors.map((h) => `<li><span class="mono">${esc(h.year)}</span><span>${esc(h.text)}</span></li>`).join("")}</ul>
         <div class="blk"><h3>${esc(d.nius.title)}</h3><p class="blk-meta">${esc(d.nius.about)}</p><ul>${d.nius.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul></div>`),
-      sec("references", "Referees", `<ul class="refs">${d.references.map((r) => `<li>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)} ↗</a>` : `<b>${esc(r.name)}</b>`}<span>${esc(r.position)}</span></li>`).join("")}</ul>
-        <p class="aside">Contact details are on the <a href="${url(d.links.cv)}" target="_blank" rel="noopener">CV</a>.</p>`),
+      sec("references", `<ul class="refs">${d.references.map((r) => `<li>${r.url ? `<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.name)} ↗</a>` : `<b>${esc(r.name)}</b>`}<span>${esc(r.position)}</span></li>`).join("")}</ul>
+        <p class="aside">${md(T.refsNote, { cv: d.links.cv })}</p>`),
     ].join("");
 
     $("#paper").innerHTML = `
     <div class="wrap">
       <header class="page-head">
-        <p class="eyebrow">Academic record</p>
-        <h1>Academics &amp; Research</h1>
+        <h1>${esc(T.heading)}</h1>
         <p class="lede">${esc(d.person.interests)}</p>
-        <div class="btn-row"><a class="btn" href="${url(d.links.cv)}" target="_blank" rel="noopener">View the CV (PDF)</a></div>
+        <div class="btn-row"><a class="btn" href="${url(d.links.cv)}" target="_blank" rel="noopener">${esc(T.cvButton)}</a></div>
       </header>
-      <nav class="ajump" aria-label="On this page">${S.map((s) => `<a href="#${s.id}">${s.title}</a>`).join("")}</nav>
+      <nav class="ajump" aria-label="${esc(T.jumpLabel)}">${S.map((s) => `<a href="#${s.id}">${s.title}</a>`).join("")}</nav>
       ${body}
     </div>`;
 

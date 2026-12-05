@@ -1,10 +1,13 @@
 # originals: only the optimized .webp copies are published
 images/projects/*/raw/
+images/rover/raw/
+images/life/*/raw/
 # private reference documents (not published)
 private/
 *:Zone.Identifier
 .preview/
 # build tools
 node_modules/
-# CAD source exports are too large for GitHub (only models/rover/*.glb are published)
-new content dump/*.glb
+# inbox for new material: sorted into the folders below, never published itself
+new content dump/*
+!new content dump/README.md

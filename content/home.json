@@ -1,0 +1,59 @@
+{
+  "_how": "Home page only. 'featured' = the two project slugs shown under 'Key Projects' (files in content/projects/); 'roverCard' = the wide rover card right below them. 'now' = the 'What I'm doing this semester' list.",
+  "featured": [
+    "josephson",
+    "phonons"
+  ],
+  "now": [
+    {
+      "k": "Research",
+      "v": "Planar Nb–Al–Nb Josephson junctions, QMD Lab",
+      "when": "Jan 2026 –"
+    },
+    {
+      "k": "Training",
+      "v": "E-beam lithography cohort (only undergraduate of 8)",
+      "when": "Sept 2026 –"
+    },
+    {
+      "k": "Teaching",
+      "v": "TA, PH 309 Quantum Mechanics II",
+      "when": "Aug – Nov 2026"
+    },
+    {
+      "k": "Leading",
+      "v": "Overall Team Lead, Mars Rover Team",
+      "when": "Mar 2026 –"
+    }
+  ],
+  "roverCard": {
+    "title": "Building the rover",
+    "meta": "Mars Rover Team, IIT Bombay · Oct 2023 – Present",
+    "image": "images/rover/last-iteration.webp",
+    "text": "Designing and fabricating a semi-autonomous Mars rover prototype as Team Lead of the Mars Rover Team, co-leading 40+ members. The rover drives on four wheels with explicit steering and carries an onboard lab that runs life-detection tests on soil."
+  },
+  "text": {
+    "_how": "Fixed wording on Home. title/description/noscript are the browser-tab title, the search-engine summary and the no-JavaScript fallback (run python3 tools/build.py after changing them).",
+    "title": "Atharv Maheshwari · Engineering Physics, IIT Bombay",
+    "description": "Atharv Maheshwari, Engineering Physics at IIT Bombay: experimental condensed matter and quantum technology (superconductivity, Josephson junctions, nanofabrication), and Team Lead of the IIT Bombay Mars Rover Team.",
+    "noscript": "Engineering Physics, IIT Bombay. This site needs JavaScript to show its content. [Download the CV (PDF)](Atharv_Maheshwari_CV.pdf).",
+    "gpa": "GPA {value}{unit}, with Honors",
+    "now": "Now",
+    "buttons": {
+      "cv": "View CV",
+      "email": "Email",
+      "github": "GitHub",
+      "linkedin": "LinkedIn"
+    },
+    "portraitAlt": "Portrait of Atharv Maheshwari",
+    "figLabel": "Fig. 0",
+    "figCaption": "The author, at 300 K.",
+    "scrollCue": "More below",
+    "scrollCueLabel": "Scroll to more",
+    "nowHeading": "What I'm doing this semester",
+    "featHeading": "Key Projects",
+    "allProjects": "All projects →",
+    "roverHighlights": "Highlights",
+    "roverCardFoot": "The rover page, with the exploded CAD →"
+  }
+}

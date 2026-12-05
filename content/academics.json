@@ -1,0 +1,248 @@
+{
+  "_how": "Academics & Research page. 'research' + 'keyProjects' are listed as links; an entry with 'project' points to content/projects/<slug>.json, an entry without it is written out here. Education entries appear on the timeline in this order.",
+  "education": [
+    {
+      "degree": "Research internship",
+      "detail": "Symmetry-resolved phonon properties, with Prof. Ludger Wirtz",
+      "institution": "University of Luxembourg",
+      "dates": "May – Jul 2026",
+      "project": "phonons",
+      "kind": "internship"
+    },
+    {
+      "degree": "B.Tech + M.Tech, Engineering Physics",
+      "detail": "Specialisation in Quantum Science and Technology · Minor in Electrical Engineering",
+      "institution": "Indian Institute of Technology Bombay",
+      "dates": "2023 – 28",
+      "gpa": "9.61 / 10.00, with Honors"
+    },
+    {
+      "degree": "Class 11–12",
+      "institution": "Ryan International School, Indore",
+      "dates": "2021 – 23",
+      "minor": true
+    },
+    {
+      "degree": "Nursery – Class 10",
+      "institution": "Choithram School North Campus, Indore",
+      "dates": "2008 – 21",
+      "minor": true
+    }
+  ],
+  "research": [
+    {
+      "project": "josephson"
+    },
+    {
+      "title": "Nanofabrication Training",
+      "dates": "Sept 2026 – Present",
+      "where": "Quantum Materials and Devices Laboratory · IIT Bombay",
+      "bullets": [
+        "Selected as the only undergraduate in a cohort of 8 for a 4-month training on E-Beam Lithography",
+        "Trained in optical lithography, SEM and vacuum systems in a cleanroom environment",
+        "Getting trained on DC and RF magnetron sputtering systems for thin-film deposition at the Quantum Materials and Devices Laboratory"
+      ]
+    },
+    {
+      "project": "phonons"
+    },
+    {
+      "project": "ion-trap"
+    }
+  ],
+  "keyProjects": [
+    "topological-bands",
+    "star-clusters"
+  ],
+  "skills": {
+    "Instruments": [
+      "Electron Beam Lithography and SEM (Zeiss Gemini 1)",
+      "DC and RF Magnetron Sputtering System",
+      "Cryostat (Oxford Teslatron PT)",
+      "Optical Microscope",
+      "Oscilloscope",
+      "Function Generator"
+    ],
+    "Software": [
+      "CleWin",
+      "NPGS",
+      "QCAD",
+      "LTSpice",
+      "MATLAB",
+      "Scilab",
+      "ImageJ",
+      "SAOImage DS9",
+      "Origin",
+      "SolidWorks",
+      "Ansys"
+    ],
+    "Languages": [
+      "C/C++",
+      "Python (QCoDeS, NumPy, Pandas, Matplotlib, SciPy, Scikit)",
+      "HTML",
+      "LaTeX",
+      "Markdown"
+    ]
+  },
+  "courses": {
+    "Physics": [
+      "Magnetism and Superconductivity",
+      "Nanoscale Quantum Transport",
+      "Applied Solid State Physics",
+      "Introduction to Condensed Matter Physics",
+      "Semiconductors",
+      "Geometry and Topology in Quantum Matter",
+      "Quantum Mechanics I and II",
+      "Solid State and Nuclear Physics Lab",
+      "Statistical Mechanics",
+      "Computational Many Body Physics",
+      "Quantum Information Computing",
+      "Electromagnetic Theory",
+      "Classical Mechanics"
+    ],
+    "Electronics": [
+      "Analog Electronics Lab",
+      "Electronics Engineering",
+      "Digital Electronics and Microprocessors Lab"
+    ],
+    "Mathematics": [
+      "Linear Algebra",
+      "Differential Equations",
+      "Complex Analysis and Integral Transform",
+      "Numerical Analysis",
+      "Multivariable Calculus"
+    ],
+    "Others": [
+      "Computer Programming",
+      "Artificial Intelligence and Data Science",
+      "Entrepreneurship and Innovation"
+    ]
+  },
+  "coursesAlso": [
+    "Nonlinear Dynamics",
+    "Waves and Oscillations",
+    "Thermodynamics",
+    "Astrophysics",
+    "General Physics Lab",
+    "Chemistry Lab",
+    "Management",
+    "Economics"
+  ],
+  "teaching": [
+    {
+      "code": "PH 309",
+      "course": "Quantum Mechanics II",
+      "prof": "Prof. Pichai Ramadevi",
+      "dates": "Aug – Nov 2026"
+    },
+    {
+      "code": "PH 312",
+      "course": "Electromagnetism",
+      "prof": "Prof. Kantimay Das Gupta",
+      "dates": "Jan – May 2026"
+    },
+    {
+      "code": "PH 221",
+      "course": "Analog Electronics",
+      "prof": "Prof. Pradeep Sarin",
+      "dates": "Aug – Nov 2025"
+    },
+    {
+      "code": "PH 110",
+      "course": "Introduction to Classical and Quantum Mechanics",
+      "prof": "Prof. Alok Shukla",
+      "dates": "Jan – May 2025"
+    }
+  ],
+  "journalClub": {
+    "role": "Secretary of Journal Club",
+    "where": "Department of Physics · IIT Bombay",
+    "dates": "May 2025 – Present",
+    "bullets": [
+      "Organized a series of physics seminars to expand students’ engagement with diverse research domains",
+      "Organizing a conference aimed at freshmen and sophomores to introduce them to academic research through poster presentations and speaker sessions"
+    ]
+  },
+  "honors": [
+    {
+      "text": "All India Rank 585 in IIT-JEE Mains, out of over 1.5 million candidates",
+      "year": "2023"
+    },
+    {
+      "text": "All India Rank 782 in IIT-JEE Advanced, out of 0.2 million+ candidates",
+      "year": "2023"
+    },
+    {
+      "text": "NTSE Fellowship, offered to only 2000 students nationwide by the Government of India",
+      "year": "2021"
+    }
+  ],
+  "nius": {
+    "title": "National Initiative on Undergraduate Sciences (NIUS)",
+    "about": "A 14-day research camp held at the Homi Bhabha Centre for Science Education (HBCSE), organized by TIFR.",
+    "bullets": [
+      "Selected among the top 72 students nationwide for the NIUS camp",
+      "Attended advanced sessions and lab visits on quantum optics, semiconductors and condensed matter physics"
+    ]
+  },
+  "references": [
+    {
+      "name": "Prof. Avradeep Pal",
+      "position": "Assistant Professor, MEMS, IIT Bombay",
+      "url": "https://www.iitb.ac.in/mems/en/prof-avradeep-pal.html"
+    },
+    {
+      "name": "Prof. Ludger Wirtz",
+      "position": "Professor, Physics, University of Luxembourg",
+      "url": "https://www.uni.lu/fstm-en/people/ludger-wirtz/"
+    },
+    {
+      "name": "Prof. Kantimay Das Gupta",
+      "position": "Professor, Physics, IIT Bombay",
+      "url": "https://www.phy.iitb.ac.in/employee-profile/kantimay-das-gupta"
+    },
+    {
+      "name": "Prof. Pichai Ramadevi",
+      "position": "Professor, Physics, IIT Bombay",
+      "url": "https://www.phy.iitb.ac.in/employee-profile/p-ramadevi"
+    }
+  ],
+  "text": {
+    "_how": "Fixed wording on Academics & Research. [text](link) makes a link; {cv} is the CV file.",
+    "title": "Academics & Research · Atharv Maheshwari",
+    "description": "Education, research, courses, technical skills, teaching, honours and referees of Atharv Maheshwari, Engineering Physics, IIT Bombay.",
+    "noscript": "This page needs JavaScript. [Download the CV (PDF)](Atharv_Maheshwari_CV.pdf).",
+    "heading": "Academics & Research",
+    "cvButton": "View the CV (PDF)",
+    "jumpLabel": "On this page",
+    "sections": {
+      "education": "Education",
+      "research": "Research & projects",
+      "courses": "Key courses",
+      "skills": "Technical skills",
+      "teaching": "Teaching",
+      "journal-club": "Journal club",
+      "honors": "Honours",
+      "references": "Referees"
+    },
+    "gpa": "GPA {gpa}",
+    "allProjectsNote": "Every project, with figures and documents, is on the [Projects page](projects/).",
+    "coursesHead": [
+      "Area",
+      "Courses",
+      ""
+    ],
+    "alsoTaken": "Also taken",
+    "skillsHead": [
+      "Category",
+      "Tools and languages"
+    ],
+    "teachingNote": "Teaching assistant, Department of Physics, IIT Bombay.",
+    "teachingHead": [
+      "Course",
+      "Instructor",
+      "Term"
+    ],
+    "refsNote": "Contact details are on the [CV]({cv})."
+  }
+}

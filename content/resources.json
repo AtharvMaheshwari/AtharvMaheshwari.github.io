@@ -65,5 +65,21 @@
       "blurb": "Problem sets, reading lists, talks and anything else worth sharing.",
       "items": []
     }
-  ]
+  ],
+  "text": {
+    "_how": "Fixed wording on Resources. The line under the heading is intro.",
+    "title": "Resources · Atharv Maheshwari",
+    "description": "Course notes, project documents and other material shared by Atharv Maheshwari, IIT Bombay, free to read and reuse.",
+    "noscript": "This page needs JavaScript. [View the CV (PDF)](Atharv_Maheshwari_CV.pdf).",
+    "heading": "Resources",
+    "showLabel": "Show",
+    "all": "All",
+    "searchLabel": "Search resources",
+    "searchPlaceholder": "Search notes and documents",
+    "empty": "Nothing posted yet.",
+    "noMatch": "No resources match that search.",
+    "projectPage": "Project page",
+    "drive": "Drive",
+    "link": "Link"
+  }
 }

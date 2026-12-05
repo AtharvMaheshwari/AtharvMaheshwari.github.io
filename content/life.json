@@ -1,0 +1,222 @@
+{
+  "_how": "'Beyond the Lab' page (life/): heading, one-line intro, then one section per album, top to bottom in this order. Album: title, filter (label in the jump bar), where, year, mark (big faint word beside the title), accent (glow/highlight colour), tone (light | tint | dark band), layout (left | right: side of the big photo), dir = images/life/<name>/ (NN.webp + NN-thumb.webp, videos .mp4, originals in raw/), items (hero: true = big 2x2 tile, wide: true = 2x1). 'entries' and 'extras' are kept for reference but not shown.",
+  "life": {
+    "intro": "Courts, camps and competitions, away from the lab.",
+    "entries": [
+      {
+        "when": "2023",
+        "title": "Volleyball",
+        "text": "Our team finished 2nd in the Institute Volleyball League of IIT Bombay, among 8 competing teams.",
+        "image": "images/life/volleyball/01.webp",
+        "alt": "Atharv with the runner-up trophy and medal on the volleyball court"
+      }
+    ],
+    "extras": [
+      {
+        "text": "Ranked 3rd in Physics Bazinga, a physics quiz organized by the Maths and Physics Club of IIT Bombay",
+        "year": "2025"
+      },
+      {
+        "text": "Ranked 2nd in Astrophysics GC, an astronomy competition organized by IIT Bombay for its students",
+        "year": "2025"
+      },
+      {
+        "text": "Vice-Chaired the United Nations Human Rights Council (UNHRC) at CNMUN (Model United Nations)",
+        "year": "2020"
+      }
+    ],
+    "albums": [
+      {
+        "title": "Volleyball",
+        "dir": "images/life/volleyball/",
+        "items": [
+          {
+            "src": "01.webp",
+            "w": 960,
+            "h": 1280,
+            "hero": true,
+            "_raw": "photo_4_2026-12-05_22-15-56.jpg"
+          },
+          {
+            "src": "02.webp",
+            "w": 853,
+            "h": 1280,
+            "_raw": "photo_3_2026-12-05_22-15-56.jpg"
+          },
+          {
+            "src": "03.webp",
+            "w": 853,
+            "h": 1280,
+            "_raw": "photo_2_2026-12-05_22-15-56.jpg"
+          },
+          {
+            "src": "04.webp",
+            "w": 853,
+            "h": 1280,
+            "_raw": "photo_1_2026-12-05_22-15-56.jpg"
+          }
+        ],
+        "filter": "Volleyball",
+        "accent": "#d9622b",
+        "tone": "light",
+        "layout": "left",
+        "icon": "volleyball"
+      },
+      {
+        "title": "NIUS Physics Camp",
+        "where": "HBCSE (TIFR), Mumbai",
+        "dir": "images/life/nius-camp/",
+        "items": [
+          {
+            "src": "01.webp",
+            "w": 1280,
+            "h": 960,
+            "hero": true,
+            "_raw": "photo_3_2026-12-05_22-21-32.jpg"
+          },
+          {
+            "src": "02.webp",
+            "w": 1280,
+            "h": 720,
+            "_raw": "photo_2_2026-12-05_22-21-32.jpg"
+          },
+          {
+            "src": "03.webp",
+            "w": 1280,
+            "h": 576,
+            "_raw": "photo_4_2026-12-05_22-21-32.jpg"
+          },
+          {
+            "src": "04.webp",
+            "w": 1280,
+            "h": 572,
+            "_raw": "photo_1_2026-12-05_22-21-32.jpg"
+          }
+        ],
+        "filter": "NIUS Camp",
+        "mark": "HBCSE",
+        "accent": "#2f7d6b",
+        "tone": "tint",
+        "layout": "right"
+      },
+      {
+        "title": "International Rover Challenge",
+        "where": "BITS Pilani, Goa",
+        "dir": "images/life/irc-2025/",
+        "items": [
+          {
+            "src": "01.webp",
+            "w": 1600,
+            "h": 1200,
+            "hero": true,
+            "_raw": "DSCN9681.JPG"
+          },
+          {
+            "src": "02.webp",
+            "w": 1600,
+            "h": 1200,
+            "_raw": "DSCN9740.JPG"
+          },
+          {
+            "src": "03.webp",
+            "w": 1600,
+            "h": 1200,
+            "_raw": "DSCN9758.JPG"
+          },
+          {
+            "src": "04.webp",
+            "w": 1280,
+            "h": 854,
+            "hero": true,
+            "_raw": "photo_2026-12-05_20-21-21.jpg"
+          },
+          {
+            "src": "base-station-simulation.mp4",
+            "video": true,
+            "caption": "Base station simulation · IRC 2025",
+            "_raw": "base station simulation.mp4"
+          },
+          {
+            "src": "05.webp",
+            "w": 1600,
+            "h": 1200,
+            "_raw": "DSCN9677.JPG"
+          },
+          {
+            "src": "06.webp",
+            "w": 1600,
+            "h": 1200,
+            "_raw": "DSCN9766.JPG"
+          },
+          {
+            "src": "07.webp",
+            "w": 1600,
+            "h": 1200,
+            "_raw": "DSCN9583.JPG"
+          },
+          {
+            "src": "me-working-on-the-first-ever-wrist.mp4",
+            "video": true,
+            "caption": "Working on the first wrist · IRC 2025",
+            "wide": true,
+            "_raw": "me-working-on-the-first-ever-wrist.mp4"
+          },
+          {
+            "src": "08.webp",
+            "w": 1600,
+            "h": 1200,
+            "_raw": "DSCN9609.JPG"
+          },
+          {
+            "src": "09.webp",
+            "w": 1600,
+            "h": 1200,
+            "_raw": "DSCN9698.JPG"
+          },
+          {
+            "src": "10.webp",
+            "w": 1600,
+            "h": 1200,
+            "_raw": "DSCN9699.JPG"
+          },
+          {
+            "src": "11.webp",
+            "w": 1600,
+            "h": 1200,
+            "_raw": "DSCN9701.JPG"
+          },
+          {
+            "src": "12.webp",
+            "w": 1600,
+            "h": 1200,
+            "_raw": "DSCN9704.JPG"
+          },
+          {
+            "src": "13.webp",
+            "w": 1280,
+            "h": 1280,
+            "_raw": "sandwich.jpg"
+          }
+        ],
+        "filter": "IRC 2025",
+        "year": "2025",
+        "mark": "2025",
+        "accent": "#ff8a4c",
+        "tone": "dark",
+        "layout": "left"
+      }
+    ]
+  },
+  "text": {
+    "_how": "Fixed wording on Beyond the Lab and in its photo viewer. The line under the heading is life.intro.",
+    "title": "Beyond the Lab · Atharv Maheshwari",
+    "description": "Beyond the lab: photos from volleyball, camps and competitions, Atharv Maheshwari, IIT Bombay.",
+    "noscript": "This page needs JavaScript. [Download the CV (PDF)](Atharv_Maheshwari_CV.pdf).",
+    "heading": "Beyond the Lab",
+    "open": "Open: {caption}",
+    "viewer": "Photo viewer",
+    "previous": "Previous",
+    "next": "Next",
+    "close": "Close"
+  }
+}

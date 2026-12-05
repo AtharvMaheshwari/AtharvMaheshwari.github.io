@@ -1,4 +1,5 @@
 {
+  "_how": "Rover page: the photo, the CAD intro text and the Mobility / Arm / Electronics sections. In each section, 'rows' lists figure files (by name, without .webp) row by row; 'figures' holds each figure's file, size and caption.",
   "name": "Agni",
   "season": "International Rover Challenge 2026–27",
   "credit": "Figures and specifications are from the team's System Design and Development Review for IRC 2027, Mars Rover Team, IIT Bombay.",
@@ -10,10 +11,10 @@
   },
   "logo": "images/rover/mrt-logo.webp",
   "overview": {
-    "lede": "Agni is the team's rover for IRC 2027: four wheels with explicit steering on a four-bar suspension, and a robotic arm on a linear base, built in-house. My work was mostly mechanical, with some electronics and controls.",
+    "lede": "Agni is the team's rover for IRC 2027: four wheels with explicit steering on a four-bar suspension, and a robotic arm on a linear base, built in-house.",
     "figure": {
       "src": "images/rover/agni-cad.webp",
-      "caption": "Agni (CAD).",
+      "caption": "New rover - Agni",
       "w": 593,
       "h": 591
     }
@@ -82,8 +83,8 @@
     },
     {
       "id": "arm",
-      "label": "Robotic arm",
-      "title": "A 5 kg arm that holds its pose on power loss",
+      "label": "Arm with cylindrical workspace",
+      "title": "Robotic arm with a cylindrical workspace",
       "points": [
         "Zero-backlash cycloidal gearbox: 25:1, two out-of-phase discs on brass ring pins",
         "Cascaded, multilayered shoulder gearbox: 4:1 planetary into the cycloidal, 100:1 in a compact package",
@@ -142,27 +143,79 @@
       ]
     },
     {
-      "id": "controls",
-      "label": "Electronics hardware & controls",
-      "title": "Nodes, drives and control loops",
+      "id": "life",
+      "label": "Life detection technology",
+      "title": "Drill, pump and bio-boxes",
       "points": [
-        "Each wheel is a CAN node: an STM32 and a dual motor driver that stop if commands are lost",
-        "Steering angle from a magnetic encoder, a quadrature encoder and a gyro, fused by a Kalman filter at 100 Hz",
-        "BLDC shoulder and elbow on ODrive with field-oriented control and electromagnetic brakes"
-      ],
-      "figures": [
-        {
-          "src": "images/rover/power-housing.webp",
-          "caption": "Power housing.",
-          "w": 900,
-          "h": 637
-        }
+        "Auger drill with screw-conveyor transport on a self-locking lead-screw carriage, built to go past the required 10 cm",
+        "Dry centrifugal pump that moves the air–soil mix to the bio-boxes without adding liquid; impeller and casing redesigned after early failures",
+        "Sealed bio-boxes run colour tests for proteins, DNA and metabolic activity, with heating, lighting and a camera"
       ],
       "rows": [
         [
-          "power-housing"
+          "drill",
+          "pump",
+          "biobox"
+        ],
+        [
+          "assays"
         ]
+      ],
+      "figures": [
+        {
+          "src": "images/rover/drill.webp",
+          "w": 485,
+          "h": 762,
+          "caption": "Drill: auger on a lead-screw carriage."
+        },
+        {
+          "src": "images/rover/pump.webp",
+          "w": 852,
+          "h": 601,
+          "caption": "Dry centrifugal pump."
+        },
+        {
+          "src": "images/rover/biobox.webp",
+          "w": 705,
+          "h": 727,
+          "caption": "Bio-box module."
+        },
+        {
+          "src": "images/rover/assays.webp",
+          "w": 1923,
+          "h": 420,
+          "caption": "Colour tests on soil samples."
+        }
       ]
     }
-  ]
+  ],
+  "text": {
+    "_how": "Fixed wording on the Rover page. A line break in the heading is written as \\n.",
+    "title": "Building the rover · Atharv Maheshwari",
+    "description": "Agni, the IIT Bombay Mars Rover Team's semi-autonomous rover: an explorable exploded CAD, mobility, a robotic arm with cycloidal and multilayered gearboxes, roles, competitions and the SSEA paper.",
+    "noscript": "This page needs JavaScript. [View the CV (PDF)](Atharv_Maheshwari_CV.pdf).",
+    "logoAlt": "Mars Rover Team, IIT Bombay logo",
+    "heading": "Building\nthe rover",
+    "advisor": "Faculty advisor: {guide}",
+    "website": "Team's website ↗",
+    "cadHeading": "{name}, part by part",
+    "cadHow": "Scroll to turn it and take it apart · drag at the end",
+    "loadButton": "Load 3D model",
+    "loadSize": "· 7 MB",
+    "loading": "Loading 3D…",
+    "loadingPct": "Loading 3D… {pct}%",
+    "unavailable": "3D view unavailable on this device. The steps still describe the sequence.",
+    "dragHint": "Drag to rotate",
+    "explode": "Explode",
+    "zoomIn": "Zoom in",
+    "zoomOut": "Zoom out",
+    "crewHeading": "From trainee to Team Lead",
+    "raised": "Raised as Team Lead",
+    "sponsors": "Sponsors acquired",
+    "logHeading": "Competitions & milestones",
+    "paperHeading": "Paper",
+    "paperAuthors": "Mars Rover Team, IIT Bombay.",
+    "paperLink": "Read the paper on mediaTUM ↗",
+    "subsystem": "Subsystem {n} // {label}"
+  }
 }
