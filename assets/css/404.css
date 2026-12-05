@@ -1,12 +1,12 @@
 /* 404 page: message on the left, Snake on the right */
-.nf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 26rem); gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-block: clamp(2.5rem, 8vw, 6rem); min-height: calc(100vh - 9rem); }
+.nf { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 32rem); gap: clamp(2rem, 6vw, 5rem); align-items: center; padding-block: clamp(2.5rem, 8vw, 6rem); min-height: calc(100vh - 9rem); }
 .nf-code { font-size: clamp(3.5rem, 10vw, 6.5rem); line-height: 1; color: var(--accent); margin: 0 0 1rem; letter-spacing: -0.04em; }
 .nf h1 { font-size: clamp(2rem, 4.5vw, 3rem); margin-bottom: 0.5em; }
 .nf .lede { max-width: 32rem; }
 .nf-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.75rem; }
 @media (max-width: 820px) { .nf { grid-template-columns: 1fr; min-height: 0; } }
 
-.snake { width: 100%; max-width: 26rem; justify-self: center; }
+.snake { width: min(100%, 32rem, calc(100svh - 13rem)); min-width: min(100%, 20rem); justify-self: center; }
 .snake-bar { display: flex; justify-content: space-between; font-size: 0.8125rem; color: var(--muted); margin-bottom: 0.6rem; }
 .snake-bar b { color: var(--ink); font-weight: 500; margin-left: 0.3rem; }
 .snake-board { position: relative; aspect-ratio: 1; border: 1px solid var(--rule-strong, var(--rule)); border-radius: var(--radius); overflow: hidden; background: var(--paper-2); }

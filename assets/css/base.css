@@ -265,3 +265,8 @@ main.page-enter > :nth-child(n+3) { animation-delay: .12s; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   main.page-enter > * { animation: none; }
 }
+/* footer: the small Snake button beside "Last updated" */
+.foot-r { display: inline-flex; align-items: center; gap: 0.9rem; flex-wrap: wrap; }
+.foot-game { display: inline-flex; align-items: center; gap: 0.35em; padding: 0.15em 0.6em; border: 1px solid var(--rule); border-radius: 999px; color: var(--muted); text-decoration: none; transition: color .2s, border-color .2s; }
+.foot-game:hover { color: var(--accent); border-color: var(--accent); }
+.foot-game span { font-size: 0.8em; }

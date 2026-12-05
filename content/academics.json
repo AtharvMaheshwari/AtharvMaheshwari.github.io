@@ -11,22 +11,34 @@
     },
     {
       "degree": "B.Tech + M.Tech, Engineering Physics",
-      "detail": "Specialisation in Quantum Science and Technology · Minor in Electrical Engineering",
+      "detail": "Specialization in Quantum Science and Technology · Minor in Electrical Engineering",
       "institution": "Indian Institute of Technology Bombay",
-      "dates": "2023 – 28",
+      "dates": "2023 – 2028",
       "gpa": "9.61 / 10.00, with Honors"
     },
     {
       "degree": "Class 11–12",
       "institution": "Ryan International School, Indore",
-      "dates": "2021 – 23",
+      "dates": "2021 – 2023",
       "minor": true
     },
     {
       "degree": "Nursery – Class 10",
       "institution": "Choithram School North Campus, Indore",
-      "dates": "2008 – 21",
+      "dates": "2008 – 2021",
       "minor": true
+    }
+  ],
+  "_publications": "Newest first. Each: title, venue, year, note (e.g. Co-author, First author, Under review), url, and optionally authors and image (a small picture of the first page, shown beside the text).",
+  "publications": [
+    {
+      "title": "Design and Fabrication of Mars Rover Prototype",
+      "authors": "Mars Rover Team, IIT Bombay",
+      "venue": "5th SSEA, TU Munich",
+      "year": "2026",
+      "note": "Co-author",
+      "url": "https://mediatum.ub.tum.de/1857591",
+      "image": "images/rover/ssea-paper.webp"
     }
   ],
   "research": [
@@ -35,7 +47,7 @@
     },
     {
       "title": "Nanofabrication Training",
-      "dates": "Sept 2026 – Present",
+      "dates": "Sep 2026 – Present",
       "where": "Quantum Materials and Devices Laboratory · IIT Bombay",
       "bullets": [
         "Selected as the only undergraduate in a cohort of 8 for a 4-month training on E-Beam Lithography",
@@ -56,9 +68,15 @@
   ],
   "skills": {
     "Instruments": [
-      "Electron Beam Lithography and SEM (Zeiss Gemini 1)",
+      {
+        "name": "Electron Beam Lithography and SEM",
+        "sub": "Zeiss Gemini 1 Sigma 300"
+      },
       "DC and RF Magnetron Sputtering System",
-      "Cryostat (Oxford Teslatron PT)",
+      {
+        "name": "Cryostat",
+        "aside": "Oxford Teslatron PT"
+      },
       "Optical Microscope",
       "Oscilloscope",
       "Function Generator"
@@ -78,12 +96,22 @@
     ],
     "Languages": [
       "C/C++",
-      "Python (QCoDeS, NumPy, Pandas, Matplotlib, SciPy, Scikit)",
       "HTML",
       "LaTeX",
-      "Markdown"
+      "Markdown",
+      {
+        "name": "Python",
+        "sub": "QCoDeS, NumPy, Pandas, Matplotlib, SciPy, Scikit",
+        "wide": true
+      }
     ]
   },
+  "skillColumns": {
+    "Instruments": 2,
+    "Software": 4,
+    "Languages": 4
+  },
+  "_skills": "Each skill is a plain name, or { \"name\", \"sub\" (grey, in brackets on the next line), \"aside\" (lighter, in brackets, same line), \"wide\": true (takes a whole row) }. skillColumns sets how many per row (default 2).",
   "courses": {
     "Physics": [
       "Magnetism and Superconductivity",
@@ -210,27 +238,27 @@
   "text": {
     "_how": "Fixed wording on Academics & Research. [text](link) makes a link; {cv} is the CV file.",
     "title": "Academics & Research · Atharv Maheshwari",
-    "description": "Education, research, courses, technical skills, teaching, honours and referees of Atharv Maheshwari, Engineering Physics, IIT Bombay.",
+    "description": "Education, research, courses, technical skills, teaching, honors and referees of Atharv Maheshwari, Engineering Physics, IIT Bombay.",
     "noscript": "This page needs JavaScript. [Download the CV (PDF)](Atharv_Maheshwari_CV.pdf).",
     "heading": "Academics & Research",
-    "cvButton": "View the CV (PDF)",
+    "cvButton": "View the CV (PDF) ↗",
     "jumpLabel": "On this page",
     "sections": {
       "education": "Education",
-      "research": "Research & projects",
-      "courses": "Key courses",
-      "skills": "Technical skills",
+      "publications": "Publications",
+      "research": "Research",
       "teaching": "Teaching",
+      "skills": "Technical skills",
+      "honors": "Honors and Achievements",
+      "courses": "Key courses",
       "journal-club": "Journal club",
-      "honors": "Honours",
       "references": "Referees"
     },
     "gpa": "GPA {gpa}",
     "allProjectsNote": "Every project, with figures and documents, is on the [Projects page](projects/).",
     "coursesHead": [
       "Area",
-      "Courses",
-      ""
+      "Courses"
     ],
     "alsoTaken": "Also taken",
     "skillsHead": [
@@ -243,6 +271,13 @@
       "Instructor",
       "Term"
     ],
-    "refsNote": "Contact details are on the [CV]({cv})."
-  }
+    "refsNote": "Contact details are on the [CV]({cv}).",
+    "_order": "Sections appear in the order listed in 'sections'. Rename a section by changing its text; move it by moving its line.",
+    "cvShort": "CV ↗",
+    "courseProjects": "Selected course projects",
+    "supervisorOf": "Supervisor, {title}",
+    "taFor": "TA, {code}",
+    "loadError": "This page could not load. The full record is in the [CV]({cv})."
+  },
+  "_relation": "Each referee's line under their name ('Supervisor, …', 'TA, …') is worked out from the research supervisors and the teaching table. To write it yourself, add \"relation\": \"…\" to that referee."
 }

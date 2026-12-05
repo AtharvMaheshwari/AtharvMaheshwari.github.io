@@ -119,6 +119,8 @@
           "label": "10 mK  base"
         }
       ]
-    }
+    },
+    "footerGame": "Play Snake",
+    "footerGameLink": "play/"
   }
 }

@@ -45,7 +45,8 @@ and refreshes the version stamps so visitors see the new files. It never rewrite
 | Resources | `content/resources.json` (categories and entries) | `content/resources.json` → `text` |
 | Beyond the Lab | `content/life.json` → `life` (intro line, albums) | `content/life.json` → `text` |
 | Contact | addresses and profiles from `content/site.json` → `links`, place from `person.location` | `content/contact.json` → `text` (also the photo and time zone) |
-| Page not found + Snake | | `content/404.json` → `text` |
+| Page not found + Snake | | `content/404.json` → `text` (also the game's wording) |
+| Snake page (`play/`, the footer's “Play Snake”) | | `content/snake.json` → `text` (heading); the footer button label is in `content/site.json` → `text.footerGame` |
 
 Every `text` block also has `title` (browser tab), `description` (what search engines show) and, for most pages,
 `noscript` (shown if JavaScript is off). These three reach the HTML only when you run `tools/build.py`.
@@ -76,11 +77,14 @@ Every `text` block also has `title` (browser tab), `description` (what search en
 ### Anything on Academics & Research
 All in `content/academics.json`, each list in display order:
 - **Education timeline**: `education`. Add `"project": "<slug>"` to link an entry to its project page.
+- **Publications**: `publications`, newest first (`title`, `authors`, `venue`, `year`, `note`, `url`, and optionally `image`: a small picture of the first page). The section hides itself when the list is empty.
 - **Research**: `research` (`{"project": "<slug>"}` for one with a page, or a plain entry with `title`, `where`, `dates`, `bullets`).
-- **Courses**: `courses` (grouped by area) and `coursesAlso`. **Skills**: `skills` (grouped by category).
+- **Courses**: `courses` (grouped by area) and `coursesAlso`. **Skills**: `skills` (grouped by category; an item can be a plain name or `{ "name", "sub", "aside", "wide" }`, see `_skills` in the file); `skillColumns` sets how many per row.
 - **Teaching**: `teaching` (`code`, `course`, `prof`, `dates`). **Journal club**: `journalClub`.
 - **Honours**: `honors` (`year`, `text`); NIUS: `nius`. **Referees**: `references` (`name`, `position`, `url` of their faculty page; never an email).
-- A new section heading needs code; the existing section names are in `text.sections`.
+- **Section order and names**: `text.sections` lists the sections in display order; move a line to move a section, change its text to rename it. (A brand-new kind of section needs code.)
+- **Referees' line** ("Supervisor, …; TA, …") is worked out from the research supervisors and the teaching table; add `"relation": "…"` to a referee to write it yourself.
+- **Research rows** show each project's `short` line from `content/projects/<slug>.json`; 
 
 ### Photos or videos in Beyond the Lab
 1. Put the originals (photos and `.mp4` videos) in `images/life/<album>/raw/`, e.g. `images/life/lux-summer-2026/raw/`.

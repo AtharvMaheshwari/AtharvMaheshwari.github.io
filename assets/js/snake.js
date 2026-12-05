@@ -2,7 +2,7 @@
    Keys: arrows / WASD to steer, space to pause. Touch: swipe on the board or use the pad. */
 (function () {
   "use strict";
-  const N = 20, cv = document.getElementById("sn-canvas"), ctx = cv.getContext("2d");
+  const N = 14, cv = document.getElementById("sn-canvas"), ctx = cv.getContext("2d");
   const overlay = document.getElementById("sn-overlay"), msg = document.getElementById("sn-msg"), startBtn = document.getElementById("sn-start");
   const scoreEl = document.getElementById("sn-score"), bestEl = document.getElementById("sn-best");
   const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
@@ -12,8 +12,10 @@
 
   /* wording from content/404.json */
   let T = {};
-  window.Site.getJSON("content/404.json").then((d) => {
-    T = d.text;
+  /* the game's wording is in content/404.json; the play/ page adds its own heading from content/snake.json */
+  const extra = document.body.dataset.text;
+  Promise.all([window.Site.getJSON("content/404.json"), extra ? window.Site.getJSON(`content/${extra}.json`) : { text: {} }]).then(([d, e]) => {
+    T = { ...d.text, ...e.text };
     document.querySelectorAll("[data-t]").forEach((el) => (el.textContent = T[el.dataset.t] ?? ""));
     document.querySelectorAll("[data-t-aria]").forEach((el) => el.setAttribute("aria-label", T[el.dataset.tAria] ?? ""));
     document.getElementById("nf-links").innerHTML = T.links.map((l, i) => `<a class="btn${i ? "" : " btn--solid"}" href="${window.Site.url(l.href)}">${window.Site.esc(l.label)}</a>`).join("");
@@ -31,7 +33,7 @@
     food = p;
   }
   function reset() {
-    snake = [[8, 10], [7, 10], [6, 10]]; dir = "right"; queue = []; score = 0; step = 130;
+    snake = [[5, 7], [4, 7], [3, 7]]; dir = "right"; queue = []; score = 0; step = 190;   // ms per move: starts gentle
     scoreEl.textContent = 0; place();
   }
   function draw() {
@@ -57,7 +59,7 @@
     snake.unshift(head);
     if (head[0] === food[0] && head[1] === food[1]) {
       score++; scoreEl.textContent = score; place();
-      if (step > 70) { step -= 3; clearInterval(timer); timer = setInterval(tick, step); }
+      if (step > 120) { step -= 2; clearInterval(timer); timer = setInterval(tick, step); }
     } else snake.pop();
     draw();
   }

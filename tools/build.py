@@ -116,6 +116,7 @@ PAGES = {  # page file → (content file, heading shown in the no-JavaScript tex
     "life/index.html": ("content/life.json", None),
     "contact/index.html": ("content/contact.json", None),
     "404.html": ("content/404.json", None),
+    "play/index.html": ("content/snake.json", None),
 }
 for page, (src, heading) in PAGES.items():
     t = data[src]["text"]

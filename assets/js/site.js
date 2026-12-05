@@ -75,7 +75,7 @@
   function renderFooter(site) {
     const f = document.createElement("footer"), v = { year: new Date().getFullYear(), name: site.person.name, date: site.updated };
     f.className = "site-footer";
-    f.innerHTML = `<div class="wrap"><span>${esc(fill(site.text.footerLeft, v))}</span><span>${esc(fill(site.text.footerRight, v))}</span></div>`;
+    f.innerHTML = `<div class="wrap"><span>${esc(fill(site.text.footerLeft, v))}</span><span class="foot-r">${esc(fill(site.text.footerRight, v))}${site.text.footerGame ? `<a class="foot-game" href="${url(site.text.footerGameLink)}"><span aria-hidden="true">▸</span> ${esc(site.text.footerGame)}</a>` : ""}</span></div>`;
     document.body.append(f);
   }
 

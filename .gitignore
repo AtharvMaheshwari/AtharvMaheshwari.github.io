@@ -11,3 +11,4 @@ node_modules/
 # inbox for new material: sorted into the folders below, never published itself
 new content dump/*
 !new content dump/README.md
+.impeccable/
