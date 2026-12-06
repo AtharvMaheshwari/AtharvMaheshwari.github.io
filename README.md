@@ -65,6 +65,12 @@ Every `text` block also has `title` (browser tab), `description` (what search en
 
 ### A project
 1. Copy `content/projects/_template.json` to `content/projects/<slug>.json` (slug: short, lowercase, dashes) and fill it in.
+   A project page reads top to bottom as: title, `summary`, tags and `links` (documents, websites: always at the top),
+   then **Why** (`why`, a short paragraph), **What was to be done** (`aim`), **What I did** (`done`),
+   **What I'm doing now** (`doing`) and **What I expect** (`expect`), both for ongoing projects only,
+   **Results** (`results`), **Figures** (`images`). Leave out any you don't have and the heading disappears.
+   The headings' wording is in `content/projects.json` → `text.projectPage`.
+   An interactive figure (`"viz": "braille"` or `"saddle"`) sits at the very end; most projects have none.
 2. In `content/projects.json`, add the slug to `academicProjects` (a full row with its own page),
    `academicStudies` (a short entry, no page) or `technicalProjects` (a tile).
    To give it its own page, also add it to `pageOrder` (that order sets Previous / Next).
@@ -77,6 +83,7 @@ Every `text` block also has `title` (browser tab), `description` (what search en
 ### Anything on Academics & Research
 All in `content/academics.json`, each list in display order:
 - **Education timeline**: `education`. Add `"project": "<slug>"` to link an entry to its project page.
+- **Education**: `education`. The timeline dot is filled while an entry is ongoing and open once it's completed, worked out from its dates; add `"status": "ongoing"` or `"done"` to override.
 - **Publications**: `publications`, newest first (`title`, `authors`, `venue`, `year`, `note`, `url`, and optionally `image`: a small picture of the first page). The section hides itself when the list is empty.
 - **Research**: `research` (`{"project": "<slug>"}` for one with a page, or a plain entry with `title`, `where`, `dates`, `bullets`).
 - **Courses**: `courses` (grouped by area) and `coursesAlso`. **Skills**: `skills` (grouped by category; an item can be a plain name or `{ "name", "sub", "aside", "wide" }`, see `_skills` in the file); `skillColumns` sets how many per row.
@@ -145,8 +152,8 @@ Atharv_Maheshwari_CV.pdf    the CV everyone downloads
 index.html, academics/, projects/, rover/, resources/, life/, contact/, 404.html
                             the page shells; projects/<slug>/ pages are made by tools/build.py
 assets/css/, assets/js/     styles and scripts (site.js: header, footer, loading content; one script per page;
-                            cad.js 3D viewer; viz/ interactive figures on project pages)
-tools/build.py              run after every change (section 1)
+                            cad.js 3D viewer; viz/ interactive figures: braille.js and saddle.js are in use)
+tools/build.py              run after every change (section 1); also writes sitemap.xml
 tools/photos.py             photos for Beyond the Lab and project pages (section 3)
 tools/templates/            the shell used for new project pages
 tools/cad/                  builds the 3D models from the CAD export
@@ -167,6 +174,15 @@ The pages load JSON, so open them through a local server, not by double-clicking
 python3 -m http.server 8000      # from the repo folder, then open http://localhost:8000/
 ```
 Run `python3 tools/build.py`, then publish by pushing to the `Dec_2026` branch (the one GitHub Pages serves, from the repo root).
+
+**Google.** The build also writes `sitemap.xml`, the list of every page Google should index (new projects are added
+automatically). It's submitted once in Google Search Console (property `https://atharvmaheshwari.github.io/homepage/`,
+Sitemaps → `sitemap.xml`); Google re-reads it by itself after that. Keep `googlecfc6e051f110cfbf.html` in the repo:
+it proves to Google that the site is yours. The site's address is `links.site` in `content/site.json`.
+The build also writes, into every page's `<head>`, its official address (the "canonical" tag, so Google never
+treats `/homepage/` and `/homepage/index.html` as two pages) and its link-preview card: the page's title and
+description plus one picture, `share.image` in `content/site.json` (now `images/og-home.jpg`, a 1200 × 630
+screenshot of Home). To change the picture, replace that file or point `share.image` at another, and rebuild.
 The previous site is kept unchanged on the `Old_Nov_2026` branch.
 All links are relative, so the site works at `/homepage/`. The one exception is `404.html`, which has
 `<base href="/homepage/">`: change it to `/` if the site ever moves to the domain root.

@@ -18,18 +18,20 @@
     "Python",
     "Visualization"
   ],
-  "summary": "A computational framework that takes any force-constant matrix from DFT calculations and evaluates the topological and symmetry-derived properties of its phonons on the fly. These include pseudo-angular momentum (PAM), chirality, cycloidicity and angular momentum.",
-  "role": [
-    "Formulated the on-the-fly computational framework",
-    "Improved an interactive phonon-dispersion visualization tool and engineered new features for it"
+  "summary": "An on-the-fly framework for the symmetry and topology of phonons, from any DFT force-constant matrix.",
+  "why": "Phonons, the vibrations of a crystal, can carry angular momentum and be chiral, and which of them do is decided by the crystal's symmetry. The aim was to get these properties for any material straight from a DFT calculation, and to make the symmetry itself something you can see.",
+  "aim": [
+    "A framework that takes any force-constant matrix from DFT and computes pseudo-angular momentum (PAM), chirality, cycloidicity and angular momentum on the fly",
+    "New features for an interactive phonon-dispersion website"
   ],
-  "method": [
-    "The framework evaluates pseudo-angular momentum (PAM), chirality, cycloidicity and angular momentum from an arbitrary force-constant matrix obtained from DFT",
-    "Integrated the Python library spglib to systematically evaluate the space-group symmetries of novel materials and automatically extract the symmetry representations needed for PAM calculations"
+  "done": [
+    "Formulated the on-the-fly framework",
+    "Integrated the Python library spglib to find each material's space-group symmetries and extract the symmetry representations PAM needs",
+    "Extended the phonon website to compute 3D band structures and to demonstrate crystal symmetries"
   ],
   "results": [
-    "The visualization tool now computes and displays 3D phonon band structures",
-    "New features show every possible crystal space-group symmetry pedagogically, by moving and mapping crystals onto each other in real time"
+    "The website computes and displays 3D phonon band structures",
+    "Every crystal space-group symmetry can be shown by moving and mapping the crystal onto itself in real time"
   ],
   "links": [
     {
@@ -49,5 +51,6 @@
     }
   ],
   "area": "physics",
-  "cover": "images/projects/phonons/phonon-website.webp"
+  "cover": "images/projects/phonons/phonon-website.webp",
+  "viz": null
 }

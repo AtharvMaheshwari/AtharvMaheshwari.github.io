@@ -17,17 +17,20 @@
     "Fusion 360",
     "3D printing"
   ],
-  "summary": "Paul traps hold ions in oscillating electric fields: electrodes of specific geometries create a 3D pseudo-potential well. A ball on a rotating saddle is the mechanical analog. It falls off a still saddle, but at the right angular velocity it stays.",
-  "role": [
-    "Designed and fabricated a 3D-printed rotating-saddle mechanical analog of the ion trap, in Fusion 360",
-    "Analytically determined, and experimentally verified, the angular velocity needed for a sphere on the saddle to be stable"
+  "summary": "A 3D-printed rotating saddle that traps a ball the way a Paul trap traps an ion.",
+  "why": "A Paul trap holds an ion with oscillating electric fields: a static field cannot trap a charge, but a rapidly rotating saddle-shaped potential averages into a well. A ball on a spinning saddle follows the same physics, so it makes the trap visible on a desk.",
+  "aim": [
+    "Build a rotating saddle that keeps a ball bound, and predict the angular velocity at which it works"
   ],
-  "method": [
-    "Studied Paul traps and applied concepts from Floquet theory and numerical analysis",
-    "Derived the effective trajectory of the centre of mass of an extended object, and refined the surface geometry so that the centre of mass moves along the desired hyperbolic-paraboloid (saddle) trajectory"
+  "done": [
+    "Studied Paul traps using Floquet theory and numerical analysis",
+    "Derived the effective trajectory of the centre of mass of a rolling ball, and shaped the surface so the centre of mass follows the ideal saddle (a hyperbolic paraboloid)",
+    "Designed the saddle in Fusion 360 and 3D-printed it for a speed-controlled turntable",
+    "Calculated the angular velocity needed for stability and tested it"
   ],
   "results": [
-    "A bound trajectory lasting nearly 280 seconds at the optimal angular velocity"
+    "A bound trajectory lasting nearly 280 seconds at the optimal angular velocity",
+    "The experiment confirmed the calculated angular velocity"
   ],
   "stat": {
     "value": "280",
@@ -73,5 +76,6 @@
     }
   ],
   "area": "physics",
-  "cover": "images/projects/ion-trap/saddle-cover.webp"
+  "cover": "images/projects/ion-trap/saddle-cover.webp",
+  "viz": "saddle"
 }

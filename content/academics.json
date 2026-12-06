@@ -279,5 +279,6 @@
     "taFor": "TA, {code}",
     "loadError": "This page could not load. The full record is in the [CV]({cv})."
   },
-  "_relation": "Each referee's line under their name ('Supervisor, …', 'TA, …') is worked out from the research supervisors and the teaching table. To write it yourself, add \"relation\": \"…\" to that referee."
+  "_relation": "Each referee's line under their name ('Supervisor, …', 'TA, …') is worked out from the research supervisors and the teaching table. To write it yourself, add \"relation\": \"…\" to that referee.",
+  "_education": "The dot is filled while an entry is ongoing (its end date is still ahead, or it says Present) and open once completed; add \"status\": \"ongoing\" or \"done\" to an entry to override."
 }

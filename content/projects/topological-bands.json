@@ -16,21 +16,23 @@
     "Kane–Mele",
     "Skyrmions"
   ],
-  "summary": "Three numerical projects for PH 582, Geometry and Topology in Quantum Matter: the Haldane model, the Kane–Mele model with and without Rashba coupling, and electrons moving through a lattice of magnetic skyrmions. Plus a paper presentation on the topological orbital Hall effect of magnetic hopfions.",
-  "role": [
-    "Wrote the Python solvers and the report for each of the three projects",
-    "Presented the topological orbital Hall effect of magnetic hopfions (Göbel and Lounis, PRB 2025), explaining the Hopf index and the emergent field"
+  "summary": "Three numerical projects for PH 582, Geometry and Topology in Quantum Matter, and a paper presentation on magnetic hopfions.",
+  "why": "Topology fixes some of the most robust properties of a material, such as quantized Hall responses and protected edge states. These projects compute them directly for three standard models, to see where they come from.",
+  "aim": [
+    "Solve the Haldane model, the Kane–Mele model (with and without Rashba coupling) and electrons in a skyrmion lattice, and get bands, Berry curvature, Chern numbers and Hall responses from each",
+    "Present the topological orbital Hall effect of magnetic hopfions (Göbel and Lounis, PRB 2025)"
   ],
-  "method": [
-    "Haldane model (t₁ = 1, t₂ = 0.1, φ = π/3, Δ = 0.2): the band structure over the Brillouin zone, Berry curvature from Hamiltonian derivatives (which avoids the arbitrary phase of numerically found eigenvectors), and Chern numbers summed over the hexagonal zone",
-    "Kane–Mele model: a 4 × 4 Hamiltonian that splits into two Haldane copies with opposite flux when the Rashba term is zero, solved with and without Rashba coupling",
-    "Skyrmion lattice: a 4 × 4 spin texture repeated periodically, with electrons in the strong-coupling limit (J ≫ t) hopping with t_eff = √((1 + Sᵢ·Sⱼ)/2), giving 16 bands from the 16-site cell"
+  "done": [
+    "Wrote the Python solvers and the report for each model",
+    "Computed Berry curvature from derivatives of the Hamiltonian, which avoids the arbitrary phase of numerically found eigenvectors",
+    "Modelled the skyrmion lattice as a 16-site spin texture with electrons in the strong-coupling limit, giving 16 bands",
+    "Presented the paper, explaining the Hopf index and the emergent field"
   ],
   "results": [
     "Chern numbers of ±0.98 on a 200 × 200 k-grid, converging to ±1.0006 on 400 × 400",
     "Topological phase diagrams, and edge states projected on the bulk bands",
     "The spin Hall effect with and without Rashba coupling, and the quantum spin Hall to normal insulator transition explained with a low-energy model around the valley points",
-    "Topological Hall conductivity against Fermi energy for the skyrmion lattice, and against vorticity and helicity: helicity changes nothing, as expected, since it only rotates the spins in-plane"
+    "Topological Hall conductivity of the skyrmion lattice against Fermi energy, vorticity and helicity: helicity changes nothing, as expected, since it only rotates the spins in-plane"
   ],
   "links": [],
   "category": "main",
@@ -59,5 +61,6 @@
     }
   ],
   "area": "physics",
-  "cover": "images/projects/topological-bands/withrashba_energyband.webp"
+  "cover": "images/projects/topological-bands/withrashba_energyband.webp",
+  "viz": null
 }

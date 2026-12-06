@@ -14,9 +14,19 @@
     const table = (head, rows, cls = "") => `<div class="table-wrap"><table class="atable ${cls}"><thead><tr>${head.map((h) => `<th scope="col">${esc(h)}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`;
     const clist = (v) => `<ul class="clist">${v.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>`;
 
-    /* education timeline (the internship links to its project page) */
+    /* education timeline (the internship links to its project page).
+       The dot is filled while an entry is ongoing and open once it is completed: worked out from the
+       end of its dates ("Present", or a year/month still ahead), or set with "status": "ongoing" | "done". */
+    const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+    const ongoing = (e) => {
+      if (e.status) return e.status === "ongoing";
+      const end = String(e.dates).split(/[–-]/).pop().trim().toLowerCase();
+      if (/present|now/.test(end)) return true;
+      const y = +(end.match(/\d{4}/) || [0])[0], m = MONTHS.indexOf(end.slice(0, 3)), now = new Date();
+      return y > now.getFullYear() || (y === now.getFullYear() && m > now.getMonth());
+    };
     const education = `<ol class="tl">${d.education.map((e) => `
-      <li class="tl-item${e.minor ? " minor" : ""}${e.kind ? " tl-" + esc(e.kind) : ""}" data-reveal>
+      <li class="tl-item${e.minor ? " minor" : ""}${ongoing(e) ? " is-ongoing" : ""}" data-reveal>
         <p class="tl-when mono">${esc(e.dates)}</p>
         <div class="tl-what">
           <h3>${e.project ? `<a href="${projectUrl(e.project)}">${esc(e.degree)} <span aria-hidden="true">→</span></a>` : esc(e.degree)}</h3>

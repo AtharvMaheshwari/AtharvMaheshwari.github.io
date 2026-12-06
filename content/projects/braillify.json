@@ -14,19 +14,23 @@
     "Accessibility"
   ],
   "summary": "Refreshable Braille displays are expensive. Braillify is an affordable 8-dot handheld reader that uses electromagnetic actuation and keeps manufacturing simple, so the technology reaches more visually impaired people.",
-  "role": [
+  "why": "Refreshable Braille displays are expensive, which keeps them out of reach of many visually impaired readers.",
+  "aim": [
+    "An affordable handheld reader in 8-dot Braille, for an expanded character set, that is simple to manufacture",
+    "Each pin driven individually by electromagnetic actuation, for real-time text, with Bluetooth and Wi-Fi and a built-in Braille keyboard"
+  ],
+  "done": [
+    "Designed the electromagnetic actuation for individual pins",
+    "Refined the design for cost-effective manufacture"
+  ],
+  "doing": [
     "Developing the device: actuation, electronics and design for low-cost manufacture"
   ],
-  "method": [
-    "8-dot Braille for an expanded character set",
-    "An electromagnetic actuation system that drives each Braille pin individually, for real-time text display",
-    "Bluetooth and Wi-Fi connectivity, and a built-in multipurpose Braille keyboard"
-  ],
   "results": [
-    "A design refined for cost-effective manufacturing: fewer, simpler components and less material"
+    "A design with fewer, simpler components and less material"
   ],
   "links": [],
   "images": [],
-  "viz": "braille",
-  "area": "engineering"
+  "area": "engineering",
+  "viz": "braille"
 }

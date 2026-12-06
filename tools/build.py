@@ -9,9 +9,12 @@ It never changes what you wrote in content/. It:
      (projects/<slug>/index.html), so a new project needs no HTML;
   4. writes each page's browser-tab title, search-engine description and no-JavaScript
      text from the "text" block of its content file;
-  5. stamps a fresh ?v= on every CSS/JS link, so browsers load the newest files.
+  5. stamps a fresh ?v= on every CSS/JS link, so browsers load the newest files;
+  6. writes each page's address for Google (canonical) and its link-preview card (title, description,
+     picture: content/site.json → share.image) for LinkedIn, WhatsApp and the like;
+  7. writes sitemap.xml (every page, for Google), using the address in content/site.json → links.site.
 """
-import glob, html, json, re, sys, time
+import glob, html, json, re, subprocess, sys, time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -93,7 +96,7 @@ def md(s, depth):  # [text](link) → <a>, relative to the page
     s = html.escape(s, quote=False)
     return re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", lambda m: f'<a href="{"../" * depth if not re.match(r"https?:|mailto:", m[2]) else ""}{m[2]}">{m[1]}</a>', s).replace("`", "")
 
-def stamp(page, title, desc, noscript=None, heading=None):
+def stamp(page, title, desc, noscript=None, heading=None, share=True):
     p = ROOT / page
     if not p.exists():
         return
@@ -103,6 +106,18 @@ def stamp(page, title, desc, noscript=None, heading=None):
     s = re.sub(r"<title>.*?</title>", lambda m: f"<title>{a(title, quote=False)}</title>", s, count=1)
     s = re.sub(r'<meta name="description" content="[^"]*">', lambda m: f'<meta name="description" content="{a(desc)}">', s, count=1)
     s = re.sub(r'<meta property="og:description" content="[^"]*">', lambda m: f'<meta property="og:description" content="{a(desc)}">', s, count=1)
+    if share:  # canonical address + link-preview card, between markers so a rebuild replaces it
+        s = re.sub(r'\n  <meta property="og:[^>]*>', "", s)
+        s = re.sub(r"\n  <!-- share -->.*?<!-- /share -->", "", s, flags=re.S)
+        u = BASE + page.removesuffix("index.html")
+        img = BASE + SHARE["image"]
+        card = (f'\n  <!-- share -->\n  <link rel="canonical" href="{a(u)}">\n'
+                f'  <meta property="og:type" content="website">\n  <meta property="og:site_name" content="{a(NAME)}">\n'
+                f'  <meta property="og:title" content="{a(title)}">\n  <meta property="og:description" content="{a(desc)}">\n'
+                f'  <meta property="og:url" content="{a(u)}">\n  <meta property="og:image" content="{a(img)}">\n'
+                f'  <meta property="og:image:width" content="{SHARE["width"]}">\n  <meta property="og:image:height" content="{SHARE["height"]}">\n'
+                f'  <meta property="og:image:alt" content="{a(SHARE["alt"])}">\n  <meta name="twitter:card" content="summary_large_image">\n  <!-- /share -->')
+        s = re.sub(r'(<meta name="description" content="[^"]*">)', lambda m: m.group(1) + card, s, count=1)
     if noscript is not None:
         s = re.sub(r"<noscript>.*?</noscript>", lambda m: f'<noscript><div class="wrap section"><h1>{a(heading, quote=False)}</h1><p>{md(noscript, depth)}</p></div></noscript>', s, count=1, flags=re.S)
     p.write_text(s, encoding="utf-8")
@@ -118,9 +133,11 @@ PAGES = {  # page file → (content file, heading shown in the no-JavaScript tex
     "404.html": ("content/404.json", None),
     "play/index.html": ("content/snake.json", None),
 }
+BASE = site["links"]["site"].rstrip("/") + "/"
+SHARE = site["share"]
 for page, (src, heading) in PAGES.items():
     t = data[src]["text"]
-    stamp(page, t["title"], t["description"], t.get("noscript"), heading or t.get("heading", "").replace("\n", " "))
+    stamp(page, t["title"], t["description"], t.get("noscript"), heading or t.get("heading", "").replace("\n", " "), share=page != "404.html")
 for slug in projects["pageOrder"]:
     p = data.get(f"content/projects/{slug}.json")
     if p:
@@ -137,6 +154,21 @@ for f in glob.glob(str(ROOT / "**/*.html"), recursive=True):
     t = re.sub(r'((?:src|href)="(?:\.\./)*assets/[^"?]+\.(?:js|css))(?:\?v=[^"]*)?"', lambda m: f'{m.group(1)}?v={V}"', s)
     if t != s:
         Path(f).write_text(t, encoding="utf-8")
+
+# ---------- 7. sitemap.xml: every public page, with the date its content last changed ----------
+def changed(*files):  # date of the last commit touching these files (today if they have uncommitted changes)
+    try:
+        dirty = subprocess.run(["git", "status", "--porcelain", "--", *files], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        last = subprocess.run(["git", "log", "-1", "--format=%cs", "--", *files], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+        return time.strftime("%Y-%m-%d") if dirty or not last else last
+    except OSError:
+        return time.strftime("%Y-%m-%d")
+
+entries = [(page.removesuffix("index.html"), changed(src)) for page, (src, _) in PAGES.items() if page != "404.html"]
+entries += [(f"projects/{s}/", changed(f"content/projects/{s}.json")) for s in projects["pageOrder"] if f"content/projects/{s}.json" in data]
+(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + "".join(f"  <url><loc>{html.escape(BASE + u)}</loc><lastmod>{d}</lastmod></url>\n" for u, d in entries)
+    + "</urlset>\n", encoding="utf-8")
 
 for n in notes:
     print("! " + n)

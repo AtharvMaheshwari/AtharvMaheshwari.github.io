@@ -22,7 +22,7 @@
 .proj-stat { display: flex; flex-direction: column; gap: 0.2rem; margin: 0 0 1.5rem; font-size: 0.875rem; color: var(--muted); }
 .proj-stat .mono { font-size: 2.6rem; line-height: 1; color: var(--accent); letter-spacing: -0.03em; }
 .proj-stat small { font-size: 0.45em; margin-left: 0.1em; }
-.proj-links { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.proj-links { margin-top: 1.5rem; }
 @media (max-width: 860px) {
   .proj-body { grid-template-columns: 1fr; }
   .proj-meta { position: static; }
@@ -141,3 +141,5 @@
 .cad-label .cl-dot { position: absolute; left: -3px; top: -3px; width: 6px; height: 6px; border-radius: 50%; background: #ff8a4c; box-shadow: 0 0 0 2px rgb(5 7 10 / 0.7); }
 .cad-label .cl-line { position: absolute; left: 0; top: 0; height: 1px; background: #ff8a4c; transform-origin: 0 0; }
 .cad-label .cl-tag { position: absolute; left: 0; top: 0; font: 500 0.75rem/1 var(--mono); color: #e8edf2; background: rgb(5 7 10 / 0.82); border: 1px solid #ff8a4c; padding: 0.3rem 0.45rem; white-space: nowrap; }
+/* the rationale opens the page body, set a little larger than the lists */
+.proj-why { margin: 0; font-size: 1.125rem; line-height: 1.6; color: var(--ink); max-width: var(--measure); }

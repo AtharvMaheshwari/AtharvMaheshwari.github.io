@@ -54,45 +54,32 @@
       "institution": "Institution",
       "dates": "Dates",
       "type": "Type",
+      "why": "Why",
+      "aim": "What was to be done",
+      "done": "What I did",
+      "doing": "What I'm doing now",
+      "expect": "What I expect",
       "fig": "Fig.",
       "loading": "Loading interactive figure…",
       "vizError": "The interactive figure could not load.",
-      "role": "My role",
-      "method": "Method",
       "results": "Results",
       "figures": "Figures",
-      "links": "Links",
-      "noLinks": "No public documents yet.",
+      "tryIt": "Try it",
       "moreLabel": "More projects",
       "previous": "← Previous",
       "next": "Next →",
       "notFound": "Project not found",
-      "allProjects": "All projects"
+      "allProjects": "All projects",
+      "linksLabel": "Documents and links"
     },
     "figures": {
       "braille": {
         "title": "Type in 8-dot Braille",
         "note": "Each raised dot is one pin on the device, lifted by its own electromagnetic actuator. Letters a–z; dot 7 marks a capital."
       },
-      "chip": {
-        "title": "The junction as a particle in a tilted washboard",
-        "note": "Toy RCSJ model in normalised units. Raise the bias current past the critical current and the phase starts to run: a voltage appears across the junction."
-      },
-      "lattice": {
-        "title": "A phonon band in 3D",
-        "note": "Illustrative: the acoustic band ω(k) of a 2D square lattice with nearest-neighbour springs (add second-neighbour springs with the slider). Drag to rotate. The real tool computes full band structures from DFT force constants."
-      },
       "saddle": {
         "title": "Spin the saddle",
         "note": "Live simulation of a ball rolling on a rotating saddle. It starts too slow, so the ball rolls off. Raise Ω above the threshold and the rotating potential averages into a trap: the same physics as a Paul trap."
-      },
-      "nightsky": {
-        "title": "Main-sequence fitting",
-        "note": "Illustrative synthetic cluster, not the GIT data. Slide the observed sequence until it sits on the standard main sequence; the shift is the distance modulus."
-      },
-      "honeycomb": {
-        "title": "Haldane model: Berry curvature",
-        "note": "Berry curvature of the lower band over the Brillouin zone, computed live. Change the mass M and flux phase φ and watch the Chern number jump at M = ±3√3 t₂ sin φ."
       }
     }
   }

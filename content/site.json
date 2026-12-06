@@ -28,6 +28,7 @@
     ]
   },
   "links": {
+    "site": "https://atharvmaheshwari.github.io/homepage/",
     "cv": "Atharv_Maheshwari_CV.pdf",
     "emailPrimary": "atharvmaheshwari@iitb.ac.in",
     "emailPersonal": "atharvmaheshwari7@gmail.com",
@@ -122,5 +123,12 @@
     },
     "footerGame": "Play Snake",
     "footerGameLink": "play/"
+  },
+  "share": {
+    "_how": "The picture shown when a link to the site is shared (LinkedIn, WhatsApp, Slack…). 1200 × 630 px works everywhere; run tools/build.py after changing it.",
+    "image": "images/og-home.jpg",
+    "width": 1200,
+    "height": 630,
+    "alt": "The home page of Atharv Maheshwari's website: name, research focus and portrait."
   }
 }

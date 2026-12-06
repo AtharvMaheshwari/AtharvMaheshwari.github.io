@@ -1,15 +1,16 @@
 /* Shared project-page template.
-   Every project page = same structure (summary, supervisor & dates, role,
-   method, results, links). Only the theme "skin" + the interactive figure
-   change, picked by the project's `theme` field. Stub pages just set
-   <body data-slug="...">. */
+   Every project page has the same structure: title, summary and links at the top; then
+   why → what was to be done → what I did → what I'm doing now → what I expect → results
+   (each only if the project's file has it), figures, and an interactive figure at the end
+   when the project sets "viz". The theme only changes the hero background.
+   Stub pages just set <body data-slug="...">. */
 (function () {
   "use strict";
   const { url, esc, fill, cv, project, projects, projectUrl, reveal, $ } = window.Site;
   const slug = document.body.dataset.slug;
 
   /* which script draws each interactive figure; titles and notes are in content/projects.json → text.figures */
-  const VIZ = { braille: "braille.js", chip: "josephson.js", lattice: "phonon.js", saddle: "saddle.js", nightsky: "hr.js", honeycomb: "haldane.js" };
+  const VIZ = { braille: "braille.js", saddle: "saddle.js" };
   let PT = {};
 
   Promise.all([cv(), project(slug)]).then(async ([d, p]) => {
@@ -19,10 +20,11 @@
     const order = d.pageOrder.includes(slug) ? d.pageOrder : [slug, ...d.pageOrder];
     const i = order.indexOf(slug);
     const [prev, next] = await projects([order[(i - 1 + order.length) % order.length], order[(i + 1) % order.length]]);
-    const vk = p.viz || p.theme, viz = VIZ[vk] && { file: VIZ[vk], ...d.text.projects.figures[vk] };
+    const viz = VIZ[p.viz] && { file: VIZ[p.viz], ...d.text.projects.figures[p.viz] };
     const list = (arr) => `<ul class="plist">${arr.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
     const metaRow = (k, v) => (v ? `<div><dt>${k}</dt><dd>${v}</dd></div>` : "");
     const link = (t, u) => (u ? `<a href="${esc(u)}" rel="noopener">${esc(t)}</a>` : esc(t));
+    const sec = (k, body) => `<section class="proj-sec" aria-labelledby="${k}-h"><h2 id="${k}-h" class="sec-h">${esc(T[k])}</h2>${body}</section>`;
 
     $("#project").innerHTML = `
     <article class="proj">
@@ -33,6 +35,7 @@
           <h1>${esc(p.title)}</h1>
           <p class="lede">${esc(p.summary)}</p>
           <ul class="tags">${(p.tags || []).map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+          ${p.links && p.links.length ? `<div class="btn-row proj-links" aria-label="${esc(T.linksLabel)}">${p.links.map((l, k) => `<a class="btn${k ? "" : " btn--solid"}" href="${esc(l.url)}" rel="noopener">${esc(l.label)} <span aria-hidden="true">↗</span></a>`).join("")}</div>` : ""}
         </div>
       </header>
 
@@ -46,23 +49,17 @@
             ${metaRow(esc(T.type), esc(p.kind))}
           </dl>
           ${p.stat ? `<p class="proj-stat"><span class="mono">${esc(p.stat.value)}<small>${esc(p.stat.unit)}</small></span>${esc(p.stat.label)}</p>` : ""}
-          ${p.links && p.links.length ? `<div class="proj-links">${p.links.map((l) => `<a class="btn" href="${esc(l.url)}" rel="noopener">${esc(l.label)} <span aria-hidden="true">↗</span></a>`).join("")}</div>` : ""}
         </aside>
 
         <div class="proj-main">
+          ${p.why ? sec("why", `<p class="proj-why">${esc(p.why)}</p>`) : ""}
+          ${["aim", "done", "doing", "expect", "results"].map((k) => (p[k] && p[k].length ? sec(k, list(p[k])) : "")).join("")}
+          ${p.images && p.images.length ? sec("figures", `<div class="gallery">${p.images.map((im, k) => `<figure class="gal-item${im.wide ? " wide" : ""}"><a href="${url(im.full || im.src)}"><img src="${url(im.src)}" alt="${esc(im.alt || im.caption || "")}" loading="lazy"${im.w ? ` width="${im.w}" height="${im.h}"` : ""}></a>${im.caption ? `<figcaption><span class="mono">${esc(T.fig)} ${k + 1}</span> ${esc(im.caption)}</figcaption>` : ""}</figure>`).join("")}</div>`) : ""}
           ${viz ? `<section class="viz-sec" aria-labelledby="viz-h">
-            <h2 id="viz-h" class="sec-h"><span class="mono">${esc(T.fig)}</span> ${esc(viz.title)}</h2>
+            <h2 id="viz-h" class="sec-h">${esc(viz.title)}</h2>
             <div class="viz" id="viz" data-file="${viz.file}"><p class="viz-loading mono">${esc(T.loading)}</p></div>
             <p class="viz-note">${esc(viz.note)}</p>
-          </section>` : `<figure class="viz-static">${window.Figures.get(p.figure || p.theme)}</figure>`}
-          <section aria-labelledby="role-h"><h2 id="role-h" class="sec-h"><span class="mono">01</span> ${esc(T.role)}</h2>${list(p.role || [])}</section>
-          <section aria-labelledby="method-h"><h2 id="method-h" class="sec-h"><span class="mono">02</span> ${esc(T.method)}</h2>${list(p.method || [])}</section>
-          <section aria-labelledby="results-h"><h2 id="results-h" class="sec-h"><span class="mono">03</span> ${esc(T.results)}</h2>${list(p.results || [])}</section>
-          ${p.images && p.images.length ? `<section aria-labelledby="gal-h"><h2 id="gal-h" class="sec-h"><span class="mono">04</span> ${esc(T.figures)}</h2>
-            <div class="gallery">${p.images.map((im, k) => `<figure class="gal-item${im.wide ? " wide" : ""}"><a href="${url(im.full || im.src)}"><img src="${url(im.src)}" alt="${esc(im.alt || im.caption || "")}" loading="lazy"${im.w ? ` width="${im.w}" height="${im.h}"` : ""}></a>${im.caption ? `<figcaption><span class="mono">${esc(T.fig)} ${k + 1}</span> ${esc(im.caption)}</figcaption>` : ""}</figure>`).join("")}</div></section>` : ""}
-          <section aria-labelledby="links-h"><h2 id="links-h" class="sec-h"><span class="mono">${p.images && p.images.length ? "05" : "04"}</span> ${esc(T.links)}</h2>
-            ${p.links && p.links.length ? `<ul class="plist">${p.links.map((l) => `<li><a class="ext" href="${esc(l.url)}" rel="noopener">${esc(l.label)}</a></li>`).join("")}</ul>` : `<p class="muted">${esc(T.noLinks)}</p>`}
-          </section>
+          </section>` : ""}
         </div>
       </div>
 

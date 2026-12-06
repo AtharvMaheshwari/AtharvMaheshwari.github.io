@@ -25,8 +25,8 @@
 .tl-item { position: relative; display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); margin: 0; padding-bottom: 1.75rem; }
 .tl-item:last-child { padding-bottom: 0; }
 .tl-item::before { content: ""; position: absolute; left: 9.5rem; top: 0.45rem; width: 11px; height: 11px; margin-left: -5px; border-radius: 50%; background: var(--paper); border: 2px solid var(--accent); }
-.tl-internship::before { background: var(--accent); }
-.tl-item.minor::before { border-color: var(--muted); width: 9px; height: 9px; margin-left: -4px; top: 0.5rem; }
+.tl-item.is-ongoing::before { background: var(--accent); }   /* filled = ongoing, open = completed */
+.tl-item.minor:not(.is-ongoing)::before { border-color: var(--muted); width: 9px; height: 9px; margin-left: -4px; top: 0.5rem; }
 .tl-when { font-size: 0.8125rem; color: var(--ink-2); padding: 0.2rem 1.5rem 0 0; margin: 0; }
 .tl-what { padding-left: 1.75rem; }
 .tl-what h3 { font-size: 1.2rem; margin: 0 0 0.2rem; }

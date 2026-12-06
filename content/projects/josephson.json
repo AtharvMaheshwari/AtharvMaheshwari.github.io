@@ -18,24 +18,30 @@
     "Sputtering",
     "Fractional Josephson effect"
   ],
-  "summary": "Planar superconductor–normal metal–superconductor (S-N-S) junctions, Nb–Al–Nb, made with one photolithography step and one electron-beam lithography step instead of the four stages a tri-layer junction needs. Alongside, I'm writing an experimental review of the Josephson effect, starting with the fractional (4π-periodic) Josephson effect.",
-  "role": [
-    "B.Tech Project (BTP I and II) in the Quantum Materials and Devices Lab, supervised by Prof. Avradeep Pal; department supervisor Prof. Hridis Pal",
-    "Trained in DC and RF magnetron sputtering, Ar-ion milling and electron-beam lithography (the only undergraduate in a cohort of 8)",
-    "Designed the junction patterns and took the planar Nb–Al–Nb junction through fabrication",
-    "Writing an experimental review of the Josephson effect"
+  "summary": "Making planar Josephson junctions in the lab, and writing an experimental review of the Josephson effect.",
+  "why": "I want an experimental understanding of the Josephson effect: how a junction behaves in the simplest case, and what changes when the barrier is magnetic, topological or otherwise unusual. That needs two things: junctions I can make myself, and a clear map of what experiments have already seen.",
+  "aim": [
+    "Make Josephson junctions by a simpler route. A planar Nb–Al–Nb junction needs one film and two lithography steps, where a vertical tri-layer junction needs three clean interfaces and four steps, and one of its dimensions can shrink to tens of nanometres",
+    "Review the experimental literature on the Josephson effect, starting with the fractional (4π-periodic) Josephson effect"
   ],
-  "method": [
-    "Why planar: a tri-layer junction needs three materials deposited with clean interfaces, a 4-stage lithography process, and can't go below about 3 µm × 3 µm. A planar junction needs one film and two lithography stages, and one dimension can shrink to tens of nanometres, which lowers the critical current",
-    "Stage 1, photolithography: the Al central track and contact pads, patterned in AZ-5214E resist and Ar-ion milled",
-    "Stage 2, e-beam lithography: the pattern drawn in CleWin, alignment windows and markers in QCAD, the writing sequence in NPGS. Five junctions with barrier widths of 1 µm, 500, 300, 200 and 150 nm; the Nb track narrowed from 2 µm to 1 µm for the smallest barriers to limit proximity exposure",
-    "Focusing on Au nanoparticles and then on scratches at the sample edge, then aligning the stage to the photolithography markers under the SEM before writing",
-    "Nb sputtered and lifted off, leaving Nb tracks on the Al track: a lateral Nb–Al–Nb junction that behaves as S-N-S between the two critical temperatures"
+  "done": [
+    "Trained in sputtering, Ar-ion milling and electron-beam lithography, the only undergraduate in a cohort of 8",
+    "Designed the junction patterns: five junctions with barrier widths from 1 µm down to 150 nm",
+    "Took the first planar Nb–Al–Nb junctions through photolithography, e-beam lithography and Nb lift-off",
+    "Read the theory of the fractional Josephson effect and the experiments on InSb and InAs nanowires, HgTe and a Dirac semimetal"
+  ],
+  "doing": [
+    "Measuring the junctions electrically, to check for Josephson behaviour",
+    "Making the fabrication reproducible: at these sizes, small changes in lithography, deposition or etching change the device",
+    "Extending the review to magnetic barriers, spin-triplet supercurrents and junctions that behave differently for the two current directions"
+  ],
+  "expect": [
+    "Planar junctions that show the expected Josephson behaviour",
+    "Then junctions with exotic barriers, starting with the non-collinear antiferromagnet Mn₃Sn, to see how magnetic order in the barrier changes the Josephson current and its dependence on magnetic field"
   ],
   "results": [
-    "The first planar Nb–Al–Nb pattern written and developed. A patchy first PMMA coat (carbon left by a mock SEM alignment) was fixed with O₂ plasma ashing",
-    "Review so far: the theory of the fractional Josephson effect (Andreev bound states, a 4π-periodic current-phase relation, missing odd Shapiro steps, emission at half the Josephson frequency) and experiments on InSb and InAs nanowires, HgTe and a Bi₁₋ₓSbₓ Dirac semimetal, with caveats such as quasiparticle poisoning and Landau–Zener transitions",
-    "Next: electrical measurements of the junctions, better reproducibility, and exotic barriers, starting with the non-collinear antiferromagnet Mn₃Sn"
+    "The first planar Nb–Al–Nb pattern written, developed and lifted off",
+    "A first review chapter on the fractional Josephson effect: what produces it (Andreev bound states and a 4π-periodic current-phase relation), how it shows up (missing odd Shapiro steps, emission at half the Josephson frequency), and what else could explain the signals (quasiparticle poisoning, Landau–Zener transitions)"
   ],
   "links": [
     {
@@ -89,5 +95,6 @@
   ],
   "area": "physics",
   "cover": "images/projects/josephson/planar_jj_probes.webp",
-  "coverStyle": "object-fit:contain;padding:0.75rem"
+  "coverStyle": "object-fit:contain;padding:0.75rem",
+  "viz": null
 }
