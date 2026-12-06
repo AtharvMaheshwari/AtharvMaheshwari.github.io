@@ -270,3 +270,6 @@ main.page-enter > :nth-child(n+3) { animation-delay: .12s; }
 .foot-game { display: inline-flex; align-items: center; gap: 0.35em; padding: 0.15em 0.6em; border: 1px solid var(--rule); border-radius: 999px; color: var(--muted); text-decoration: none; transition: color .2s, border-color .2s; }
 .foot-game:hover { color: var(--accent); border-color: var(--accent); }
 .foot-game span { font-size: 0.8em; }
+/* while a page's content is still loading (its container is empty), keep the footer below the fold,
+   so it doesn't appear and then get pushed away (a layout shift). One-screen pages are left alone. */
+.js body:is([data-page="home"], [data-page="academics"], [data-page="projects"], [data-page="life"], [data-page="rover"], [data-page="resources"]) > main:has(> div[id]:empty) { min-height: 100vh; min-height: 100dvh; }

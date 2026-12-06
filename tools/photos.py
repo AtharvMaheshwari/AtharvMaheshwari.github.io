@@ -4,7 +4,8 @@
 Beyond the Lab (one album per event or hobby):
     1. put the originals (jpg, png, heic-converted jpg…, and .mp4 videos) in   images/life/<album>/raw/
     2. run   python3 tools/photos.py life <album>
-   Each photo becomes <album>/NN.webp (1600 px) + NN-thumb.webp (520 px); videos are copied as they are.
+   Each photo becomes <album>/NN.webp (1600 px, for the viewer) + NN-mid.webp (1000 px) + NN-thumb.webp (520 px)
+   (the page picks the size each screen needs); videos are copied as they are.
    New items are added to content/life.json → life.albums (the album is created at the bottom if it is new,
    titled after the folder; edit its title, place, year, colour there).
 
@@ -64,6 +65,7 @@ def life(album):
             name = f"{n:02d}.webp"
             w, h = webp(f, folder / name, 1600)
             webp(f, folder / f"{n:02d}-thumb.webp", 520)
+            webp(f, folder / f"{n:02d}-mid.webp", 1000)
             a["items"].append({"src": name, "w": w, "h": h, "_raw": f.name})
         print(f"{album}: {f.name} → {name}")
     save(cfile, data)

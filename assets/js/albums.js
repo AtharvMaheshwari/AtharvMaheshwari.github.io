@@ -1,7 +1,7 @@
 /* Gallery for "Beyond the Lab": one section per event, scrolled top to bottom, with a full-screen viewer.
    Data: content/life.json → life.albums = [{ title, filter, where, year, mark, icon, accent, tone, layout, dir, items: [...] }]
    - tone: "light" | "tint" | "dark" sets the section band; accent is its highlight colour; layout "right" puts the big photo on the right.
-   - Photos need <dir>/<name>.webp and a small <dir>/<name>-thumb.webp; videos are .mp4 (they loop, muted).
+   - Photos need <dir>/<name>.webp, a medium <dir>/<name>-mid.webp and a small <dir>/<name>-thumb.webp (the tile picks the size the screen needs); videos are .mp4 (they loop, muted).
    - Item "hero": true = big 2×2 tile, "wide": true = 2×1; tall portrait photos get a 1×2 tile automatically.
    Usage: Gallery.render(albums, text) → HTML; Gallery.bind(rootElement, albums, text) after inserting it. */
 (function () {
@@ -34,8 +34,8 @@
               return `
               <button type="button" class="gal-tile ${size}" data-ai="${ai}" data-i="${i}" aria-label="${esc(fill(T.open, { caption: cap(a, it) }))}">
                 ${it.video
-                  ? `<video src="${url(a.dir + it.src)}" autoplay loop muted playsinline preload="metadata" aria-hidden="true"></video>`
-                  : `<img src="${it.hero ? url(a.dir + it.src) : thumb(a, it)}" alt="" loading="lazy" width="${it.w}" height="${it.h}">`}
+                  ? `<video data-src="${url(a.dir + it.src)}" loop muted playsinline preload="none" aria-hidden="true"></video>`
+                  : `<img src="${thumb(a, it)}" srcset="${thumb(a, it)} 520w, ${url(a.dir + it.src.replace(".webp", "-mid.webp"))} 1000w, ${url(a.dir + it.src)} 1600w" sizes="(max-width: 600px) 60vw, 400px" alt="" loading="lazy" width="${it.w}" height="${it.h}">`}
               </button>`;
             }).join("")}
           </div>
@@ -112,13 +112,13 @@
     fitAll();
     let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(fitAll, 150); });
 
-    // looping clips: browsers pause muted autoplay off-screen, so restart them when they come back
+    // looping clips download only when scrolled near (the page stays light), play while on screen, pause when not
     const vids = [...root.querySelectorAll(".gal-tile video")];
+    const playV = (v) => { if (!v.src) v.src = v.dataset.src; v.play().catch(() => {}); };
     if ("IntersectionObserver" in window) {
-      const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting && e.target.paused) e.target.play().catch(() => {}); }));
+      const io = new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? playV(e.target) : e.target.src && e.target.pause())), { rootMargin: "400px 0px" });
       vids.forEach((v) => io.observe(v));
-
-    }
+    } else vids.forEach(playV);
 
     // sections ease in once as they arrive
     if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {

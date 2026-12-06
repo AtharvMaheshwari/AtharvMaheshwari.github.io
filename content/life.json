@@ -1,5 +1,5 @@
 {
-  "_how": "'Beyond the Lab' page (life/): heading, one-line intro, then one section per album, top to bottom in this order. Album: title, filter (label in the jump bar), where, year, mark (big faint word beside the title), accent (glow/highlight colour), tone (light | tint | dark band), layout (left | right: side of the big photo), dir = images/life/<name>/ (NN.webp + NN-thumb.webp, videos .mp4, originals in raw/), items (hero: true = big 2x2 tile, wide: true = 2x1). 'entries' and 'extras' are kept for reference but not shown.",
+  "_how": "'Beyond the Lab' page (life/): heading, one-line intro, then one section per album, top to bottom in this order. Album: title, filter (label in the jump bar), where, year, mark (big faint word beside the title), accent (glow/highlight colour), tone (light | tint | dark band), layout (left | right: side of the big photo), dir = images/life/<name>/ (NN.webp + NN-mid.webp + NN-thumb.webp, videos .mp4, originals in raw/), items (hero: true = big 2x2 tile, wide: true = 2x1). 'entries' and 'extras' are kept for reference but not shown.",
   "life": {
     "intro": "Courts, camps and competitions, away from the lab.",
     "entries": [

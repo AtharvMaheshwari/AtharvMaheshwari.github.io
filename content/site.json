@@ -90,7 +90,7 @@
     "navLabel": "Main",
     "themeToggle": "Switch between light and dark theme",
     "menu": "Menu",
-    "footerLeft": "© {year} {name}",
+    "footerLeft": "© {year} {name} · All rights reserved",
     "footerRight": "Last updated {date}",
     "cooling": {
       "title": "Cooling down: temperature falls from room temperature to dilution-fridge base as you scroll",
@@ -134,5 +134,11 @@
   "analytics": {
     "_how": "Visit counter (GoatCounter, no cookies). Dashboard: https://<goatcounter>.goatcounter.com. Set goatcounter to \"\" to turn it off, then run tools/build.py.",
     "goatcounter": "atharvmaheshwari"
+  },
+  "copyright": {
+    "_how": "Written into every photo and video's built-in metadata on each build (tools/copyright.py), and shown in the footer. LICENSE in the repo says the same.",
+    "holder": "Atharv Maheshwari",
+    "notice": "© Atharv Maheshwari. All rights reserved.",
+    "terms": "No reuse, copying or redistribution without written permission from Atharv Maheshwari."
   }
 }

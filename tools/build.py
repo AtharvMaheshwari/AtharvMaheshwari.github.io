@@ -13,6 +13,7 @@ It never changes what you wrote in content/. It:
   6. writes each page's address for Google (canonical) and its link-preview card (title, description,
      picture: content/site.json → share.image) for LinkedIn, WhatsApp and the like;
   7. adds the visit counter (GoatCounter, content/site.json → analytics) to every page;
+  7b. writes the copyright notice (content/site.json → copyright) into every photo and video's metadata (tools/copyright.py);
   8. writes sitemap.xml (every page, for Google), using the address in content/site.json → links.site.
 """
 import glob, html, json, re, subprocess, sys, time
@@ -73,6 +74,8 @@ for a in data["content/life.json"]["life"].get("albums", []):
             notes.append(f"content/life.json → album “{a['title']}”: file not found: {a['dir']}{it['src']}")
         elif not it.get("video") and not (ROOT / a["dir"] / it["src"].replace(".webp", "-thumb.webp")).exists():
             notes.append(f"content/life.json → album “{a['title']}”: missing small copy for {it['src']} (run tools/photos.py life {Path(a['dir']).name})")
+        elif not it.get("video") and not (ROOT / a["dir"] / it["src"].replace(".webp", "-mid.webp")).exists():
+            notes.append(f"content/life.json → album “{a['title']}”: missing medium copy for {it['src']} (run tools/photos.py life {Path(a['dir']).name})")
 listed = {it.get("file") for c in data["content/resources.json"]["categories"] for it in c["items"]}
 for f in (ROOT / "resources/files").rglob("*"):
     if f.is_file() and not f.name.startswith(".") and str(f.relative_to(ROOT)) not in listed:
@@ -169,6 +172,14 @@ for f in glob.glob(str(ROOT / "**/*.html"), recursive=True):
     t = t.replace("</body>", COUNTER + "\n</body>", 1) if COUNTER else t
     if t != s:
         Path(f).write_text(t, encoding="utf-8")
+
+
+# ---------- 7b. copyright notice inside every photo and video (metadata only; pixels untouched) ----------
+sys.path.insert(0, str(ROOT / "tools"))
+sys.dont_write_bytecode = True
+import copyright as _cr
+_n, _skipped = _cr.main()
+notes += _skipped
 
 
 # ---------- 8. sitemap.xml: every public page, with the date its content last changed ----------

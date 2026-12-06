@@ -95,7 +95,7 @@ All in `content/academics.json`, each list in display order:
 
 ### Photos or videos in Beyond the Lab
 1. Put the originals (photos and `.mp4` videos) in `images/life/<album>/raw/`, e.g. `images/life/lux-summer-2026/raw/`.
-2. Run `python3 tools/photos.py life <album>`. Each photo becomes `NN.webp` plus a small `NN-thumb.webp`;
+2. Run `python3 tools/photos.py life <album>`. Each photo becomes `NN.webp` plus a medium `NN-mid.webp` and a small `NN-thumb.webp` (each screen loads only the size it needs);
    videos are copied as they are (they play muted, on a loop). A new album is added at the bottom of
    `content/life.json`; adding to an existing album appends to it. Originals in `raw/` are never published.
 3. In `content/life.json` → `life.albums`, adjust the album. Albums show top to bottom in the order listed:
@@ -189,6 +189,12 @@ https://atharvmaheshwari.goatcounter.com (private; log in with your GoatCounter 
 visitors came from, country, device. Visits from your local preview aren't counted. To stop counting your own visits
 on the live site, open https://atharvmaheshwari.github.io/homepage/#toggle-goatcounter once in each browser you use.
 The code is `analytics.goatcounter` in `content/site.json`; set it to `""` and rebuild to remove the counter.
+
+**Copyright.** Every build writes the notice from `content/site.json → copyright` into the metadata of every photo
+and video (EXIF and XMP for images, the © tags for .mp4), using `tools/copyright.py`. Only the metadata changes;
+pixels are not re-compressed, and files that already carry the notice are skipped. The footer reads "All rights
+reserved", and `LICENSE` in the repo states the terms. Keep the originals in `raw/` and `private/`: with their camera
+data, they are the proof that the photos are yours.
 The previous site is kept unchanged on the `Old_Nov_2026` branch.
 All links are relative, so the site works at `/homepage/`. The one exception is `404.html`, which has
 `<base href="/homepage/">`: change it to `/` if the site ever moves to the domain root.
