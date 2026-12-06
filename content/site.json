@@ -130,5 +130,9 @@
     "width": 1200,
     "height": 630,
     "alt": "The home page of Atharv Maheshwari's website: name, research focus and portrait."
+  },
+  "analytics": {
+    "_how": "Visit counter (GoatCounter, no cookies). Dashboard: https://<goatcounter>.goatcounter.com. Set goatcounter to \"\" to turn it off, then run tools/build.py.",
+    "goatcounter": "atharvmaheshwari"
   }
 }

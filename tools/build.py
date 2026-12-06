@@ -12,7 +12,8 @@ It never changes what you wrote in content/. It:
   5. stamps a fresh ?v= on every CSS/JS link, so browsers load the newest files;
   6. writes each page's address for Google (canonical) and its link-preview card (title, description,
      picture: content/site.json → share.image) for LinkedIn, WhatsApp and the like;
-  7. writes sitemap.xml (every page, for Google), using the address in content/site.json → links.site.
+  7. adds the visit counter (GoatCounter, content/site.json → analytics) to every page;
+  8. writes sitemap.xml (every page, for Google), using the address in content/site.json → links.site.
 """
 import glob, html, json, re, subprocess, sys, time
 from pathlib import Path
@@ -155,7 +156,21 @@ for f in glob.glob(str(ROOT / "**/*.html"), recursive=True):
     if t != s:
         Path(f).write_text(t, encoding="utf-8")
 
-# ---------- 7. sitemap.xml: every public page, with the date its content last changed ----------
+# ---------- 7. visit counter on every page (GoatCounter: no cookies; it ignores localhost, so previews don't count) ----------
+GC = (site.get("analytics") or {}).get("goatcounter", "")
+COUNTER = (f'\n  <!-- counter -->\n  <script data-goatcounter="https://{GC}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>\n  <!-- /counter -->' if GC else "")
+for f in glob.glob(str(ROOT / "**/*.html"), recursive=True):
+    rel = str(Path(f).relative_to(ROOT))
+    if rel.startswith(SKIP) or rel.startswith("google"):
+        continue
+    s = Path(f).read_text(encoding="utf-8")
+    t = re.sub(r"\n  <!-- counter -->.*?<!-- /counter -->", "", s, flags=re.S)
+    t = t.replace("</body>", COUNTER + "\n</body>", 1) if COUNTER else t
+    if t != s:
+        Path(f).write_text(t, encoding="utf-8")
+
+
+# ---------- 8. sitemap.xml: every public page, with the date its content last changed ----------
 def changed(*files):  # date of the last commit touching these files (today if they have uncommitted changes)
     try:
         dirty = subprocess.run(["git", "status", "--porcelain", "--", *files], cwd=ROOT, capture_output=True, text=True).stdout.strip()

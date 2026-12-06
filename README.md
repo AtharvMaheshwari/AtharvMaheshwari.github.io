@@ -183,6 +183,12 @@ The build also writes, into every page's `<head>`, its official address (the "ca
 treats `/homepage/` and `/homepage/index.html` as two pages) and its link-preview card: the page's title and
 description plus one picture, `share.image` in `content/site.json` (now `images/og-home.jpg`, a 1200 × 630
 screenshot of Home). To change the picture, replace that file or point `share.image` at another, and rebuild.
+
+**Visits.** Every page carries a small GoatCounter counter (no cookies, so no consent banner). See the numbers at
+https://atharvmaheshwari.goatcounter.com (private; log in with your GoatCounter account): visits per page, where
+visitors came from, country, device. Visits from your local preview aren't counted. To stop counting your own visits
+on the live site, open https://atharvmaheshwari.github.io/homepage/#toggle-goatcounter once in each browser you use.
+The code is `analytics.goatcounter` in `content/site.json`; set it to `""` and rebuild to remove the counter.
 The previous site is kept unchanged on the `Old_Nov_2026` branch.
 All links are relative, so the site works at `/homepage/`. The one exception is `404.html`, which has
 `<base href="/homepage/">`: change it to `/` if the site ever moves to the domain root.
