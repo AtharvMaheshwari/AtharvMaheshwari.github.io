@@ -50,9 +50,11 @@
       "moreLabel": "More projects",
       "previous": "← Previous",
       "next": "Next →",
-      "moreFigures": "More figures",
       "close": "Close",
-      "nextLabel": "Next"
+      "nextLabel": "Next",
+      "viewerLabel": "Figure viewer",
+      "prevFigure": "Previous figure",
+      "nextFigure": "Next figure"
     },
     "figures": {
       "braille": {

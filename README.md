@@ -68,8 +68,8 @@ Every `text` block also has `title` (browser tab), `description` (what search en
    A project opens as a **side panel** over the Projects page (its address, `projects/<slug>/`, still works on its own).
    The panel reads like an abstract: kind and dates, title, supervisor and place, `links` as buttons at the top,
    `abstract` (one paragraph: the question, what you did, the result), `points` (2–4 outcome bullets),
-   `next` (ongoing projects: one sentence), then figures: `figs` picks up to two of `images` to show large,
-   the rest appear as small thumbnails. `"viz": "braille"`, `"saddle"` or `"haldane"` adds a playable figure at the end.
+   `next` (ongoing projects: one sentence), then every figure, two per row (`figs` lists which come first); clicking one opens it
+   full-screen on the page. `"viz": "braille"`, `"saddle"` or `"haldane"` adds a playable figure at the end.
    The panel's fixed wording is in `content/projects.json` → `text.projectPage`.
 2. In `content/projects.json`, add the slug to `academicProjects` (a full row with its own page),
    `academicStudies` (a short entry, no page) or `technicalProjects` (a tile).

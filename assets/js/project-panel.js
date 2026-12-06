@@ -3,7 +3,8 @@
    opening projects/<slug>/ directly shows the list with that panel already open.
    Each panel reads like an abstract: kind and dates, title, who and where, links,
    one paragraph (abstract), a few bullets (points), what's next (next, ongoing work),
-   figures (figs picks which; the rest show as small thumbnails), and a playable figure
+   every figure at full width (figs sets which come first; clicking one opens it full-screen
+   in a viewer on the page, ← → to step through), and a playable figure
    at the very end for the projects that have one (viz: braille, saddle, haldane).
    Content: content/projects/<slug>.json; fixed wording: content/projects.json → text.projectPage. */
 (function () {
@@ -12,6 +13,39 @@
   const VIZ = { braille: "braille.js", saddle: "saddle.js", haldane: "haldane.js" };
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let el, D, T, order = [], current = null, opener = null, baseTitle = document.title, fromList = false;
+  let lb, figs = [], fi = 0;
+
+  /* full-screen figure viewer, on the page itself */
+  function viewer() {
+    if (lb) return lb;
+    lb = document.createElement("dialog");
+    lb.className = "lb";
+    lb.setAttribute("aria-label", T.viewerLabel);
+    lb.innerHTML = `<div class="lb-stage"></div>
+      <p class="lb-cap"><span class="lb-t"></span><span class="lb-n mono"></span></p>
+      <button type="button" class="lb-btn lb-prev" aria-label="${esc(T.prevFigure)}">‹</button>
+      <button type="button" class="lb-btn lb-next" aria-label="${esc(T.nextFigure)}">›</button>
+      <button type="button" class="lb-btn lb-close" aria-label="${esc(T.close)}">×</button>`;
+    document.body.append(lb);
+    lb.querySelector(".lb-prev").onclick = () => step(-1);
+    lb.querySelector(".lb-next").onclick = () => step(1);
+    lb.querySelector(".lb-close").onclick = () => lb.close();
+    lb.addEventListener("click", (e) => { if (e.target === lb || e.target.classList.contains("lb-stage")) lb.close(); });
+    lb.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft") step(-1); if (e.key === "ArrowRight") step(1); });
+    lb.addEventListener("close", () => { lb.querySelector(".lb-stage").innerHTML = ""; });
+    let x0 = null;
+    lb.addEventListener("touchstart", (e) => (x0 = e.touches[0].clientX), { passive: true });
+    lb.addEventListener("touchend", (e) => { if (x0 === null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) step(dx < 0 ? 1 : -1); });
+    return lb;
+  }
+  function showFig() {
+    const im = figs[fi];
+    lb.querySelector(".lb-stage").innerHTML = `<img src="${url(im.full || im.src)}" alt="${esc(im.alt || im.caption || "")}"${im.w ? ` width="${im.w}" height="${im.h}"` : ""}>`;
+    lb.querySelector(".lb-t").textContent = im.caption || "";
+    lb.querySelector(".lb-n").textContent = figs.length > 1 ? `${fi + 1} / ${figs.length}` : "";
+    lb.querySelectorAll(".lb-prev, .lb-next").forEach((b) => (b.hidden = figs.length < 2));
+  }
+  function step(d) { fi = (fi + d + figs.length) % figs.length; showFig(); }
 
   function build() {
     el = document.createElement("div");
@@ -39,10 +73,9 @@
     const link = (t, u) => (u ? `<a href="${esc(u)}" rel="noopener">${esc(t)}</a>` : esc(t));
     const who = [p.supervisor && link(p.supervisor, p.supervisorUrl), p.group && link(p.group, p.groupUrl), p.institution && esc(p.institution)].filter(Boolean).join(" · ");
     const imgs = p.images || [];
-    const pick = (p.figs || []).map((r) => imgs.find((im) => im.src.endsWith("/" + r))).filter(Boolean);
-    const main = pick.length ? pick : imgs.slice(0, 2);
-    const rest = imgs.filter((im) => !main.includes(im));
-    const fig = (im) => `<figure class="pp-fig"><a href="${url(im.full || im.src)}"><img src="${url(im.src)}" alt="${esc(im.alt || im.caption || "")}" loading="lazy"${im.w ? ` width="${im.w}" height="${im.h}"` : ""}></a>${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ""}</figure>`;
+    const first = (p.figs || []).map((r) => imgs.find((im) => im.src.endsWith("/" + r))).filter(Boolean);
+    figs = [...first, ...imgs.filter((im) => !first.includes(im))];
+    const fig = (im, k) => `<figure class="pp-fig"><a href="${url(im.full || im.src)}" data-fig="${k}"><img src="${url(im.src)}" alt="${esc(im.alt || im.caption || "")}" loading="lazy"${im.w ? ` width="${im.w}" height="${im.h}"` : ""}></a>${im.caption ? `<figcaption>${esc(im.caption)}</figcaption>` : ""}</figure>`;
     const viz = VIZ[p.viz] && { file: VIZ[p.viz], ...D.text.projects.figures[p.viz] };
     return `
       <p class="pp-kind mono">${esc(p.kind)} · ${esc(p.dates)}</p>
@@ -52,8 +85,7 @@
       <p class="pp-abstract">${md(p.abstract || p.summary || "")}</p>
       ${p.points && p.points.length ? `<ul class="pp-points">${p.points.map((x) => `<li>${md(x)}</li>`).join("")}</ul>` : ""}
       ${p.next ? `<p class="pp-next"><span class="mono">${esc(T.nextLabel)}</span> ${md(p.next)}</p>` : ""}
-      ${main.length ? `<div class="pp-figs${main.length > 1 ? " pp-figs--2" : ""}">${main.map(fig).join("")}</div>` : ""}
-      ${rest.length ? `<div class="pp-thumbs" aria-label="${esc(T.moreFigures)}">${rest.map((im) => `<a href="${url(im.full || im.src)}" title="${esc(im.caption || "")}"><img src="${url(im.src)}" alt="${esc(im.alt || im.caption || "")}" loading="lazy"></a>`).join("")}</div>` : ""}
+      ${figs.length ? `<div class="pp-figs">${figs.map(fig).join("")}</div>` : ""}
       ${viz ? `<section class="pp-viz" aria-labelledby="viz-h"><h3 id="viz-h">${esc(viz.title)}</h3>
         <div class="viz" id="viz" data-file="${viz.file}"><p class="viz-loading mono">${esc(T.loading)}</p></div>
         <p class="viz-note">${esc(viz.note)}</p></section>` : ""}
@@ -83,6 +115,10 @@
     el.querySelector(".pp-sheet").scrollTop = 0;
     body.querySelectorAll(".pp-pager a").forEach((a) => a.addEventListener("click", (e) => { e.preventDefault(); open(a.dataset.slug, { replace: true }); }));
     const v = body.querySelector("#viz"); if (v) loadViz(v);
+    body.querySelectorAll("[data-fig]").forEach((a) => a.addEventListener("click", (e) => {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      e.preventDefault(); fi = +a.dataset.fig; viewer(); showFig(); lb.showModal();
+    }));
     document.title = p.title + baseTitle.slice(baseTitle.indexOf(" · "));
     if (replace) history.replaceState({ slug }, "", projectUrl(slug));        // Previous / Next inside the panel: one history entry
     else if (push) { history.pushState({ slug }, "", projectUrl(slug)); fromList = true; }

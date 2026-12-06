@@ -27,7 +27,7 @@
   "figs": [
     "figure.webp"
   ],
-  "_panel": "The project opens as a side panel on the Projects page. figs picks which images (up to 2) are shown large; the rest of images appear as small thumbnails. links show as buttons at the top. \"viz\": \"braille\", \"saddle\" or \"haldane\" adds a playable figure at the end.",
+  "_panel": "The project opens as a side panel on the Projects page. Every image is shown, two per row; figs lists which come first. Clicking one opens it full-screen on the page. links show as buttons at the top. \"viz\": \"braille\", \"saddle\" or \"haldane\" adds a playable figure at the end.",
   "images": [
     {
       "src": "images/projects/my-project/figure.webp",
