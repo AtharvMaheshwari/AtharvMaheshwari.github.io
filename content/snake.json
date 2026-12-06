@@ -1,7 +1,7 @@
 {
   "_how": "The play/ page (Snake, linked from the footer). The game's own wording is shared with content/404.json.",
   "text": {
-    "title": "Snake · Atharv Maheshwari",
+    "title": "Play Snake · Atharv Maheshwari",
     "description": "A round of Snake, between pages.",
     "heading": "Snake.",
     "lede": "A short break between pages. Arrow keys or WASD to steer; swipe on a phone."

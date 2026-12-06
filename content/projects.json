@@ -59,7 +59,7 @@
     "figures": {
       "braille": {
         "title": "Type in 8-dot Braille",
-        "note": "Each raised dot is one pin on the device, lifted by its own electromagnetic actuator. Letters a–z; dot 7 marks a capital."
+        "note": "Each raised dot is one pin on the device, lifted by its own electromagnetic actuator."
       },
       "saddle": {
         "title": "Spin the saddle",

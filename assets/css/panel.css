@@ -23,9 +23,10 @@
 .pp-next { max-width: 62ch; padding: 0.85rem 1rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper-2); color: var(--ink-2); font-size: 0.9688rem; }
 .pp-next .mono { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-right: 0.35rem; }
 
-.pp-figs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1.25rem; margin-top: 2rem; align-items: start; }   /* two per row */
-.pp-figs > :only-child { grid-column: 1 / -1; }
-@media (max-width: 600px) { .pp-figs { grid-template-columns: 1fr; } }
+.pp-figs { margin-top: 2rem; }
+.pp-figs--2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; align-items: start; }   /* two columns */
+.pp-col { display: flex; flex-direction: column; gap: 1.5rem; min-width: 0; }
+@media (max-width: 600px) { .pp-figs--2 { display: flex; flex-direction: column; gap: 1.5rem; } .pp-col { display: contents; } }
 .pp-fig { margin: 0; }
 .pp-fig a { display: block; cursor: zoom-in; border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; background: #fff; }
 .pp-fig img { width: 100%; height: auto; }

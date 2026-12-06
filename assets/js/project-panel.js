@@ -85,7 +85,7 @@
       <p class="pp-abstract">${md(p.abstract || p.summary || "")}</p>
       ${p.points && p.points.length ? `<ul class="pp-points">${p.points.map((x) => `<li>${md(x)}</li>`).join("")}</ul>` : ""}
       ${p.next ? `<p class="pp-next"><span class="mono">${esc(T.nextLabel)}</span> ${md(p.next)}</p>` : ""}
-      ${figs.length ? `<div class="pp-figs">${figs.map(fig).join("")}</div>` : ""}
+      ${figs.length ? `<div class="pp-figs${figs.length > 1 ? " pp-figs--2" : ""}">${masonry(figs, fig)}</div>` : ""}
       ${viz ? `<section class="pp-viz" aria-labelledby="viz-h"><h3 id="viz-h">${esc(viz.title)}</h3>
         <div class="viz" id="viz" data-file="${viz.file}"><p class="viz-loading mono">${esc(T.loading)}</p></div>
         <p class="viz-note">${esc(viz.note)}</p></section>` : ""}
@@ -93,6 +93,20 @@
         <a href="${projectUrl(prev.slug)}" data-slug="${esc(prev.slug)}"><span class="mono">${esc(T.previous)}</span>${esc(prev.title)}</a>
         <a href="${projectUrl(next.slug)}" data-slug="${esc(next.slug)}"><span class="mono">${esc(T.next)}</span>${esc(next.title)}</a>
       </nav>`;
+  }
+
+  /* two columns, each figure at its own height: every figure goes into whichever column is shorter so far,
+     so a short figure never leaves a gap beside a tall one. On phones the columns dissolve and the
+     figures fall back into their original order (style order). */
+  function masonry(list, fig) {
+    if (list.length < 2) return list.map(fig).join("");
+    const cols = [[], []], h = [0, 0];
+    list.forEach((im, k) => {
+      const c = h[0] <= h[1] ? 0 : 1;
+      cols[c].push(fig(im, k).replace('<figure class="pp-fig"', `<figure class="pp-fig" style="order:${k}"`));
+      h[c] += (im.w && im.h ? im.h / im.w : 0.75) + 0.12;   // 0.12: caption and gap
+    });
+    return cols.map((c) => `<div class="pp-col">${c.join("")}</div>`).join("");
   }
 
   function loadViz(box) {
