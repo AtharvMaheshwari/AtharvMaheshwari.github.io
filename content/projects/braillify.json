@@ -5,7 +5,6 @@
   "kind": "Entrepreneurship project",
   "title": "Braillify: 8-dot Braille Reader",
   "short": "A low-cost handheld 8-dot Braille reader with electromagnetic pin actuation.",
-  "group": "Entrepreneurship project",
   "dates": "Dec 2024 – Present",
   "tags": [
     "Product design",
@@ -14,21 +13,14 @@
     "Accessibility"
   ],
   "summary": "Refreshable Braille displays are expensive. Braillify is an affordable 8-dot handheld reader that uses electromagnetic actuation and keeps manufacturing simple, so the technology reaches more visually impaired people.",
-  "why": "Refreshable Braille displays are expensive, which keeps them out of reach of many visually impaired readers.",
-  "aim": [
-    "An affordable handheld reader in 8-dot Braille, for an expanded character set, that is simple to manufacture",
-    "Each pin driven individually by electromagnetic actuation, for real-time text, with Bluetooth and Wi-Fi and a built-in Braille keyboard"
+  "abstract": "Refreshable Braille displays are expensive. Braillify is a low-cost handheld 8-dot Braille reader in which each pin is driven by its own electromagnetic actuator, designed to be simple to manufacture so the technology reaches more visually impaired readers.",
+  "points": [
+    "8-dot cells for an expanded character set",
+    "Electromagnetic actuation of individual pins, for real-time text",
+    "Bluetooth and Wi-Fi, and a built-in Braille keyboard",
+    "Design refined to fewer, simpler components and less material"
   ],
-  "done": [
-    "Designed the electromagnetic actuation for individual pins",
-    "Refined the design for cost-effective manufacture"
-  ],
-  "doing": [
-    "Developing the device: actuation, electronics and design for low-cost manufacture"
-  ],
-  "results": [
-    "A design with fewer, simpler components and less material"
-  ],
+  "next": "Developing the actuation, electronics and low-cost design.",
   "links": [],
   "images": [],
   "area": "engineering",

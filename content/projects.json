@@ -45,32 +45,14 @@
     "roverLine": "{summary} Building {name} for the {season}.",
     "roverGo": "The rover page →",
     "projectPage": {
-      "crumbsLabel": "Breadcrumb",
-      "crumbProjects": "Projects",
-      "crumbRover": "Mars Rover",
-      "detailsLabel": "Project details",
-      "supervisor": "Supervisor",
-      "group": "Group",
-      "institution": "Institution",
-      "dates": "Dates",
-      "type": "Type",
-      "why": "Why",
-      "aim": "What was to be done",
-      "done": "What I did",
-      "doing": "What I'm doing now",
-      "expect": "What I expect",
-      "fig": "Fig.",
       "loading": "Loading interactive figure…",
       "vizError": "The interactive figure could not load.",
-      "results": "Results",
-      "figures": "Figures",
-      "tryIt": "Try it",
       "moreLabel": "More projects",
       "previous": "← Previous",
       "next": "Next →",
-      "notFound": "Project not found",
-      "allProjects": "All projects",
-      "linksLabel": "Documents and links"
+      "moreFigures": "More figures",
+      "close": "Close",
+      "nextLabel": "Next"
     },
     "figures": {
       "braille": {
@@ -80,6 +62,10 @@
       "saddle": {
         "title": "Spin the saddle",
         "note": "Live simulation of a ball rolling on a rotating saddle. It starts too slow, so the ball rolls off. Raise Ω above the threshold and the rotating potential averages into a trap: the same physics as a Paul trap."
+      },
+      "haldane": {
+        "title": "Haldane model: Berry curvature",
+        "note": "Berry curvature of the lower band over the Brillouin zone, computed live. Change the mass M and flux phase φ and watch the Chern number jump at M = ±3√3 t₂ sin φ."
       }
     }
   }

@@ -19,19 +19,14 @@
     "Visualization"
   ],
   "summary": "An on-the-fly framework for the symmetry and topology of phonons, from any DFT force-constant matrix.",
-  "why": "Phonons, the vibrations of a crystal, can carry angular momentum and be chiral, and which of them do is decided by the crystal's symmetry. The aim was to get these properties for any material straight from a DFT calculation, and to make the symmetry itself something you can see.",
-  "aim": [
-    "A framework that takes any force-constant matrix from DFT and computes pseudo-angular momentum (PAM), chirality, cycloidicity and angular momentum on the fly",
-    "New features for an interactive phonon-dispersion website"
+  "abstract": "A crystal's symmetry decides which phonon modes carry angular momentum and chirality. During a research internship with Prof. Ludger Wirtz, I built a framework that computes these properties (pseudo-angular momentum, chirality, cycloidicity and angular momentum) on the fly from any DFT force-constant matrix, and extended an interactive phonon-visualisation website.",
+  "points": [
+    "Space-group symmetries, and the representations needed for PAM, extracted automatically with spglib",
+    "The website now computes and displays 3D phonon band structures",
+    "A teaching mode that shows every crystal space-group symmetry by mapping the crystal onto itself in real time"
   ],
-  "done": [
-    "Formulated the on-the-fly framework",
-    "Integrated the Python library spglib to find each material's space-group symmetries and extract the symmetry representations PAM needs",
-    "Extended the phonon website to compute 3D band structures and to demonstrate crystal symmetries"
-  ],
-  "results": [
-    "The website computes and displays 3D phonon band structures",
-    "Every crystal space-group symmetry can be shown by moving and mapping the crystal onto itself in real time"
+  "figs": [
+    "phonon-website.webp"
   ],
   "links": [
     {

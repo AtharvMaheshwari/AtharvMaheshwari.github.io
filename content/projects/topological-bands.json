@@ -17,22 +17,16 @@
     "Skyrmions"
   ],
   "summary": "Three numerical projects for PH 582, Geometry and Topology in Quantum Matter, and a paper presentation on magnetic hopfions.",
-  "why": "Topology fixes some of the most robust properties of a material, such as quantized Hall responses and protected edge states. These projects compute them directly for three standard models, to see where they come from.",
-  "aim": [
-    "Solve the Haldane model, the Kane–Mele model (with and without Rashba coupling) and electrons in a skyrmion lattice, and get bands, Berry curvature, Chern numbers and Hall responses from each",
-    "Present the topological orbital Hall effect of magnetic hopfions (Göbel and Lounis, PRB 2025)"
+  "abstract": "Three numerical projects for PH 582, Geometry and Topology in Quantum Matter: the Haldane model, the Kane–Mele model with and without Rashba coupling, and electrons on a skyrmion lattice. For each I computed bands, Berry curvature, Chern numbers and Hall responses in Python, and I presented a recent paper on the topological orbital Hall effect of magnetic hopfions.",
+  "points": [
+    "Chern numbers of ±0.98 on a 200 × 200 k-grid, converging to ±1.0006 on 400 × 400; Berry curvature from Hamiltonian derivatives, which avoids the gauge freedom of numerical eigenvectors",
+    "Phase diagrams, edge states, and the quantum spin Hall to normal insulator transition explained with a low-energy valley model",
+    "Skyrmion lattice (16-site cell, strong coupling): topological Hall conductivity against Fermi energy, vorticity and helicity; helicity has no effect, as expected",
+    "Paper presentation: Göbel and Lounis, PRB 2025 (Hopf index, emergent field)"
   ],
-  "done": [
-    "Wrote the Python solvers and the report for each model",
-    "Computed Berry curvature from derivatives of the Hamiltonian, which avoids the arbitrary phase of numerically found eigenvectors",
-    "Modelled the skyrmion lattice as a 16-site spin texture with electrons in the strong-coupling limit, giving 16 bands",
-    "Presented the paper, explaining the Hopf index and the emergent field"
-  ],
-  "results": [
-    "Chern numbers of ±0.98 on a 200 × 200 k-grid, converging to ±1.0006 on 400 × 400",
-    "Topological phase diagrams, and edge states projected on the bulk bands",
-    "The spin Hall effect with and without Rashba coupling, and the quantum spin Hall to normal insulator transition explained with a low-energy model around the valley points",
-    "Topological Hall conductivity of the skyrmion lattice against Fermi energy, vorticity and helicity: helicity changes nothing, as expected, since it only rotates the spins in-plane"
+  "figs": [
+    "withrashba_energyband.webp",
+    "3dbandstructure_skyrmion.webp"
   ],
   "links": [],
   "category": "main",
@@ -62,5 +56,5 @@
   ],
   "area": "physics",
   "cover": "images/projects/topological-bands/withrashba_energyband.webp",
-  "viz": null
+  "viz": "haldane"
 }

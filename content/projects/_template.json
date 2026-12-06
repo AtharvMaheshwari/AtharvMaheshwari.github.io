@@ -19,23 +19,15 @@
   "cover": "images/projects/my-project/cover.webp",
   "_cover": "Card image. Remove the line to use the theme drawing instead.",
   "summary": "One or two sentences under the title.",
-  "why": "The rationale: why this project, what question it answers.",
-  "aim": [
-    "What was to be done"
+  "abstract": "One paragraph, like a paper abstract: the question, what I did, the result. About 60–90 words.",
+  "points": [
+    "2–4 short outcome bullets: methods, numbers, findings"
   ],
-  "done": [
-    "What I did, one point per line"
+  "next": "Ongoing projects only: one sentence on what comes next. Delete otherwise.",
+  "figs": [
+    "figure.webp"
   ],
-  "doing": [
-    "What I'm doing now (ongoing projects only; delete otherwise)"
-  ],
-  "expect": [
-    "What I expect (ongoing projects only; delete otherwise)"
-  ],
-  "results": [
-    "What came out of it"
-  ],
-  "_sections": "Each of why, aim, done, doing, expect, results appears only if present. Links go at the top of the page. An interactive figure (\"viz\": \"braille\" or \"saddle\") goes at the end.",
+  "_panel": "The project opens as a side panel on the Projects page. figs picks which images (up to 2) are shown large; the rest of images appear as small thumbnails. links show as buttons at the top. \"viz\": \"braille\", \"saddle\" or \"haldane\" adds a playable figure at the end.",
   "images": [
     {
       "src": "images/projects/my-project/figure.webp",
@@ -47,5 +39,6 @@
       "label": "Docs",
       "url": "https://drive.google.com/…"
     }
-  ]
+  ],
+  "_summary": "summary: the line under the title in lists and the page's search-engine description."
 }

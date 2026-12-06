@@ -15,19 +15,12 @@
     "Astrophysics"
   ],
   "summary": "Live observations of two open clusters from the GROWTH-India Telescope, turned into stellar temperatures, distances, masses and an age.",
-  "why": "The stars of an open cluster were born together and sit at nearly the same distance. That makes their light, measured in a few colour filters, enough to tell how far away the cluster is, how massive its stars are and how old it is.",
-  "aim": [
-    "Turn live GROWTH-India Telescope observations of two open clusters into distances, a mass function and an age"
-  ],
-  "done": [
-    "Procured the observations and did the photometric reduction in the u, g, r, i bands",
-    "Computed stellar temperatures from the colour indices (g−r, g−i, u−g)",
-    "Found the distance by aligning the observed sequence with the standard Hertzsprung–Russell diagram",
-    "Assigned each star a spectral type and luminosity class to estimate its mass"
-  ],
-  "results": [
-    "The mass function of the cluster",
-    "Its age, from fitted theoretical isochrones"
+  "abstract": "Using live observations from the GROWTH-India Telescope, I measured two open clusters in the u, g, r and i bands and derived their distances, the stellar mass function and an age.",
+  "points": [
+    "Photometric reduction; stellar temperatures from the colour indices g−r, g−i and u−g",
+    "Distances by fitting the observed main sequence to the standard Hertzsprung–Russell diagram",
+    "Stellar masses from spectral type and luminosity class, giving the cluster mass function",
+    "Age from fitted theoretical isochrones"
   ],
   "links": [
     {

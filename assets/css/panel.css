@@ -1,0 +1,74 @@
+/* Project side panel (assets/js/project-panel.js): a project opens over the Projects list.
+   The sheet slides in from the right; the list stays visible, dimmed, behind it. */
+.pp { position: fixed; inset: 0; z-index: 80; }
+.pp[hidden] { display: none; }
+.pp-backdrop { position: absolute; inset: 0; background: rgb(6 9 12 / 0.55); opacity: 0; transition: opacity .3s ease; }
+.pp-sheet { position: absolute; top: 0; right: 0; bottom: 0; width: min(50rem, 100%); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--paper); border-left: 1px solid var(--rule-strong); box-shadow: -24px 0 60px -30px rgb(0 0 0 / .6);
+  transform: translateX(100%); transition: transform .42s cubic-bezier(.16, 1, .3, 1); outline: none; }
+.pp.in .pp-backdrop { opacity: 1; }
+.pp.in .pp-sheet { transform: none; }
+:root.pp-open { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .pp-sheet, .pp-backdrop { transition: none; } }
+
+.pp-x { position: sticky; top: 1rem; float: right; margin: 1rem 1rem 0 0; background: var(--paper); z-index: 2; }
+.pp-body { padding: clamp(1.5rem, 4vw, 2.75rem) clamp(1.25rem, 4.5vw, 3rem) clamp(2rem, 5vw, 3rem); }
+.pp-kind { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 0.75rem; }
+.pp h2 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); color: var(--ink); margin: 0 0 0.6rem; max-width: 22ch; }
+.pp-who { font-size: 0.9375rem; color: var(--ink-2); margin: 0 0 1.1rem; }
+.pp-links { margin-bottom: 1.75rem; }
+.pp-abstract { font-size: 1.0625rem; line-height: 1.7; color: var(--ink); max-width: 62ch; margin-bottom: 1rem; }
+.pp-points { padding-left: 1.1rem; margin: 0 0 1.25rem; color: var(--ink-2); max-width: 62ch; }
+.pp-points li::marker { color: var(--accent); }
+.pp-next { max-width: 62ch; padding: 0.85rem 1rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper-2); color: var(--ink-2); font-size: 0.9688rem; }
+.pp-next .mono { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-right: 0.35rem; }
+
+.pp-figs { display: grid; gap: 1rem; margin-top: 1.75rem; }
+.pp-figs--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+.pp-fig { margin: 0; }
+.pp-fig a { display: block; border: 1px solid var(--rule); border-radius: var(--radius); overflow: hidden; background: #fff; }
+.pp-fig img { width: 100%; height: auto; }
+.pp-fig figcaption { margin-top: 0.45rem; font: italic 0.8125rem/1.45 var(--serif); color: var(--muted); }
+.pp-thumbs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.9rem; }
+.pp-thumbs a { width: 5.5rem; aspect-ratio: 4 / 3; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; background: #fff; }
+.pp-thumbs img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s cubic-bezier(.16, 1, .3, 1); }
+.pp-thumbs a:hover img { transform: scale(1.06); }
+@media (max-width: 560px) { .pp-figs--2 { grid-template-columns: 1fr; } }
+
+.pp-viz { margin-top: 2.25rem; padding-top: 1.75rem; border-top: 1px solid var(--rule); }
+.pp-viz h3 { font-size: 1.25rem; margin-bottom: 0.75rem; }
+
+.pp-pager { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+.pp-pager a { display: flex; flex-direction: column; gap: 0.25rem; padding-top: 1rem; border-top: 1px solid var(--rule-strong); text-decoration: none; font: 500 1.05rem/1.3 var(--serif); }
+.pp-pager a:last-child { text-align: right; }
+.pp-pager .mono { font-size: 0.75rem; color: var(--muted); font-weight: 400; }
+.pp-pager a:hover { color: var(--accent); }
+
+/* playable figures (assets/js/viz/*.js) */
+.viz { position: relative; min-height: 22rem; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--paper-2); overflow: hidden; }
+.viz-loading { display: grid; place-items: center; min-height: 22rem; margin: 0; color: var(--muted); font-size: 0.8125rem; }
+.viz-note { font-size: 0.875rem; color: var(--muted); margin: 0.75rem 0 0; max-width: 60ch; }
+/* shared controls used by viz/*.js */
+.vz-stage { position: relative; height: clamp(18rem, 48vw, 26rem); touch-action: none; }
+.vz-stage canvas { width: 100%; height: 100%; cursor: grab; }
+.vz-stage canvas:active { cursor: grabbing; }
+.vz-ctrl { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; align-items: center; padding: 0.85rem 1rem; border-top: 1px solid var(--rule); background: var(--paper); font-size: 0.875rem; }
+.vz-ctrl label { display: flex; align-items: center; gap: 0.6rem; font-family: var(--mono); font-size: 0.8125rem; color: var(--ink-2); flex: 1 1 14rem; }
+.vz-ctrl input[type="range"] { flex: 1; min-width: 6rem; accent-color: var(--accent); }
+.vz-ctrl output, .vz-read { font-family: var(--mono); font-size: 0.8125rem; color: var(--accent); min-width: 4.5rem; }
+.vz-ctrl button { padding: 0.4rem 0.8rem; border: 1px solid var(--rule-strong); border-radius: 999px; background: transparent; cursor: pointer; font-size: 0.8125rem; }
+.vz-ctrl button:hover { border-color: var(--accent); color: var(--accent); }
+.vz-status { font-family: var(--mono); font-size: 0.8125rem; color: var(--muted); }
+.vz-status b { color: var(--accent); font-weight: 500; }
+.vz-status.bad b { color: oklch(0.6 0.19 25); }
+
+/* Braille cells */
+.bz-wrap { padding: 1.5rem 1rem 1rem; min-height: 14rem; display: grid; align-content: center; gap: 1rem; }
+.bz-cells { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
+.bz-cell { display: grid; justify-items: center; gap: 0.3rem; padding: 0.5rem 0.4rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); width: 3.4rem; }
+.bz-cell svg { width: 2.4rem; }
+.bz-cell circle { fill: var(--rule-strong); transition: r .25s, fill .25s; }
+.bz-cell circle.up { fill: var(--accent); }
+.bz-cell .mono { font-size: 0.75rem; color: var(--muted); }
+.bz-dots { text-align: center; font-size: 0.75rem; color: var(--muted); margin: 0; }
+.vz-ctrl input[type="text"] { flex: 1; min-width: 8rem; font: 500 1rem/1.3 var(--mono); padding: 0.45rem 0.6rem; border: 1px solid var(--rule-strong); border-radius: 4px; background: var(--paper-2); color: var(--ink); }

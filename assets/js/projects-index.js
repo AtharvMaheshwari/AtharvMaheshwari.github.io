@@ -1,6 +1,6 @@
 /* Projects index in two parts.
-   01 Academic research: one editorial row per project, each in its own colour, then shorter studies.
-   02 Technical projects: a dark workshop band with a tile per project (the rover links to its own page).
+   Academic research: one editorial row per project, each in its own colour, then shorter studies.
+   Technical projects: a dark workshop band with a tile per project (the rover links to its own page).
    Lists come from content/projects.json. */
 (function () {
   "use strict";
@@ -37,7 +37,6 @@
       <article class="ar" data-reveal style="--h:${HUE[p.slug] ?? 220}">
         <a class="ar-fig${p.cover ? "" : " ar-fig--draw"}" href="${projectUrl(p.slug)}" tabindex="-1" aria-hidden="true">${art(p)}</a>
         <div class="ar-text">
-          <p class="ar-n">${String(i + 1).padStart(2, "0")}</p>
           <p class="ar-meta mono">${esc(p.kind)} · ${esc(p.dates)}</p>
           <h3><a href="${projectUrl(p.slug)}">${esc(p.title)}</a></h3>
           <p class="ar-short">${esc(p.short)}</p>
@@ -86,12 +85,12 @@
         </header>
       </div>
       <nav class="pi-switch" aria-label="${esc(T.switchLabel)}"><div class="wrap">
-        <a href="#academic" data-k="academic"><span class="mono">01</span> ${esc(T.academic)}</a>
-        <a href="#technical" data-k="technical"><span class="mono">02</span> ${esc(T.technical)}</a>
+        <a href="#academic" data-k="academic">${esc(T.academic)}</a>
+        <a href="#technical" data-k="technical">${esc(T.technical)}</a>
       </div></nav>
       <section class="pi-acad" id="academic" aria-labelledby="ac-h">
         <div class="wrap">
-          <h2 id="ac-h" class="pi-h"><span class="mono">01</span> ${esc(T.academic)}</h2>
+          <h2 id="ac-h" class="pi-h">${esc(T.academic)}</h2>
           <div class="ar-list">${acad.map(row).join("")}</div>
           <h3 class="st-h">${esc(T.studies)} <span class="mono">${esc(T.studiesNote)}</span></h3>
           <ul class="st-list">${studies.map(study).join("")}</ul>
@@ -100,7 +99,7 @@
       <div class="pi-shift" aria-hidden="true"></div>
       <section class="pi-tech" id="technical" aria-labelledby="te-h">
         <div class="wrap">
-          <h2 id="te-h" class="pi-h"><span class="mono">02</span> ${esc(T.technical)}</h2>
+          <h2 id="te-h" class="pi-h">${esc(T.technical)}</h2>
           <div class="tt-grid">${roverTile}${tech.map(tile).join("")}</div>
         </div>
       </section>`;
@@ -112,6 +111,7 @@
     io.observe($("#academic")); io.observe($("#technical"));
     setOn("academic");
     reveal();
+    if (window.ProjectPanel) window.ProjectPanel.init($("#plist"));   // projects open as a side panel
     if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); }
   });
 })();

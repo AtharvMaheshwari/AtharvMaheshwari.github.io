@@ -18,25 +18,16 @@
     "3D printing"
   ],
   "summary": "A 3D-printed rotating saddle that traps a ball the way a Paul trap traps an ion.",
-  "why": "A Paul trap holds an ion with oscillating electric fields: a static field cannot trap a charge, but a rapidly rotating saddle-shaped potential averages into a well. A ball on a spinning saddle follows the same physics, so it makes the trap visible on a desk.",
-  "aim": [
-    "Build a rotating saddle that keeps a ball bound, and predict the angular velocity at which it works"
+  "abstract": "A Paul trap confines an ion in an oscillating saddle-shaped potential; a ball on a rotating saddle is its mechanical analog. Using Floquet theory and numerical analysis, I derived the angular velocity above which the ball stays bound, designed and 3D-printed the saddle in Fusion 360, and verified the threshold experimentally.",
+  "points": [
+    "Derived the effective centre-of-mass trajectory of a rolling sphere, and corrected the surface so the centre of mass follows the ideal hyperbolic paraboloid",
+    "Bound trajectory of nearly 280 s at the optimal angular velocity",
+    "The measured stability threshold agreed with the calculation"
   ],
-  "done": [
-    "Studied Paul traps using Floquet theory and numerical analysis",
-    "Derived the effective trajectory of the centre of mass of a rolling ball, and shaped the surface so the centre of mass follows the ideal saddle (a hyperbolic paraboloid)",
-    "Designed the saddle in Fusion 360 and 3D-printed it for a speed-controlled turntable",
-    "Calculated the angular velocity needed for stability and tested it"
+  "figs": [
+    "saddle-3d-printed.webp",
+    "overlap_comparison.webp"
   ],
-  "results": [
-    "A bound trajectory lasting nearly 280 seconds at the optimal angular velocity",
-    "The experiment confirmed the calculated angular velocity"
-  ],
-  "stat": {
-    "value": "280",
-    "unit": "s",
-    "label": "bound trajectory"
-  },
   "links": [
     {
       "label": "Docs",

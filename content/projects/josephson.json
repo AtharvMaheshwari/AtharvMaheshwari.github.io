@@ -19,29 +19,16 @@
     "Fractional Josephson effect"
   ],
   "summary": "Making planar Josephson junctions in the lab, and writing an experimental review of the Josephson effect.",
-  "why": "I want an experimental understanding of the Josephson effect: how a junction behaves in the simplest case, and what changes when the barrier is magnetic, topological or otherwise unusual. That needs two things: junctions I can make myself, and a clear map of what experiments have already seen.",
-  "aim": [
-    "Make Josephson junctions by a simpler route. A planar Nb–Al–Nb junction needs one film and two lithography steps, where a vertical tri-layer junction needs three clean interfaces and four steps, and one of its dimensions can shrink to tens of nanometres",
-    "Review the experimental literature on the Josephson effect, starting with the fractional (4π-periodic) Josephson effect"
+  "abstract": "Josephson junctions with unconventional barriers, magnetic or topological, show effects absent in conventional ones, such as the 4π-periodic fractional Josephson effect. To study them experimentally, I am fabricating planar Nb–Al–Nb (S-N-S) junctions: one film and two lithography steps instead of the four-stage tri-layer process, with barrier widths that can go down to tens of nanometres. In parallel, I am writing an experimental review of the Josephson effect.",
+  "points": [
+    "Trained in DC/RF sputtering, Ar-ion milling and e-beam lithography (the only undergraduate in a cohort of 8)",
+    "First pattern: five junctions with barrier widths from 1 µm to 150 nm; Al track by photolithography, Nb by e-beam lithography and lift-off",
+    "Review, first chapter: the fractional Josephson effect (Andreev bound states, missing odd Shapiro steps, emission at half the Josephson frequency) and experiments on InSb and InAs nanowires, HgTe and Bi₁₋ₓSbₓ"
   ],
-  "done": [
-    "Trained in sputtering, Ar-ion milling and electron-beam lithography, the only undergraduate in a cohort of 8",
-    "Designed the junction patterns: five junctions with barrier widths from 1 µm down to 150 nm",
-    "Took the first planar Nb–Al–Nb junctions through photolithography, e-beam lithography and Nb lift-off",
-    "Read the theory of the fractional Josephson effect and the experiments on InSb and InAs nanowires, HgTe and a Dirac semimetal"
-  ],
-  "doing": [
-    "Measuring the junctions electrically, to check for Josephson behaviour",
-    "Making the fabrication reproducible: at these sizes, small changes in lithography, deposition or etching change the device",
-    "Extending the review to magnetic barriers, spin-triplet supercurrents and junctions that behave differently for the two current directions"
-  ],
-  "expect": [
-    "Planar junctions that show the expected Josephson behaviour",
-    "Then junctions with exotic barriers, starting with the non-collinear antiferromagnet Mn₃Sn, to see how magnetic order in the barrier changes the Josephson current and its dependence on magnetic field"
-  ],
-  "results": [
-    "The first planar Nb–Al–Nb pattern written, developed and lifted off",
-    "A first review chapter on the fractional Josephson effect: what produces it (Andreev bound states and a 4π-periodic current-phase relation), how it shows up (missing odd Shapiro steps, emission at half the Josephson frequency), and what else could explain the signals (quasiparticle poisoning, Landau–Zener transitions)"
+  "next": "Electrical characterisation and reproducible fabrication; then junctions with a Mn₃Sn (non-collinear antiferromagnet) barrier, to probe how magnetic order changes the supercurrent.",
+  "figs": [
+    "planar_jj_parameters.webp",
+    "planar_jj_probes.webp"
   ],
   "links": [
     {

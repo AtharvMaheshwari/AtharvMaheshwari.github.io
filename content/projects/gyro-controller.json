@@ -14,17 +14,10 @@
     "Robotics"
   ],
   "summary": "A hand-held motion controller: tilt it, and a small robotic arm follows.",
-  "why": "A hand-held controller that turns the motion of your hand into the motion of a robotic arm.",
-  "aim": [
-    "Build a motion controller from an inertial sensor, and an arm for it to drive"
-  ],
-  "done": [
-    "Sensed motion with an MPU6050 (gyroscope + accelerometer)",
-    "Filtered it with a Kalman filter for stable estimates",
-    "Designed and built a custom 3+1 DOF actuated arm"
-  ],
-  "results": [
-    "The arm is controlled by the self-built controller"
+  "abstract": "A hand-held motion controller for a robotic arm, built in the Digital Electronics and Microprocessors Lab: an MPU6050 gyroscope and accelerometer, filtered with a Kalman filter, estimates the controller's orientation, which drives a custom 3+1 DOF arm.",
+  "points": [
+    "Kalman filtering for stable, low-noise orientation estimates",
+    "Designed and built the 3+1 DOF actuated arm, controlled by the self-built controller"
   ],
   "links": [],
   "category": "main",

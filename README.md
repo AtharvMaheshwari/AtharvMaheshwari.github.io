@@ -65,18 +65,18 @@ Every `text` block also has `title` (browser tab), `description` (what search en
 
 ### A project
 1. Copy `content/projects/_template.json` to `content/projects/<slug>.json` (slug: short, lowercase, dashes) and fill it in.
-   A project page reads top to bottom as: title, `summary`, tags and `links` (documents, websites: always at the top),
-   then **Why** (`why`, a short paragraph), **What was to be done** (`aim`), **What I did** (`done`),
-   **What I'm doing now** (`doing`) and **What I expect** (`expect`), both for ongoing projects only,
-   **Results** (`results`), **Figures** (`images`). Leave out any you don't have and the heading disappears.
-   The headings' wording is in `content/projects.json` → `text.projectPage`.
-   An interactive figure (`"viz": "braille"` or `"saddle"`) sits at the very end; most projects have none.
+   A project opens as a **side panel** over the Projects page (its address, `projects/<slug>/`, still works on its own).
+   The panel reads like an abstract: kind and dates, title, supervisor and place, `links` as buttons at the top,
+   `abstract` (one paragraph: the question, what you did, the result), `points` (2–4 outcome bullets),
+   `next` (ongoing projects: one sentence), then figures: `figs` picks up to two of `images` to show large,
+   the rest appear as small thumbnails. `"viz": "braille"`, `"saddle"` or `"haldane"` adds a playable figure at the end.
+   The panel's fixed wording is in `content/projects.json` → `text.projectPage`.
 2. In `content/projects.json`, add the slug to `academicProjects` (a full row with its own page),
    `academicStudies` (a short entry, no page) or `technicalProjects` (a tile).
    To give it its own page, also add it to `pageOrder` (that order sets Previous / Next).
 3. Photos: put the originals in `images/projects/<slug>/raw/` and run `python3 tools/photos.py project <slug>`.
    They are resized and listed in the project's `images`; then write each `caption`.
-4. Run `python3 tools/build.py`. It creates `projects/<slug>/index.html` for you.
+4. Run `python3 tools/build.py`. It writes `projects/<slug>/index.html` for you (the Projects page with that panel open).
 5. To feature it on Home, add the slug to `featured` in `content/home.json`;
    to list it on Academics & Research, add it to `keyProjects` (or as `"project"` in `research`) in `content/academics.json`.
 

@@ -5,8 +5,8 @@ It never changes what you wrote in content/. It:
   1. checks every content/*.json file is valid JSON (and says which line is wrong if not);
   2. warns about images, videos and files that content/ points to but that don't exist,
      and about files in resources/files/ that aren't listed on the Resources page;
-  3. creates the page for every project in content/projects.json → pageOrder
-     (projects/<slug>/index.html), so a new project needs no HTML;
+  3. writes the page for every project in content/projects.json → pageOrder
+     (projects/<slug>/index.html: the Projects list with that project's panel open), so a new project needs no HTML;
   4. writes each page's browser-tab title, search-engine description and no-JavaScript
      text from the "text" block of its content file;
   5. stamps a fresh ?v= on every CSS/JS link, so browsers load the newest files;
@@ -86,9 +86,10 @@ for s in sum((projects.get(k, []) for k in ("academicProjects", "academicStudies
 PROJECT_PAGE = (ROOT / "tools/templates/project.html").read_text(encoding="utf-8")
 for slug in projects["pageOrder"]:
     out = ROOT / "projects" / slug / "index.html"
-    if not out.exists():
-        out.parent.mkdir(parents=True, exist_ok=True)
-        out.write_text(PROJECT_PAGE.replace("{slug}", slug), encoding="utf-8")
+    new = not out.exists()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(PROJECT_PAGE.replace("{slug}", slug), encoding="utf-8")   # always from the template, then stamped below
+    if new:
         print(f"+ created projects/{slug}/index.html")
 
 
