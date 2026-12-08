@@ -1,4 +1,4 @@
-# atharvmaheshwari.github.io/homepage
+# atharvmaheshwari.github.io
 
 Personal site of Atharv Maheshwari: plain HTML, CSS and JavaScript, hosted on GitHub Pages.
 This file is the guide to updating it by hand.
@@ -176,18 +176,28 @@ python3 -m http.server 8000      # from the repo folder, then open http://localh
 Run `python3 tools/build.py`, then publish by pushing to the `Dec_2026` branch (the one GitHub Pages serves, from the repo root).
 
 **Google.** The build also writes `sitemap.xml`, the list of every page Google should index (new projects are added
-automatically). It's submitted once in Google Search Console (property `https://atharvmaheshwari.github.io/homepage/`,
+automatically). It's submitted once in Google Search Console (property `https://atharvmaheshwari.github.io/`,
 Sitemaps → `sitemap.xml`); Google re-reads it by itself after that. Keep `googlecfc6e051f110cfbf.html` in the repo:
 it proves to Google that the site is yours. The site's address is `links.site` in `content/site.json`.
 The build also writes, into every page's `<head>`, its official address (the "canonical" tag, so Google never
-treats `/homepage/` and `/homepage/index.html` as two pages) and its link-preview card: the page's title and
+treats `/projects/` and `/projects/index.html` as two pages) and its link-preview card: the page's title and
 description plus one picture, `share.image` in `content/site.json` (now `images/og-home.jpg`, a 1200 × 630
 screenshot of Home). To change the picture, replace that file or point `share.image` at another, and rebuild.
+
+**Name and icon in search results.** Google takes the small site name and icon above a result from the domain's
+root page, which is why the site lives at `https://atharvmaheshwari.github.io/` (repo `AtharvMaheshwari.github.io`).
+Home carries the site's name in structured data, and every page links the real icon files (`favicon.ico`,
+`favicon-192.png`, `apple-touch-icon.png`, drawn by `tools/icons.py`; delete them and rebuild to redraw).
+
+**Old addresses.** The site used to be at `…github.io/homepage/`. The small GitHub repo `homepage` forwards every old
+address to the same page at the root (`/homepage/projects/josephson/` → `/projects/josephson/`, the CV and images
+too), so old links on LinkedIn, in the CV and in Google keep working. `python3 tools/redirects.py` makes it in
+`../homepage-redirects/`; rerun and push that repo only if a new page should be reachable at an old address.
 
 **Visits.** Every page carries a small GoatCounter counter (no cookies, so no consent banner). See the numbers at
 https://atharvmaheshwari.goatcounter.com (private; log in with your GoatCounter account): visits per page, where
 visitors came from, country, device. Visits from your local preview aren't counted. To stop counting your own visits
-on the live site, open https://atharvmaheshwari.github.io/homepage/#toggle-goatcounter once in each browser you use.
+on the live site, open https://atharvmaheshwari.github.io/#toggle-goatcounter once in each browser you use.
 The code is `analytics.goatcounter` in `content/site.json`; set it to `""` and rebuild to remove the counter.
 
 **Copyright.** Every build writes the notice from `content/site.json → copyright` into the metadata of every photo
@@ -196,8 +206,8 @@ pixels are not re-compressed, and files that already carry the notice are skippe
 reserved", and `LICENSE` in the repo states the terms. Keep the originals in `raw/` and `private/`: with their camera
 data, they are the proof that the photos are yours.
 The previous site is kept unchanged on the `Old_Nov_2026` branch.
-All links are relative, so the site works at `/homepage/`. The one exception is `404.html`, which has
-`<base href="/homepage/">`: change it to `/` if the site ever moves to the domain root.
+All links are relative, so the site works at any address. The one exception is `404.html`, whose
+`<base href>` the build sets from `links.site` in `content/site.json`.
 
 ---
 

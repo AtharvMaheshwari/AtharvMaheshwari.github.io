@@ -1,6 +1,6 @@
 /* =====================================================================
    site.js: shared by every page.
-   - works out the site root (so the site runs at / or /homepage/)
+   - works out the site root (so the site runs at the domain root or in a sub-folder)
    - renders the identical header + footer
    - theme toggle (light / dark), reveal-on-scroll
    - content loading helpers (content/*.json, content/projects/*.json)

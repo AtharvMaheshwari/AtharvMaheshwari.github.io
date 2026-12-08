@@ -14,7 +14,7 @@ It never changes what you wrote in content/. It:
      picture: content/site.json → share.image) for LinkedIn, WhatsApp and the like;
   7. adds the visit counter (GoatCounter, content/site.json → analytics) to every page;
   7b. writes the copyright notice (content/site.json → copyright) into every photo and video's metadata (tools/copyright.py);
-  8. writes sitemap.xml (every page, for Google), using the address in content/site.json → links.site.
+  8. writes sitemap.xml and robots.txt (every page, for Google), using the address in content/site.json → links.site.
 """
 import glob, html, json, re, subprocess, sys, time
 from pathlib import Path
@@ -121,7 +121,11 @@ def stamp(page, title, desc, noscript=None, heading=None, share=True):
                 f'  <meta property="og:title" content="{a(title)}">\n  <meta property="og:description" content="{a(desc)}">\n'
                 f'  <meta property="og:url" content="{a(u)}">\n  <meta property="og:image" content="{a(img)}">\n'
                 f'  <meta property="og:image:width" content="{SHARE["width"]}">\n  <meta property="og:image:height" content="{SHARE["height"]}">\n'
-                f'  <meta property="og:image:alt" content="{a(SHARE["alt"])}">\n  <meta name="twitter:card" content="summary_large_image">\n  <!-- /share -->')
+                f'  <meta property="og:image:alt" content="{a(SHARE["alt"])}">\n  <meta name="twitter:card" content="summary_large_image">\n'
+                f'  <link rel="icon" href="{BASE}favicon.ico" sizes="48x48">\n  <link rel="icon" href="{BASE}favicon-192.png" type="image/png" sizes="192x192">\n'
+                f'  <link rel="apple-touch-icon" href="{BASE}apple-touch-icon.png">\n'
+                + (f'  <script type="application/ld+json">{LDJSON}</script>\n' if page == "index.html" else "")
+                + '  <!-- /share -->')
         s = re.sub(r'(<meta name="description" content="[^"]*">)', lambda m: m.group(1) + card, s, count=1)
     if noscript is not None:
         s = re.sub(r"<noscript>.*?</noscript>", lambda m: f'<noscript><div class="wrap section"><h1>{a(heading, quote=False)}</h1><p>{md(noscript, depth)}</p></div></noscript>', s, count=1, flags=re.S)
@@ -139,6 +143,22 @@ PAGES = {  # page file → (content file, heading shown in the no-JavaScript tex
     "play/index.html": ("content/snake.json", None),
 }
 BASE = site["links"]["site"].rstrip("/") + "/"
+# who the site is about and what it is called (Google uses this for the name shown above search results)
+_P, _L = site["person"], site["links"]
+LDJSON = json.dumps({"@context": "https://schema.org", "@graph": [
+    {"@type": "WebSite", "name": NAME, "url": BASE},
+    {"@type": "Person", "name": NAME, "url": BASE, "image": BASE + _P["headshot"], "description": _P["descriptor"],
+     "sameAs": [u for u in (_L.get("github"), _L.get("linkedin"), _L.get("iitbHomepage")) if u]},
+]}, ensure_ascii=False).replace("</", "<\\/")
+# 404.html is served for missing addresses at any depth, so its links resolve from the site's root path
+_404 = ROOT / "404.html"
+_base = "/" + BASE.split("://", 1)[1].split("/", 1)[1]
+_t = _404.read_text(encoding="utf-8")
+_u = re.sub(r'<base href="[^"]*">', f'<base href="{_base}">', _t, count=1)
+if _u != _t:
+    _404.write_text(_u, encoding="utf-8")
+if not (ROOT / "favicon.ico").exists():   # real icon files (Google can't use an icon embedded in the page)
+    subprocess.run([sys.executable, str(ROOT / "tools/icons.py")], check=True)
 SHARE = site["share"]
 for page, (src, heading) in PAGES.items():
     t = data[src]["text"]
@@ -196,6 +216,9 @@ entries += [(f"projects/{s}/", changed(f"content/projects/{s}.json")) for s in p
 (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
     + "".join(f"  <url><loc>{html.escape(BASE + u)}</loc><lastmod>{d}</lastmod></url>\n" for u, d in entries)
     + "</urlset>\n", encoding="utf-8")
+
+# robots.txt: lets every crawler in and points it to the sitemap (only read at the domain root)
+(ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE}sitemap.xml\n", encoding="utf-8")
 
 for n in notes:
     print("! " + n)

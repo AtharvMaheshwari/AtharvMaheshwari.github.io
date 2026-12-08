@@ -28,7 +28,7 @@
     ]
   },
   "links": {
-    "site": "https://atharvmaheshwari.github.io/homepage/",
+    "site": "https://atharvmaheshwari.github.io/",
     "cv": "Atharv_Maheshwari_CV.pdf",
     "emailPrimary": "atharvmaheshwari@iitb.ac.in",
     "emailPersonal": "atharvmaheshwari7@gmail.com",
@@ -140,5 +140,10 @@
     "holder": "Atharv Maheshwari",
     "notice": "© Atharv Maheshwari. All rights reserved.",
     "terms": "No reuse, copying or redistribution without written permission from Atharv Maheshwari."
+  },
+  "oldAddress": {
+    "_how": "The site used to live at /homepage/. tools/redirects.py writes the small 'homepage' repo that forwards every old address to the new one, so old links (LinkedIn, the CV, Google) keep working.",
+    "old": "https://atharvmaheshwari.github.io/homepage/",
+    "moved": "This page has moved to {link}."
   }
 }
