@@ -30,6 +30,31 @@ It checks every JSON file (and tells you the line of a typo), warns about photos
 creates the page for any new project, copies each page's title and search description into its HTML,
 and refreshes the version stamps so visitors see the new files. It never rewrites what you wrote in `content/`.
 
+### Editing on the page itself (the easy way)
+
+```
+python3 tools/edit.py
+```
+
+then open http://127.0.0.1:8000/ . This is your site with an editor on top (only on your computer; it is never
+published). A bar at the bottom left says **Editing: on**.
+
+- **Double-click any text** → a box opens with that text as it is stored. Change it, **Ctrl+Enter** saves, **Esc**
+  cancels. `[text](link)` makes a link, Enter adds a line break, and keep `{placeholders}` such as `{year}` as they are.
+- **Lists** (bullet points, paragraphs in a list, honours, courses, photos, …): the same box has **＋ Add below**
+  (a new item shaped like this one, with "New text" to replace), **↑ ↓** to move, and **Remove**.
+- **Double-click an image** → **Replace with…** a new photo, or, in a list of photos, **Add photo after…** / Remove.
+  The photo is resized to .webp next to the others (albums also get their -mid and -thumb copies), its original
+  goes to `raw/` (not published), and its size is filled in. Add its caption by double-clicking the caption.
+- If the same text appears in several places, the box shows a menu: pick the one to change.
+- A single click on a link still follows it (after a short pause). Press **E** to switch editing off and on.
+- Saving writes straight into the right file in `content/` (same structure; the file is laid out in the standard
+  way) and reloads the page where you were; the site rebuilds itself in the background a moment later.
+
+Some things can't be clicked: text the code puts together from several pieces is found piece by piece (double-click
+the piece you want), and settings that aren't visible (addresses, slugs, colours, which project goes where) are
+still edited in the JSON files. When done: Ctrl+C in the terminal, look over the changes with `git diff`, commit.
+
 ---
 
 ## 2. Which file holds what
@@ -154,6 +179,8 @@ index.html, academics/, projects/, rover/, resources/, life/, contact/, 404.html
 assets/css/, assets/js/     styles and scripts (site.js: header, footer, loading content; one script per page;
                             cad.js 3D viewer; viz/ interactive figures: braille.js and saddle.js are in use)
 tools/build.py              run after every change (section 1); also writes sitemap.xml
+tools/edit.py + tools/editor/  edit the site by double-clicking it (section 1)
+tools/copyright.py, icons.py, redirects.py   copyright in photos · site icons · old /homepage/ forwarding
 tools/photos.py             photos for Beyond the Lab and project pages (section 3)
 tools/templates/            the shell used for new project pages
 tools/cad/                  builds the 3D models from the CAD export

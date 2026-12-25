@@ -189,7 +189,7 @@ for f in glob.glob(str(ROOT / "**/*.html"), recursive=True):
         continue
     s = Path(f).read_text(encoding="utf-8")
     t = re.sub(r"\n  <!-- counter -->.*?<!-- /counter -->", "", s, flags=re.S)
-    t = t.replace("</body>", COUNTER + "\n</body>", 1) if COUNTER else t
+    t = re.sub(r"\s*</body>", (COUNTER + "\n</body>").replace("\\", "\\\\"), t, count=1)   # no blank lines pile up
     if t != s:
         Path(f).write_text(t, encoding="utf-8")
 

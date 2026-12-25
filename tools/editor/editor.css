@@ -1,0 +1,28 @@
+/* Local content editor (tools/edit.py only) */
+.ed-bar { position: fixed; left: 12px; bottom: 12px; z-index: 2147483000; display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 24px);
+  padding: 6px 12px 6px 6px; border-radius: 999px; background: #15171a; color: #e9e6df; border: 1px solid #3a3f46;
+  font: 500 12.5px/1.3 "IBM Plex Sans", system-ui, sans-serif; box-shadow: 0 6px 24px rgb(0 0 0 / .35); }
+.ed-toggle { border: 0; border-radius: 999px; padding: 6px 12px; background: #2a2e34; color: inherit; font: inherit; cursor: pointer; }
+.ed-on .ed-toggle { background: #3d6fd6; color: #fff; }
+.ed-msg.bad { color: #ff9a85; }
+.ed-on main :is(p, li, h1, h2, h3, h4, span, td, th, figcaption, a, img):hover { outline: 1px dashed rgb(61 111 214 / .55); outline-offset: 2px; cursor: text; }
+.ed-on main img:hover { cursor: pointer; }
+.ed-mark { outline: 2px solid #3d6fd6 !important; outline-offset: 3px; }
+.ed-pop { position: fixed; z-index: 2147483001; width: min(540px, calc(100vw - 16px)); padding: 12px; border-radius: 10px;
+  background: #15171a; color: #e9e6df; border: 1px solid #3a3f46; box-shadow: 0 12px 40px rgb(0 0 0 / .45);
+  font: 400 13px/1.45 "IBM Plex Sans", system-ui, sans-serif; outline: none; }
+.ed-where { font: 500 11.5px/1.3 "IBM Plex Mono", ui-monospace, monospace; color: #9fb7e8; margin-bottom: 8px; }
+.ed-where select { width: 100%; background: #22262b; color: inherit; border: 1px solid #3a3f46; border-radius: 6px; padding: 4px 6px; font: inherit; }
+.ed-pop textarea { box-sizing: border-box; width: 100%; min-height: 3.5em; resize: vertical; padding: 8px 10px; border-radius: 6px;
+  background: #0e1012; color: #f4f1ea; border: 1px solid #3a3f46; font: 400 14px/1.5 "IBM Plex Sans", system-ui, sans-serif; }
+.ed-pop textarea:focus { outline: 2px solid #3d6fd6; outline-offset: 0; }
+.ed-hint { margin: 6px 0 10px; color: #8c8a84; font-size: 11.5px; }
+.ed-file { margin: 0 0 10px; font: 400 11.5px/1.3 "IBM Plex Mono", ui-monospace, monospace; color: #b9b5ac; word-break: break-all; }
+.ed-row, .ed-list { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ed-list { margin-top: 10px; padding-top: 10px; border-top: 1px solid #2c3036; }
+.ed-list span { color: #8c8a84; margin-right: 4px; }
+.ed-pop button, .ed-btn { border: 1px solid #3a3f46; background: #22262b; color: inherit; border-radius: 6px; padding: 5px 10px; font: inherit; cursor: pointer; }
+.ed-pop button:hover, .ed-btn:hover { background: #2c3138; }
+.ed-pop .ed-save { background: #3d6fd6; border-color: #3d6fd6; color: #fff; }
+.ed-pop .ed-danger { color: #ff9a85; margin-left: auto; }
+.ed-pop kbd { font: 500 10.5px/1 "IBM Plex Mono", monospace; opacity: .7; margin-left: 4px; }
